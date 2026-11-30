@@ -28,9 +28,9 @@ const RE8CH_FOOTER_CONFIG = {
     { id: 'anycam', label: 'Anycam', href: 'https://anycam.re8ch.com', icon: 'PRODUCTS/anycam/SVG/icon.svg', brandColor: '#16a34a' },
     { id: 'aesthete', label: 'Aesthete', href: 'https://aesthete.re8ch.com', icon: 'PRODUCTS/aesthete/SVG/icon.svg', brandColor: '#d6a23e' },
     { id: 'phonaid', label: 'Phonaid', href: { en: 'https://phonaid.com/' }, icon: 'PRODUCTS/phonaid/SVG/icon.svg', brandColor: '#8b5cf6' },
-    { id: 'cluster', label: 'Cluster', href: 'https://cluster.re8ch.com', icon: 'PRODUCTS/cluster/SVG/icon-no-edge.svg', brandColor: '#00b559' },
-    { id: 'observable', label: 'Observable', href: 'https://observable.re8ch.com', icon: 'PRODUCTS/observable/SVG/icon.svg', brandColor: '#f81018' },
-    { id: 'registry-image', label: 'Registry Image', href: 'https://image.re8ch.com', icon: 'PRODUCTS/registry/SVG/icon.svg', brandColor: '#0a7fbe' },
+    { id: 'cluster', label: 'Pillars Cloud', href: 'https://cluster.re8ch.com', icon: 'PRODUCTS/pillars-cloud/PNG/icon-64.png', brandColor: '#155eef' },
+    { id: 'observable', label: 'Siren (Observability Tools)', href: 'https://observable.re8ch.com', icon: 'PRODUCTS/siren/PNG/icon-64.png', brandColor: '#f04438' },
+    { id: 'registry-image', label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', brandColor: '#12b76a' },
     { id: 'user-hub', label: 'User Hub', href: { en: 'https://auth.re8ch.com/' }, icon: 'PRODUCTS/user-hub/SVG/icon.svg', brandColor: '#0a7fbe' },
     { id: 'advfab', label: 'AdvFab', href: { en: 'https://advfab.org/', 'zh-CN': 'https://advfab.org/zh-CN/' }, icon: 'PRODUCTS/advfab/SVG/icon.svg', brandColor: '#0d9488' },
     { id: 'among-clusters', label: 'Among Clusters', href: { en: 'https://among-clusters.github.io/website/en/', 'zh-CN': 'https://among-clusters.github.io/website/zh-CN/' }, icon: 'PRODUCTS/among-clusters/SVG/icon.svg', brandColor: '#6d5dfc' },
@@ -1581,7 +1581,10 @@ class Re8chFooter extends HTMLElement {
     const style = product.brandColor ? ` style="--item-color: ${escapeHtml(product.brandColor)}"` : '';
     const brandLabel = localeProductLabel(product, locale);
     const description = translated(product.description, locale) || copy.products[product.id] || '';
-    const label = normalizeLocale(locale) === 'en' ? brandLabel : (description || brandLabel);
+    const brandNameProducts = new Set(['cluster', 'observable', 'registry-image']);
+    const label = normalizeLocale(locale) === 'en' || brandNameProducts.has(product.id)
+      ? brandLabel
+      : (description || brandLabel);
     const aria = `${label} ${copy.productSuffix}${isActive ? `, ${copy.currentProduct}` : ''}`;
     return `
       <a class="re8ch-footer__product-link" href="${escapeHtml(productHref(product.href, locale))}" data-product-id="${escapeHtml(product.id)}" data-active="${isActive ? 'true' : 'false'}" title="${escapeHtml(aria)}" aria-label="${escapeHtml(aria)}" ${isActive ? 'aria-current="page"' : ''}${style}>

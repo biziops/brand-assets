@@ -1,5 +1,5 @@
 {
-  "generatedFrom": "re8ch/brand-assets",
+  "generatedFrom": "biziops/brand-assets",
   "logos": [
     {
       "name": "logo",
@@ -395,6 +395,117 @@
           "name": "icon-maskable-512",
           "svg": null,
           "png": "PRODUCTS/user-hub/PNG/icon-maskable-512.png"
+        }
+      ]
+    },
+    {
+      "folder": "advfab",
+      "id": "advfab",
+      "name": "advfab",
+      "zh": "advfab",
+      "en": "advfab",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon",
+          "svg": "PRODUCTS/advfab/SVG/icon.svg",
+          "png": null
+        }
+      ]
+    },
+    {
+      "folder": "among-clusters",
+      "id": "among-clusters",
+      "name": "among-clusters",
+      "zh": "among-clusters",
+      "en": "among-clusters",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon",
+          "svg": "PRODUCTS/among-clusters/SVG/icon.svg",
+          "png": null
+        }
+      ]
+    },
+    {
+      "folder": "pillars-cloud",
+      "id": "pillars-cloud",
+      "name": "pillars-cloud",
+      "zh": "pillars-cloud",
+      "en": "pillars-cloud",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon-64",
+          "svg": null,
+          "png": "PRODUCTS/pillars-cloud/PNG/icon-64.png"
+        },
+        {
+          "name": "icon",
+          "svg": null,
+          "png": "PRODUCTS/pillars-cloud/PNG/icon.png"
+        }
+      ]
+    },
+    {
+      "folder": "public-edge",
+      "id": "public-edge",
+      "name": "public-edge",
+      "zh": "public-edge",
+      "en": "public-edge",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon",
+          "svg": "PRODUCTS/public-edge/SVG/icon.svg",
+          "png": null
+        }
+      ]
+    },
+    {
+      "folder": "siren",
+      "id": "siren",
+      "name": "siren",
+      "zh": "siren",
+      "en": "siren",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon-64",
+          "svg": null,
+          "png": "PRODUCTS/siren/PNG/icon-64.png"
+        },
+        {
+          "name": "icon",
+          "svg": null,
+          "png": "PRODUCTS/siren/PNG/icon.png"
+        }
+      ]
+    },
+    {
+      "folder": "strata-silica",
+      "id": "strata-silica",
+      "name": "strata-silica",
+      "zh": "strata-silica",
+      "en": "strata-silica",
+      "color": "#64748b",
+      "href": "",
+      "variants": [
+        {
+          "name": "icon-64",
+          "svg": null,
+          "png": "PRODUCTS/strata-silica/PNG/icon-64.png"
+        },
+        {
+          "name": "icon",
+          "svg": null,
+          "png": "PRODUCTS/strata-silica/PNG/icon.png"
         }
       ]
     }
