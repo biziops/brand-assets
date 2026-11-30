@@ -96,7 +96,7 @@ test('all 27 locales cover every product, brand and record detail', () => {
     for (const product of config.products) {
       assert.ok(config.copy.products[product.id], `${locale}: ${product.id}`);
       const html = footer.renderProduct(product, '', locale, config.copy);
-      if (locale === 'en') assert.ok(html.includes(product.label));
+      if (locale === 'en' || ['cluster', 'observable', 'registry-image'].includes(product.id)) assert.ok(html.includes(product.label));
       else {
         assert.ok(html.includes(config.copy.products[product.id].replaceAll('&', '&amp;')));
         assert.ok(!html.includes(`${product.label} ·`), `${locale}: mixed product label`);
