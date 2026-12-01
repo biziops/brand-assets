@@ -24,6 +24,17 @@ test('published CDN copies match their source', () => {
   }
 });
 
+test('immutable navigator and footer releases are independently addressable', () => {
+  const version = '20261202-d55b88f';
+  for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
+    const name = `re8ch-${component}.${extension}`;
+    assert.equal(
+      readFileSync(`dist/${component}/${version}/${name}`, 'utf8'),
+      readFileSync(`src/${name}`, 'utf8'),
+    );
+  }
+});
+
 test('opacity handles absent values, 1% steps and bounds', () => {
   const { Class } = load('navigator');
   const nav = new Class();
