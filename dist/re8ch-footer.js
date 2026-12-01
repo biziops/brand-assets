@@ -1330,11 +1330,33 @@ function splitIds(value) {
     .filter(Boolean);
 }
 
+function localeKey(value) {
+  return String(value || '').trim().replaceAll('_', '-').toLowerCase();
+}
+
+function supportedLocale(value) {
+  const raw = localeKey(value);
+  if (!raw) return null;
+  if (['zh', 'zh-cn', 'zh-hans', 'zh-hans-cn'].includes(raw)) return 'zh-CN';
+  if (['zh-tw', 'zh-hant', 'zh-hant-tw', 'zh-hk', 'zh-mo'].includes(raw)) return 'zh-TW';
+  if (raw === 'pt' || raw.startsWith('pt-')) return 'pt-BR';
+  return Object.keys(FOOTER_LOCALE_COPY).find((locale) => localeKey(locale) === raw) || null;
+}
+
 function normalizeLocale(value) {
-  const raw = String(value || 'en');
-  if (raw === 'zh') return 'zh-CN';
-  if (raw === 'zh-Hant') return 'zh-TW';
-  return FOOTER_LOCALE_COPY[raw] ? raw : 'en';
+  return supportedLocale(value) || 'en';
+}
+
+function pageLocale(explicitLocale) {
+  const explicit = supportedLocale(explicitLocale);
+  if (explicit) return explicit;
+
+  const pathLocale = supportedLocale(decodeURIComponent(window.location.pathname || '').split('/').filter(Boolean)[0]);
+  if (pathLocale) return pathLocale;
+
+  return supportedLocale(document.documentElement.dataset.locale)
+    || supportedLocale(document.documentElement.lang)
+    || 'en';
 }
 
 function localeCopy(locale) {
@@ -1471,7 +1493,7 @@ class Re8chFooter extends HTMLElement {
 
   componentConfig() {
     const data = baseConfig();
-    const locale = normalizeLocale(this.getAttribute('locale') || document.documentElement.lang || 'en');
+    const locale = pageLocale(this.getAttribute('locale'));
     const copy = { ...localeCopy(locale), ...contentCopy(locale) };
     const attrMap = [
       ['brand-logo', data.brand, 'logoSrc'],

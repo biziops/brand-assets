@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-function load(component) {
+function load(component, options = {}) {
   const document = { querySelector: () => null, baseURI: 'https://example.test/', documentElement: { dataset: {} }, hidden: false };
+  document.documentElement.lang = options.documentLang || '';
+  document.documentElement.dataset.locale = options.datasetLocale || '';
   const callbacks = new Map();
   let frame = 0;
-  const context = { document, window: { location: { hostname: 'example.test' } }, URL, HTMLElement: class {}, customElements: { get() {}, define() {} },
+  const context = { document, window: { location: { hostname: 'example.test', pathname: options.pathname || '/' } }, URL, HTMLElement: class {}, customElements: { get() {}, define() {} },
     AbortController, ResizeObserver: class { observe() {} disconnect() {} }, performance: { now: () => 0 },
     localStorage: { setItem() {} }, matchMedia: () => ({ matches: false }),
     requestAnimationFrame: fn => { callbacks.set(++frame, fn); return frame; }, cancelAnimationFrame: id => callbacks.delete(id) };
@@ -19,6 +21,17 @@ test('published CDN copies match their source', () => {
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     for (const target of ['dist', 'dist/current']) assert.equal(readFileSync(`${target}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
+  }
+});
+
+test('immutable navigator and footer releases are independently addressable', () => {
+  const version = '20261202-d55b88f';
+  for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
+    const name = `re8ch-${component}.${extension}`;
+    assert.equal(
+      readFileSync(`dist/${component}/${version}/${name}`, 'utf8'),
+      readFileSync(`src/${name}`, 'utf8'),
+    );
   }
 });
 
@@ -149,6 +162,30 @@ test('navigator ignores pre-connect upgrade reactions and preserves controls on 
   nav.setAttribute('theme', 'light');
   assert.equal(nav.themePreference, 'light');
   assert.equal(context.document.documentElement.dataset.theme, 'light');
+});
+
+test('navigator glass remains brand-neutral across host page themes', () => {
+  const css = readFileSync('src/re8ch-navigator.css', 'utf8');
+  assert.doesNotMatch(css, /:host\(\[data-theme=["']dark["']\]\)\s*\{/);
+  assert.match(css, /--re8ch-nav-bg-rgb:\s*248 250 252/);
+  assert.match(css, /backdrop-filter:\s*blur\(22px\) saturate\(1\.55\)/);
+});
+
+test('footer locale follows explicit configuration then the current page path', () => {
+  const cases = [
+    [{ pathname: '/de/about/', documentLang: 'zh-CN' }, null, 'de'],
+    [{ pathname: '/zh-Hant/company/', documentLang: 'en' }, null, 'zh-TW'],
+    [{ pathname: '/about/', datasetLocale: 'fr', documentLang: 'de' }, null, 'fr'],
+    [{ pathname: '/en/', documentLang: 'en' }, 'pt-PT', 'pt-BR'],
+  ];
+
+  for (const [options, explicit, expected] of cases) {
+    const { Class } = load('footer', options);
+    const footer = new Class();
+    footer.hasAttribute = () => false;
+    footer.getAttribute = key => key === 'locale' ? explicit : null;
+    assert.equal(footer.componentConfig().locale, expected);
+  }
 });
 
 test('navigator persists explicit GoTrue sessions without legacy auth state', () => {
