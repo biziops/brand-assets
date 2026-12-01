@@ -11,7 +11,7 @@ const out = path.join(root, 'brand-site', 'inventory.json');
 // Display metadata the folders cannot express. Colors and hosts mirror the
 // product rail in src/re8ch-footer.js.
 const PRODUCT_META = {
-  compocv: { id: 'compocv', name: 'CompoCV', zh: '简历制作', en: 'CV builder', color: '#2563eb', href: 'https://compocv.re8ch.com' },
+  compocv: { id: 'compocv', name: 'CompoCV', zh: '简历制作', en: 'CV builder', color: '#a67c00', href: 'https://compocv.re8ch.com' },
   'lizhang-ledger': { id: 'ledger', name: 'Ledger', zh: '理账 · 账本', en: 'Bookkeeping', color: '#2563eb', href: 'https://ledger.re8ch.com' },
   anycam: { id: 'anycam', name: 'Anycam', zh: '任意相机', en: 'Camera', color: '#16a34a', href: 'https://anycam.re8ch.com' },
   anysiteonearth: { id: 'anysite', name: 'AnySite', zh: '地点', en: 'Places on Earth', color: '#14b8c4', href: 'https://anysiteonearth.re8ch.com' },

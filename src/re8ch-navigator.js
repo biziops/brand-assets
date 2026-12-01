@@ -68,7 +68,7 @@ const GO_TRUE_CHANNEL = 're8ch-gotrue-session';
 
 const PRODUCT_CONFIG = {
   re8ch: { label: 'RE8CH', href: 'https://re8ch.com', icon: 'SVG/logo.svg', color: '#2563eb' },
-  compocv: { label: 'CompoCV', href: 'https://compocv.re8ch.com', icon: 'PRODUCTS/compocv/SVG/icon.svg', color: '#2563eb' },
+  compocv: { label: 'CompoCV', href: 'https://compocv.re8ch.com', icon: 'PRODUCTS/compocv/PNG/icon-64.png', color: '#a67c00' },
   anysite: { label: 'AnySite', href: 'https://anysiteonearth.re8ch.com', icon: 'PRODUCTS/anysiteonearth/SVG/icon.svg', color: '#14b8c4' },
   ledger: { label: 'Ledger', href: 'https://ledger.re8ch.com', icon: 'PRODUCTS/lizhang-ledger/SVG/icon.svg', color: '#2563eb' },
   'registry-image': { label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', color: '#12b76a' },

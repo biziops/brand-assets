@@ -39,7 +39,7 @@
       "name": "CompoCV",
       "zh": "简历制作",
       "en": "CV builder",
-      "color": "#2563eb",
+      "color": "#a67c00",
       "href": "https://compocv.re8ch.com",
       "variants": [
         {
@@ -50,7 +50,17 @@
         {
           "name": "icon",
           "svg": "PRODUCTS/compocv/SVG/icon.svg",
-          "png": null
+          "png": "PRODUCTS/compocv/PNG/icon.png"
+        },
+        {
+          "name": "icon-1024",
+          "svg": null,
+          "png": "PRODUCTS/compocv/PNG/icon-1024.png"
+        },
+        {
+          "name": "icon-64",
+          "svg": null,
+          "png": "PRODUCTS/compocv/PNG/icon-64.png"
         }
       ]
     },
