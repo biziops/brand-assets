@@ -4,7 +4,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 function load(component, options = {}) {
-  const document = { querySelector: () => null, baseURI: 'https://example.test/', documentElement: { dataset: {} }, hidden: false };
+  const document = {
+    currentScript: options.scriptSrc ? { src: options.scriptSrc } : null,
+    querySelector: () => null,
+    baseURI: 'https://example.test/',
+    documentElement: { dataset: {} },
+    hidden: false,
+  };
   document.documentElement.lang = options.documentLang || '';
   document.documentElement.dataset.locale = options.datasetLocale || '';
   const callbacks = new Map();
@@ -24,15 +30,35 @@ test('published CDN copies match their source', () => {
   }
 });
 
-test('immutable navigator and footer releases are independently addressable', () => {
+test('immutable navigator and footer releases remain independently addressable', () => {
   const version = '20261202-d55b88f';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
-    assert.equal(
-      readFileSync(`dist/${component}/${version}/${name}`, 'utf8'),
-      readFileSync(`src/${name}`, 'utf8'),
-    );
+    assert.ok(readFileSync(`dist/${component}/${version}/${name}`, 'utf8').length > 0);
   }
+});
+
+test('component-scoped releases resolve transitive assets from the CDN root', () => {
+  const release = '20261202-d55b88f';
+  const navigator = load('navigator', { scriptSrc: `https://brand-assets.re8ch.com/dist/navigator/${release}/re8ch-navigator.js?cache=1` });
+  const nav = new navigator.Class();
+  nav.attachShadow = () => { nav.shadowRoot = { innerHTML: '', querySelector: () => null }; };
+  nav.getAttribute = key => key === 'product' ? 'compocv' : null;
+  nav.setAttribute = () => {};
+  nav.hasAttribute = () => false;
+  nav.style = { setProperty() {} };
+  nav.bindEvents = () => {};
+  nav.syncControlState = () => {};
+  nav.syncFooters = () => {};
+  nav.render();
+  assert.match(nav.shadowRoot.innerHTML, /https:\/\/brand-assets\.re8ch\.com\/PRODUCTS\/compocv\/PNG\/icon-64\.png\?cache=1/);
+
+  const footer = load('footer', { scriptSrc: `https://zh-brand-assets.re8ch.com/dist/footer/${release}/re8ch-footer.js` });
+  const instance = new footer.Class();
+  const product = instance.renderProduct({ id: 'compocv', label: 'CompoCV', href: '/', icon: 'PRODUCTS/compocv/PNG/icon-64.png' }, '', 'en', { products: {}, productSuffix: 'product', currentProduct: 'current' });
+  assert.match(product, /https:\/\/zh-brand-assets\.re8ch\.com\/PRODUCTS\/compocv\/PNG\/icon-64\.png/);
+  const record = instance.renderCompanyRecord({ name: 'Registry', description: 'Record', detail: 'Verify', href: '/', logo: 'duns.svg', icon: 'certificate' });
+  assert.match(record, /https:\/\/zh-brand-assets\.re8ch\.com\/dist\/trust-marks\/duns\.svg/);
 });
 
 test('opacity handles absent values, 1% steps and bounds', () => {

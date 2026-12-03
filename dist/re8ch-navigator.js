@@ -46,10 +46,13 @@ SOFTWARE.
 */
 (() => {
 const currentScript = document.currentScript;
-const scriptElement = currentScript || document.querySelector('script[src*="/dist/re8ch-navigator.js"], script[src*="/dist/current/re8ch-navigator.js"]');
+const scriptElement = currentScript || document.querySelector('script[src*="/re8ch-navigator.js"]');
 const scriptUrl = new URL(scriptElement?.src || 'https://brand-assets.re8ch.com/dist/re8ch-navigator.js', document.baseURI);
 const COMPONENT_BASE = scriptUrl.href.replace(/\/re8ch-navigator\.js(?:\?.*)?$/, '');
-const ASSET_BASE = COMPONENT_BASE.replace(/\/dist(?:\/current)?$/, '');
+const componentReleaseMatch = scriptUrl.pathname.match(/^(.*)\/dist\/navigator\/[^/]+\/re8ch-navigator\.js$/);
+const ASSET_BASE = componentReleaseMatch
+  ? `${scriptUrl.origin}${componentReleaseMatch[1]}`
+  : COMPONENT_BASE.replace(/\/dist(?:\/current)?$/, '');
 const CSS_HREF = `${COMPONENT_BASE}/re8ch-navigator.css${scriptUrl.search || ''}`;
 const ASSET_QUERY = scriptUrl.search || '';
 const USER_HUB_URL = 'https://auth.re8ch.com/';
