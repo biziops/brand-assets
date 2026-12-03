@@ -1,9 +1,12 @@
 (() => {
 const currentScript = document.currentScript;
-const scriptElement = currentScript || document.querySelector('script[src*="/dist/re8ch-footer.js"], script[src*="/dist/current/re8ch-footer.js"]');
+const scriptElement = currentScript || document.querySelector('script[src*="/re8ch-footer.js"]');
 const scriptUrl = new URL(scriptElement?.src || 'https://brand-assets.re8ch.com/dist/re8ch-footer.js', document.baseURI);
 const componentBaseUrl = scriptUrl.href.replace(/\/re8ch-footer\.js(?:\?.*)?$/, '');
-const assetBaseUrl = componentBaseUrl.replace(/\/dist(?:\/current)?$/, '');
+const componentReleaseMatch = scriptUrl.pathname.match(/^(.*)\/dist\/footer\/[^/]+\/re8ch-footer\.js$/);
+const assetBaseUrl = componentReleaseMatch
+  ? `${scriptUrl.origin}${componentReleaseMatch[1]}`
+  : componentBaseUrl.replace(/\/dist(?:\/current)?$/, '');
 const trustMarkBaseUrl = `${assetBaseUrl}/dist/trust-marks`;
 const assetQuery = scriptUrl.search || '';
 
