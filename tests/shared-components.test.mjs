@@ -31,15 +31,24 @@ test('published CDN copies match their source', () => {
 });
 
 test('immutable navigator and footer releases remain independently addressable', () => {
-  const version = '20261202-d55b88f';
+  for (const version of ['20261202-d55b88f', '20261204-c4a4ebd']) {
+    for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
+      const name = `re8ch-${component}.${extension}`;
+      assert.ok(readFileSync(`dist/${component}/${version}/${name}`, 'utf8').length > 0);
+    }
+  }
+});
+
+test('latest immutable release exactly matches its reviewed source', () => {
+  const version = '20261204-c4a4ebd';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
-    assert.ok(readFileSync(`dist/${component}/${version}/${name}`, 'utf8').length > 0);
+    assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
   }
 });
 
 test('component-scoped releases resolve transitive assets from the CDN root', () => {
-  const release = '20261202-d55b88f';
+  const release = '20261204-c4a4ebd';
   const navigator = load('navigator', { scriptSrc: `https://brand-assets.re8ch.com/dist/navigator/${release}/re8ch-navigator.js?cache=1` });
   const nav = new navigator.Class();
   nav.attachShadow = () => { nav.shadowRoot = { innerHTML: '', querySelector: () => null }; };
