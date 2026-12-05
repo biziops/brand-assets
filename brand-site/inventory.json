@@ -508,14 +508,29 @@
       "href": "",
       "variants": [
         {
-          "name": "icon-64",
-          "svg": null,
-          "png": "PRODUCTS/strata-silica/PNG/icon-64.png"
+          "name": "icon-gray",
+          "svg": "PRODUCTS/strata-silica/SVG/icon-gray.svg",
+          "png": "PRODUCTS/strata-silica/PNG/icon-gray.png"
+        },
+        {
+          "name": "icon-invert",
+          "svg": "PRODUCTS/strata-silica/SVG/icon-invert.svg",
+          "png": "PRODUCTS/strata-silica/PNG/icon-invert.png"
+        },
+        {
+          "name": "icon-no-edge",
+          "svg": "PRODUCTS/strata-silica/SVG/icon-no-edge.svg",
+          "png": "PRODUCTS/strata-silica/PNG/icon-no-edge.png"
         },
         {
           "name": "icon",
-          "svg": null,
+          "svg": "PRODUCTS/strata-silica/SVG/icon.svg",
           "png": "PRODUCTS/strata-silica/PNG/icon.png"
+        },
+        {
+          "name": "icon-64",
+          "svg": null,
+          "png": "PRODUCTS/strata-silica/PNG/icon-64.png"
         }
       ]
     }

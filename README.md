@@ -45,7 +45,7 @@ Use the graphic logo mark with one of the following brand names:
 - `PRODUCTS/anysiteonearth/` - Any Site on Earth geospatial product icon.
 - `PRODUCTS/anycam/` - Anycam / 任意相机 product icon for websites.
 - `PRODUCTS/phonaid/` - Phonaid / 万能接线助手 product icon.
-- `PRODUCTS/strata-silica/` - Strata Silica image and registry product mark.
+- `PRODUCTS/strata-silica/` - Strata Silica storage product mark (isometric layer strata, 2026-12).
 - `PRODUCTS/pillars-cloud/` - Pillars Cloud platform product mark.
 - `PRODUCTS/siren/` - Siren observability tools product mark.
 - `PRODUCTS/user-hub/` - RE8CH User Hub account icon, app icons, favicons, and web app manifest.
