@@ -194,6 +194,16 @@ assets include the Montana Secretary of State state seal visual and the MIIT
 favicon for ICP context where available; other marks remain local fallbacks
 linked to official/public profile pages.
 
+## CDN Stage Stylesheet
+
+`re8ch-stage.css` is the shared Stage layout for product home pages: a black stage, one sentence per screen, one accent colour per product, big real numbers and a paper chapter. Pin the immutable release:
+
+```html
+<link rel="stylesheet" href="https://brand-assets.re8ch.com/dist/stage/20261211-1205371/re8ch-stage.css">
+```
+
+Mark the page with `<body class="stage">`, set `--accent` in the product's own stylesheet, and give the navigator and footer `theme="dark"`. The building blocks are `.hero`, `.chapter`, `.chapter.paper`, `.track`, `.readings`, `.trio` and `.end`. China builds use `https://zh-brand-assets.re8ch.com`.
+
 ## Asset Source Of Truth
 
 This repository is the source of truth for public RE8CH brand assets.

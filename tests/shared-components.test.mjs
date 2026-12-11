@@ -47,6 +47,11 @@ test('latest immutable release exactly matches its reviewed source', () => {
   }
 });
 
+test('Stage stylesheet release matches its source', () => {
+  const source = readFileSync('src/re8ch-stage.css', 'utf8');
+  for (const target of ['dist', 'dist/current', 'dist/stage/20261211-1205371']) assert.equal(readFileSync(`${target}/re8ch-stage.css`, 'utf8'), source);
+});
+
 test('component-scoped releases resolve transitive assets from the CDN root', () => {
   const release = '20261204-c4a4ebd';
   const navigator = load('navigator', { scriptSrc: `https://brand-assets.re8ch.com/dist/navigator/${release}/re8ch-navigator.js?cache=1` });
