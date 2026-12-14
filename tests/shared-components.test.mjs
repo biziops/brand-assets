@@ -31,7 +31,7 @@ test('published CDN copies match their source', () => {
 });
 
 test('immutable navigator and footer releases remain independently addressable', () => {
-  for (const version of ['20261202-d55b88f', '20261204-c4a4ebd']) {
+  for (const version of ['20261202-d55b88f', '20261204-c4a4ebd', '20261214-1205371']) {
     for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
       const name = `re8ch-${component}.${extension}`;
       assert.ok(readFileSync(`dist/${component}/${version}/${name}`, 'utf8').length > 0);
@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261204-c4a4ebd';
+  const version = '20261214-1205371';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -48,7 +48,7 @@ test('latest immutable release exactly matches its reviewed source', () => {
 });
 
 test('component-scoped releases resolve transitive assets from the CDN root', () => {
-  const release = '20261204-c4a4ebd';
+  const release = '20261214-1205371';
   const navigator = load('navigator', { scriptSrc: `https://brand-assets.re8ch.com/dist/navigator/${release}/re8ch-navigator.js?cache=1` });
   const nav = new navigator.Class();
   nav.attachShadow = () => { nav.shadowRoot = { innerHTML: '', querySelector: () => null }; };
@@ -244,4 +244,33 @@ test('navigator persists explicit GoTrue sessions without legacy auth state', ()
   assert.match(source, /return_to/);
   nav.setSession(null);
   assert.equal(nav.goTrueIdentity, null);
+});
+
+test('auto theme follows the system colour scheme and live changes', () => {
+  for (const [matches, expected] of [[true, 'light'], [false, 'dark']]) {
+    const listeners = [];
+    const query = { matches, addEventListener: (type, fn) => listeners.push([type, fn]), removeEventListener() {} };
+    const { Class, context } = load('navigator');
+    context.matchMedia = media => { assert.equal(media, '(prefers-color-scheme: light)'); return query; };
+    context.CustomEvent = class {};
+    context.window.dispatchEvent = () => {};
+    const nav = new Class();
+    const attrs = new Map();
+    nav.getAttribute = key => attrs.get(key) || null;
+    nav.setAttribute = (key, value) => attrs.set(key, value);
+    nav.syncControlState = () => {};
+    nav.syncFooters = () => {};
+    nav.applyTheme('auto');
+    assert.equal(context.document.documentElement.dataset.theme, expected);
+    nav.systemTheme = query;
+    nav.systemThemeHandler = () => { if (nav.themePreference === 'auto') nav.applyTheme('auto'); };
+    query.matches = !matches;
+    nav.systemThemeHandler();
+    assert.equal(context.document.documentElement.dataset.theme, expected === 'light' ? 'dark' : 'light');
+    nav.applyTheme('dark');
+    query.matches = true;
+    nav.systemThemeHandler();
+    assert.equal(context.document.documentElement.dataset.theme, 'dark', 'explicit choice ignores system changes');
+  }
+  assert.doesNotMatch(readFileSync('src/re8ch-navigator.js', 'utf8'), /getHours/);
 });

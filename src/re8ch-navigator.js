@@ -151,7 +151,7 @@ const NAVIGATOR_UI_COPY = {
     language: 'Language',
     theme: 'Theme',
     darkTheme: 'Dark theme',
-    autoTheme: 'Auto theme by local time',
+    autoTheme: 'Match system theme',
     lightTheme: 'Light theme',
     accessibility: 'Accessibility',
     accessibilitySettings: 'Accessibility quick settings',
@@ -325,10 +325,16 @@ function resolveThemePreference(value) {
   return value === 'light' || value === 'dark' || value === 'auto' ? value : 'auto';
 }
 
+const SYSTEM_LIGHT_QUERY = '(prefers-color-scheme: light)';
+
+function systemThemeQuery() {
+  return typeof matchMedia === 'function' ? matchMedia(SYSTEM_LIGHT_QUERY) : null;
+}
+
+// `auto` follows the operating system / browser colour scheme.
 function resolveTheme(preference) {
   if (preference === 'light' || preference === 'dark') return preference;
-  const hour = new Date().getHours();
-  return hour >= 7 && hour < 19 ? 'light' : 'dark';
+  return systemThemeQuery()?.matches ? 'light' : 'dark';
 }
 
 function readAccessibility() {
@@ -415,9 +421,11 @@ class Re8chNavigator extends HTMLElement {
     this.render();
     this.applyTheme(this.themePreference);
     this.applyAccessibility();
-    this.autoThemeTimer = window.setInterval(() => {
+    this.systemTheme = systemThemeQuery();
+    this.systemThemeHandler = () => {
       if (this.themePreference === 'auto') this.applyTheme('auto');
-    }, 15 * 60 * 1000);
+    };
+    this.systemTheme?.addEventListener?.('change', this.systemThemeHandler);
     const restoredSession = readGoTrueSession();
     this.setSession(restoredSession, { broadcast: false });
     this.goTrueSessionHandler = (event) => this.setSession(event.detail?.session || event.detail || null);
@@ -440,7 +448,7 @@ class Re8chNavigator extends HTMLElement {
 
   disconnectedCallback() {
     this.abortController?.abort();
-    if (this.autoThemeTimer) window.clearInterval(this.autoThemeTimer);
+    this.systemTheme?.removeEventListener?.('change', this.systemThemeHandler);
     if (this.goTrueRestoreTimer) window.clearTimeout(this.goTrueRestoreTimer);
     if (this.goTrueSessionHandler) {
       window.removeEventListener('re8ch-gotrue-session', this.goTrueSessionHandler);
