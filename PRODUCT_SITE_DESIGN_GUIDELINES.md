@@ -40,8 +40,8 @@ Navigator principles:
 - Accessibility is a compact popover with icon toggles and a small clock-style
   glass opacity dial.
 - Glass opacity range is `10%` to `90%`.
-- `auto` theme resolves from local time: light from 07:00 to 18:59, dark
-  otherwise.
+- `auto` theme follows the system colour scheme (`prefers-color-scheme`) and
+  switches live when it changes; dark if the browser cannot report it.
 - Navigator chrome must localize with the active `locale`: menu, language,
   theme, accessibility, toggle labels, glass labels, and page-provided
   navigation/action labels all need localized values for every rendered option.
