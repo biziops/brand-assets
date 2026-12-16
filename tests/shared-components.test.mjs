@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261217-5027693';
+  const version = '20261217-83ed3c5';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -273,4 +273,17 @@ test('auto theme follows the system colour scheme and live changes', () => {
     assert.equal(context.document.documentElement.dataset.theme, 'dark', 'explicit choice ignores system changes');
   }
   assert.doesNotMatch(readFileSync('src/re8ch-navigator.js', 'utf8'), /getHours/);
+});
+
+test('approved transparent marks have a distinct dark palette and share the same source pixels', () => {
+  for (const product of ['among-clusters','advfab','public-edge','bifurcate']) {
+    const root = 'PRODUCTS/' + product;
+    const png = readFileSync(root + '/PNG/icon.png').toString('base64');
+    const light = readFileSync(root + '/SVG/icon-light.svg','utf8');
+    const dark = readFileSync(root + '/SVG/icon-dark.svg','utf8');
+    assert.equal(readFileSync(root + '/SVG/icon.svg','utf8'),light);
+    assert.ok(light.includes(png) && dark.includes(png));
+    assert.match(dark, /filter="url\(#night\)"/);
+    assert.doesNotMatch(light + dark, /<rect/);
+  }
 });

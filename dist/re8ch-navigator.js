@@ -45,6 +45,11 @@ SOFTWARE.
 
 */
 (() => {
+function themedProductIcon(src, theme) {
+  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
+    dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
+}
+
 const currentScript = document.currentScript;
 const scriptElement = currentScript || document.querySelector('script[src*="/re8ch-navigator.js"]');
 const scriptUrl = new URL(scriptElement?.src || 'https://brand-assets.re8ch.com/dist/re8ch-navigator.js', document.baseURI);
@@ -74,10 +79,10 @@ const PRODUCT_CONFIG = {
   compocv: { label: 'CompoCV', href: 'https://compocv.re8ch.com', icon: 'PRODUCTS/compocv/PNG/icon-64.png', color: '#a67c00' },
   anysite: { label: 'AnySite', href: 'https://anysiteonearth.re8ch.com', icon: 'PRODUCTS/anysiteonearth/SVG/icon.svg', color: '#14b8c4' },
   ledger: { label: 'Ledger', href: 'https://ledger.re8ch.com', icon: 'PRODUCTS/lizhang-ledger/SVG/icon.svg', color: '#2563eb' },
-  'registry-image': { label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', color: '#12b76a' },
-  registry: { label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', color: '#12b76a' },
+  'registry-image': { label: 'Strata Silica', href: 'https://stsil.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', color: '#12b76a' },
+  registry: { label: 'Strata Silica', href: 'https://stsil.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', color: '#12b76a' },
   cluster: { label: 'Pillars Cloud', href: 'https://cluster.re8ch.com', icon: 'PRODUCTS/pillars-cloud/PNG/icon-64.png', color: '#155eef' },
-  observable: { label: 'Siren (Observability Tools)', href: 'https://observable.re8ch.com', icon: 'PRODUCTS/siren/PNG/icon-64.png', color: '#f04438' },
+  observable: { label: 'Siren (Observability Tools)', href: 'https://srn.observer', icon: 'PRODUCTS/siren/PNG/icon-64.png', color: '#f04438' },
   aesthete: { label: 'Aesthete', href: 'https://aesthete.re8ch.com', icon: 'PRODUCTS/aesthete/SVG/icon.svg', color: '#d6a23e' },
   anycam: { label: 'Anycam', href: 'https://anycam.re8ch.com', icon: 'PRODUCTS/anycam/SVG/icon.svg', color: '#16a34a' },
   phonaid: { label: 'Phonaid', href: 'https://phonaid.com', icon: 'PRODUCTS/phonaid/SVG/icon.svg', color: '#8b5cf6' },
@@ -85,7 +90,7 @@ const PRODUCT_CONFIG = {
   advfab: { label: 'AdvFab', href: 'https://advfab.org', icon: 'PRODUCTS/advfab/SVG/icon.svg', color: '#0d9488' },
   'among-clusters': { label: 'Among Clusters', href: 'https://amocls.org/', icon: 'PRODUCTS/among-clusters/SVG/icon.svg', color: '#6d5dfc' },
   'public-edge': { label: 'Public Edge', href: 'https://pbedge.org/', icon: 'PRODUCTS/public-edge/SVG/icon.svg', color: '#e0700b' },
-  bifurcate: { label: 'Bifurcate', href: 'https://bifurc.org/', icon: 'ORGS/bifurcate-systems/avatar.svg', color: '#07856f' },
+  bifurcate: { label: 'Bifurcate', href: 'https://bifurc.org/', icon: 'PRODUCTS/bifurcate/SVG/icon.svg', color: '#07856f' },
 };
 
 const DEFAULT_LINKS = {
@@ -527,7 +532,7 @@ class Re8chNavigator extends HTMLElement {
       <nav class="re8ch-nav" aria-label="${escapeHtml(brand)}">
         <div class="re8ch-nav__inner">
           <a class="re8ch-nav__brand" href="${escapeHtml(homeHref)}" aria-label="${escapeHtml(brand)}">
-            <span class="re8ch-nav__mark"><img src="${escapeHtml(iconHref)}" alt="" decoding="async"></span>
+            <span class="re8ch-nav__mark"><img src="${escapeHtml(themedProductIcon(iconHref, this.getAttribute('data-theme')))}" alt="" decoding="async"></span>
             <strong>${escapeHtml(brand)}</strong>
           </a>
           <div class="re8ch-nav__quick-actions" aria-label="${escapeHtml(ui.accessibilitySettings)}">
@@ -752,6 +757,11 @@ class Re8chNavigator extends HTMLElement {
     document.documentElement.dataset.theme = resolved;
     document.documentElement.dataset.themePreference = this.themePreference;
     this.setAttribute('data-theme', resolved);
+    const mark = this.shadowRoot?.querySelector?.('.re8ch-nav__mark img');
+    if (mark?.src) {
+      const next = themedProductIcon(mark.src, resolved);
+      if (next !== mark.src) mark.src = next;
+    }
     this.syncControlState();
     this.syncFooters(resolved);
     window.dispatchEvent(new CustomEvent('re8ch-theme-change', { detail: { theme: resolved, preference: this.themePreference } }));
