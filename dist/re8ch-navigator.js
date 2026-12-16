@@ -83,8 +83,9 @@ const PRODUCT_CONFIG = {
   phonaid: { label: 'Phonaid', href: 'https://phonaid.com', icon: 'PRODUCTS/phonaid/SVG/icon.svg', color: '#8b5cf6' },
   'user-hub': { label: 'User Hub', href: 'https://auth.re8ch.com', icon: 'PRODUCTS/user-hub/SVG/icon.svg', color: '#0a7fbe' },
   advfab: { label: 'AdvFab', href: 'https://advfab.org', icon: 'PRODUCTS/advfab/SVG/icon.svg', color: '#0d9488' },
-  'among-clusters': { label: 'Among Clusters', href: 'https://among-clusters.github.io/website/', icon: 'PRODUCTS/among-clusters/SVG/icon.svg', color: '#6d5dfc' },
-  'public-edge': { label: 'Public Edge', href: 'https://public-edge.github.io/website/', icon: 'PRODUCTS/public-edge/SVG/icon.svg', color: '#e0700b' },
+  'among-clusters': { label: 'Among Clusters', href: 'https://amocls.org/', icon: 'PRODUCTS/among-clusters/SVG/icon.svg', color: '#6d5dfc' },
+  'public-edge': { label: 'Public Edge', href: 'https://pbedge.org/', icon: 'PRODUCTS/public-edge/SVG/icon.svg', color: '#e0700b' },
+  bifurcate: { label: 'Bifurcate', href: 'https://bifurc.org/', icon: 'ORGS/bifurcate-systems/avatar.svg', color: '#07856f' },
 };
 
 const DEFAULT_LINKS = {
