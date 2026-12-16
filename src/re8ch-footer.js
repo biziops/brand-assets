@@ -1,6 +1,6 @@
 (() => {
 function themedProductIcon(src, theme) {
-  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
+  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate|8iops|biziops)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
     dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
 }
 
@@ -44,6 +44,8 @@ const RE8CH_FOOTER_CONFIG = {
     { id: 'among-clusters', label: 'Among Clusters', href: { en: 'https://amocls.org/en/', 'zh-CN': 'https://amocls.org/zh-CN/' }, icon: 'PRODUCTS/among-clusters/SVG/icon.svg', brandColor: '#6d5dfc' },
     { id: 'public-edge', label: 'Public Edge', href: { en: 'https://pbedge.org/en/', 'zh-CN': 'https://pbedge.org/zh-CN/' }, icon: 'PRODUCTS/public-edge/SVG/icon.svg', brandColor: '#e0700b' },
     { id: 'bifurcate', label: 'Bifurcate', href: { en: 'https://bifurc.org/', 'zh-CN': 'https://bifurc.org/zh/' }, icon: 'PRODUCTS/bifurcate/SVG/icon.svg', brandColor: '#07856f' },
+    { id: '8iops', label: '8i', href: { en: 'https://8i.fyi/', 'zh-CN': 'https://8i.fyi/' }, icon: 'PRODUCTS/8iops/SVG/icon.svg', brandColor: '#f55b12' },
+    { id: 'biziops', label: 'Biziops', href: { en: 'https://bzops.net/', 'zh-CN': 'https://bzops.net/zh-CN/' }, icon: 'PRODUCTS/biziops/SVG/icon.svg', brandColor: '#167ee4' },
   ],
   companyRecords: [
     {
@@ -243,6 +245,8 @@ const FOOTER_CONTENT = {
       "advfab": "Network evidence",
       "among-clusters": "Cluster peering",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Public ingress"
     },
     "records": {
@@ -281,6 +285,8 @@ const FOOTER_CONTENT = {
       "advfab": "网络证据",
       "among-clusters": "集群互联",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "公共入口"
     },
     "records": {
@@ -319,6 +325,8 @@ const FOOTER_CONTENT = {
       "advfab": "網路證據",
       "among-clusters": "叢集互聯",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "公共入口"
     },
     "records": {
@@ -357,6 +365,8 @@ const FOOTER_CONTENT = {
       "advfab": "Evidencia de red",
       "among-clusters": "Interconexión de clústeres",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Entrada pública"
     },
     "records": {
@@ -395,6 +405,8 @@ const FOOTER_CONTENT = {
       "advfab": "أدلة الشبكة",
       "among-clusters": "ربط العناقيد",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "مدخل عام"
     },
     "records": {
@@ -433,6 +445,8 @@ const FOOTER_CONTENT = {
       "advfab": "नेटवर्क साक्ष्य",
       "among-clusters": "क्लस्टर पीयरिंग",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "सार्वजनिक इनग्रेस"
     },
     "records": {
@@ -471,6 +485,8 @@ const FOOTER_CONTENT = {
       "advfab": "Evidências de rede",
       "among-clusters": "Interconexão de clusters",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Entrada pública"
     },
     "records": {
@@ -509,6 +525,8 @@ const FOOTER_CONTENT = {
       "advfab": "নেটওয়ার্ক প্রমাণ",
       "among-clusters": "ক্লাস্টার পিয়ারিং",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "পাবলিক ইনগ্রেস"
     },
     "records": {
@@ -547,6 +565,8 @@ const FOOTER_CONTENT = {
       "advfab": "Сетевые доказательства",
       "among-clusters": "Связь кластеров",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Публичный вход"
     },
     "records": {
@@ -585,6 +605,8 @@ const FOOTER_CONTENT = {
       "advfab": "ネットワーク証跡",
       "among-clusters": "クラスター間接続",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "パブリック入口"
     },
     "records": {
@@ -623,6 +645,8 @@ const FOOTER_CONTENT = {
       "advfab": "Preuves réseau",
       "among-clusters": "Interconnexion de clusters",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Entrée publique"
     },
     "records": {
@@ -661,6 +685,8 @@ const FOOTER_CONTENT = {
       "advfab": "Netzwerknachweise",
       "among-clusters": "Cluster-Peering",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Öffentlicher Eingang"
     },
     "records": {
@@ -699,6 +725,8 @@ const FOOTER_CONTENT = {
       "advfab": "네트워크 증거",
       "among-clusters": "클러스터 피어링",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "공개 인그레스"
     },
     "records": {
@@ -737,6 +765,8 @@ const FOOTER_CONTENT = {
       "advfab": "Bukti jaringan",
       "among-clusters": "Peering klaster",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Ingress publik"
     },
     "records": {
@@ -775,6 +805,8 @@ const FOOTER_CONTENT = {
       "advfab": "Ağ kanıtı",
       "among-clusters": "Küme eşleme",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Genel giriş"
     },
     "records": {
@@ -813,6 +845,8 @@ const FOOTER_CONTENT = {
       "advfab": "Bằng chứng mạng",
       "among-clusters": "Kết nối cụm",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Cổng vào công khai"
     },
     "records": {
@@ -851,6 +885,8 @@ const FOOTER_CONTENT = {
       "advfab": "Evidenze di rete",
       "among-clusters": "Interconnessione cluster",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Ingresso pubblico"
     },
     "records": {
@@ -889,6 +925,8 @@ const FOOTER_CONTENT = {
       "advfab": "شواهد شبکه",
       "among-clusters": "اتصال خوشه‌ها",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "ورودی عمومی"
     },
     "records": {
@@ -927,6 +965,8 @@ const FOOTER_CONTENT = {
       "advfab": "نیٹ ورک شواہد",
       "among-clusters": "کلسٹر پیئرنگ",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "عوامی داخلہ"
     },
     "records": {
@@ -965,6 +1005,8 @@ const FOOTER_CONTENT = {
       "advfab": "หลักฐานเครือข่าย",
       "among-clusters": "การเชื่อมคลัสเตอร์",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "ทางเข้าสาธารณะ"
     },
     "records": {
@@ -1003,6 +1045,8 @@ const FOOTER_CONTENT = {
       "advfab": "Dowody sieciowe",
       "among-clusters": "Łączenie klastrów",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Publiczne wejście"
     },
     "records": {
@@ -1041,6 +1085,8 @@ const FOOTER_CONTENT = {
       "advfab": "Netwerkbewijs",
       "among-clusters": "Cluster-peering",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Publieke ingang"
     },
     "records": {
@@ -1079,6 +1125,8 @@ const FOOTER_CONTENT = {
       "advfab": "Ushahidi wa mtandao",
       "among-clusters": "Kuunganisha klasta",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Lango la umma"
     },
     "records": {
@@ -1117,6 +1165,8 @@ const FOOTER_CONTENT = {
       "advfab": "Bukti rangkaian",
       "among-clusters": "Persandingan kluster",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Laluan masuk awam"
     },
     "records": {
@@ -1155,6 +1205,8 @@ const FOOTER_CONTENT = {
       "advfab": "Ebidensya ng network",
       "among-clusters": "Pag-uugnay ng cluster",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Pampublikong pasukan"
     },
     "records": {
@@ -1193,6 +1245,8 @@ const FOOTER_CONTENT = {
       "advfab": "Мережеві докази",
       "among-clusters": "З’єднання кластерів",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "Публічний вхід"
     },
     "records": {
@@ -1231,6 +1285,8 @@ const FOOTER_CONTENT = {
       "advfab": "ראיות רשת",
       "among-clusters": "קישור אשכולות",
       "bifurcate": "Bifurcate",
+      "8iops": "8i",
+      "biziops": "Biziops",
       "public-edge": "כניסה ציבורית"
     },
     "records": {
