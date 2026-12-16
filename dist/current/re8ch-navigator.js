@@ -46,7 +46,7 @@ SOFTWARE.
 */
 (() => {
 function themedProductIcon(src, theme) {
-  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
+  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate|8iops|biziops)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
     dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
 }
 
@@ -91,6 +91,8 @@ const PRODUCT_CONFIG = {
   'among-clusters': { label: 'Among Clusters', href: 'https://amocls.org/', icon: 'PRODUCTS/among-clusters/SVG/icon.svg', color: '#6d5dfc' },
   'public-edge': { label: 'Public Edge', href: 'https://pbedge.org/', icon: 'PRODUCTS/public-edge/SVG/icon.svg', color: '#e0700b' },
   bifurcate: { label: 'Bifurcate', href: 'https://bifurc.org/', icon: 'PRODUCTS/bifurcate/SVG/icon.svg', color: '#07856f' },
+  '8iops': { label: '8i', href: 'https://8i.fyi/', icon: 'PRODUCTS/8iops/SVG/icon.svg', color: '#f55b12' },
+  biziops: { label: 'Biziops', href: 'https://bzops.net/', icon: 'PRODUCTS/biziops/SVG/icon.svg', color: '#167ee4' },
 };
 
 const DEFAULT_LINKS = {
