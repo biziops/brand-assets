@@ -36,8 +36,9 @@ const RE8CH_FOOTER_CONFIG = {
     { id: 'registry-image', label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', brandColor: '#12b76a' },
     { id: 'user-hub', label: 'User Hub', href: { en: 'https://auth.re8ch.com/' }, icon: 'PRODUCTS/user-hub/SVG/icon.svg', brandColor: '#0a7fbe' },
     { id: 'advfab', label: 'AdvFab', href: { en: 'https://advfab.org/', 'zh-CN': 'https://advfab.org/zh-CN/' }, icon: 'PRODUCTS/advfab/SVG/icon.svg', brandColor: '#0d9488' },
-    { id: 'among-clusters', label: 'Among Clusters', href: { en: 'https://among-clusters.github.io/website/en/', 'zh-CN': 'https://among-clusters.github.io/website/zh-CN/' }, icon: 'PRODUCTS/among-clusters/SVG/icon.svg', brandColor: '#6d5dfc' },
-    { id: 'public-edge', label: 'Public Edge', href: { en: 'https://public-edge.github.io/website/en/', 'zh-CN': 'https://public-edge.github.io/website/zh-CN/' }, icon: 'PRODUCTS/public-edge/SVG/icon.svg', brandColor: '#e0700b' },
+    { id: 'among-clusters', label: 'Among Clusters', href: { en: 'https://amocls.org/en/', 'zh-CN': 'https://amocls.org/zh-CN/' }, icon: 'PRODUCTS/among-clusters/SVG/icon.svg', brandColor: '#6d5dfc' },
+    { id: 'public-edge', label: 'Public Edge', href: { en: 'https://pbedge.org/en/', 'zh-CN': 'https://pbedge.org/zh-CN/' }, icon: 'PRODUCTS/public-edge/SVG/icon.svg', brandColor: '#e0700b' },
+    { id: 'bifurcate', label: 'Bifurcate', href: { en: 'https://bifurc.org/', 'zh-CN': 'https://bifurc.org/zh/' }, icon: 'ORGS/bifurcate-systems/avatar.svg', brandColor: '#07856f' },
   ],
   companyRecords: [
     {
@@ -236,6 +237,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Account center",
       "advfab": "Network evidence",
       "among-clusters": "Cluster peering",
+      "bifurcate": "Bifurcate",
       "public-edge": "Public ingress"
     },
     "records": {
@@ -273,6 +275,7 @@ const FOOTER_CONTENT = {
       "user-hub": "个人中心",
       "advfab": "网络证据",
       "among-clusters": "集群互联",
+      "bifurcate": "Bifurcate",
       "public-edge": "公共入口"
     },
     "records": {
@@ -310,6 +313,7 @@ const FOOTER_CONTENT = {
       "user-hub": "個人中心",
       "advfab": "網路證據",
       "among-clusters": "叢集互聯",
+      "bifurcate": "Bifurcate",
       "public-edge": "公共入口"
     },
     "records": {
@@ -347,6 +351,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Centro de cuenta",
       "advfab": "Evidencia de red",
       "among-clusters": "Interconexión de clústeres",
+      "bifurcate": "Bifurcate",
       "public-edge": "Entrada pública"
     },
     "records": {
@@ -384,6 +389,7 @@ const FOOTER_CONTENT = {
       "user-hub": "مركز الحساب",
       "advfab": "أدلة الشبكة",
       "among-clusters": "ربط العناقيد",
+      "bifurcate": "Bifurcate",
       "public-edge": "مدخل عام"
     },
     "records": {
@@ -421,6 +427,7 @@ const FOOTER_CONTENT = {
       "user-hub": "खाता केंद्र",
       "advfab": "नेटवर्क साक्ष्य",
       "among-clusters": "क्लस्टर पीयरिंग",
+      "bifurcate": "Bifurcate",
       "public-edge": "सार्वजनिक इनग्रेस"
     },
     "records": {
@@ -458,6 +465,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Central da conta",
       "advfab": "Evidências de rede",
       "among-clusters": "Interconexão de clusters",
+      "bifurcate": "Bifurcate",
       "public-edge": "Entrada pública"
     },
     "records": {
@@ -495,6 +503,7 @@ const FOOTER_CONTENT = {
       "user-hub": "অ্যাকাউন্ট কেন্দ্র",
       "advfab": "নেটওয়ার্ক প্রমাণ",
       "among-clusters": "ক্লাস্টার পিয়ারিং",
+      "bifurcate": "Bifurcate",
       "public-edge": "পাবলিক ইনগ্রেস"
     },
     "records": {
@@ -532,6 +541,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Центр аккаунта",
       "advfab": "Сетевые доказательства",
       "among-clusters": "Связь кластеров",
+      "bifurcate": "Bifurcate",
       "public-edge": "Публичный вход"
     },
     "records": {
@@ -569,6 +579,7 @@ const FOOTER_CONTENT = {
       "user-hub": "アカウントセンター",
       "advfab": "ネットワーク証跡",
       "among-clusters": "クラスター間接続",
+      "bifurcate": "Bifurcate",
       "public-edge": "パブリック入口"
     },
     "records": {
@@ -606,6 +617,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Espace compte",
       "advfab": "Preuves réseau",
       "among-clusters": "Interconnexion de clusters",
+      "bifurcate": "Bifurcate",
       "public-edge": "Entrée publique"
     },
     "records": {
@@ -643,6 +655,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Kontozentrale",
       "advfab": "Netzwerknachweise",
       "among-clusters": "Cluster-Peering",
+      "bifurcate": "Bifurcate",
       "public-edge": "Öffentlicher Eingang"
     },
     "records": {
@@ -680,6 +693,7 @@ const FOOTER_CONTENT = {
       "user-hub": "계정 센터",
       "advfab": "네트워크 증거",
       "among-clusters": "클러스터 피어링",
+      "bifurcate": "Bifurcate",
       "public-edge": "공개 인그레스"
     },
     "records": {
@@ -717,6 +731,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Pusat akun",
       "advfab": "Bukti jaringan",
       "among-clusters": "Peering klaster",
+      "bifurcate": "Bifurcate",
       "public-edge": "Ingress publik"
     },
     "records": {
@@ -754,6 +769,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Hesap merkezi",
       "advfab": "Ağ kanıtı",
       "among-clusters": "Küme eşleme",
+      "bifurcate": "Bifurcate",
       "public-edge": "Genel giriş"
     },
     "records": {
@@ -791,6 +807,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Trung tâm tài khoản",
       "advfab": "Bằng chứng mạng",
       "among-clusters": "Kết nối cụm",
+      "bifurcate": "Bifurcate",
       "public-edge": "Cổng vào công khai"
     },
     "records": {
@@ -828,6 +845,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Centro account",
       "advfab": "Evidenze di rete",
       "among-clusters": "Interconnessione cluster",
+      "bifurcate": "Bifurcate",
       "public-edge": "Ingresso pubblico"
     },
     "records": {
@@ -865,6 +883,7 @@ const FOOTER_CONTENT = {
       "user-hub": "مرکز حساب",
       "advfab": "شواهد شبکه",
       "among-clusters": "اتصال خوشه‌ها",
+      "bifurcate": "Bifurcate",
       "public-edge": "ورودی عمومی"
     },
     "records": {
@@ -902,6 +921,7 @@ const FOOTER_CONTENT = {
       "user-hub": "اکاؤنٹ سینٹر",
       "advfab": "نیٹ ورک شواہد",
       "among-clusters": "کلسٹر پیئرنگ",
+      "bifurcate": "Bifurcate",
       "public-edge": "عوامی داخلہ"
     },
     "records": {
@@ -939,6 +959,7 @@ const FOOTER_CONTENT = {
       "user-hub": "ศูนย์บัญชี",
       "advfab": "หลักฐานเครือข่าย",
       "among-clusters": "การเชื่อมคลัสเตอร์",
+      "bifurcate": "Bifurcate",
       "public-edge": "ทางเข้าสาธารณะ"
     },
     "records": {
@@ -976,6 +997,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Centrum konta",
       "advfab": "Dowody sieciowe",
       "among-clusters": "Łączenie klastrów",
+      "bifurcate": "Bifurcate",
       "public-edge": "Publiczne wejście"
     },
     "records": {
@@ -1013,6 +1035,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Accountcentrum",
       "advfab": "Netwerkbewijs",
       "among-clusters": "Cluster-peering",
+      "bifurcate": "Bifurcate",
       "public-edge": "Publieke ingang"
     },
     "records": {
@@ -1050,6 +1073,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Kituo cha akaunti",
       "advfab": "Ushahidi wa mtandao",
       "among-clusters": "Kuunganisha klasta",
+      "bifurcate": "Bifurcate",
       "public-edge": "Lango la umma"
     },
     "records": {
@@ -1087,6 +1111,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Pusat akaun",
       "advfab": "Bukti rangkaian",
       "among-clusters": "Persandingan kluster",
+      "bifurcate": "Bifurcate",
       "public-edge": "Laluan masuk awam"
     },
     "records": {
@@ -1124,6 +1149,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Account center",
       "advfab": "Ebidensya ng network",
       "among-clusters": "Pag-uugnay ng cluster",
+      "bifurcate": "Bifurcate",
       "public-edge": "Pampublikong pasukan"
     },
     "records": {
@@ -1161,6 +1187,7 @@ const FOOTER_CONTENT = {
       "user-hub": "Центр акаунта",
       "advfab": "Мережеві докази",
       "among-clusters": "З’єднання кластерів",
+      "bifurcate": "Bifurcate",
       "public-edge": "Публічний вхід"
     },
     "records": {
@@ -1198,6 +1225,7 @@ const FOOTER_CONTENT = {
       "user-hub": "מרכז חשבון",
       "advfab": "ראיות רשת",
       "among-clusters": "קישור אשכולות",
+      "bifurcate": "Bifurcate",
       "public-edge": "כניסה ציבורית"
     },
     "records": {
