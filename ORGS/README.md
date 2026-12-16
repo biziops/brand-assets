@@ -6,10 +6,12 @@ enterprise organization directory was checked on 2026-09-28: 28 organizations,
 This directory contains the 24 missing avatars. Existing custom avatars for
 `re8ch`, `advanced-fabrics`, `among-clusters`, and `public-edge` are retained.
 
-Each `avatar.svg` is the editable source; `avatar.png` is its 512 × 512 GitHub
+The approved Bifurcate avatar mirrors `PRODUCTS/bifurcate` and is excluded from the generator.
+
+Each other `avatar.svg` is the editable source; `avatar.png` is its 512 × 512 GitHub
 upload render. The marks use the RE8CH palette and stay legible in GitHub's
 small circular display. Run `python ORGS/generate-avatars.py` to regenerate the
-19 avatars derived from product marks or simple SVG geometry. The five RE8CH
+18 avatars derived from product marks or simple SVG geometry. The five RE8CH
 platform avatars are hand-authored SVG sources.
 
 The three duplicate-name candidates remain distinct organizations:

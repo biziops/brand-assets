@@ -1,4 +1,9 @@
 (() => {
+function themedProductIcon(src, theme) {
+  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
+    dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
+}
+
 const currentScript = document.currentScript;
 const scriptElement = currentScript || document.querySelector('script[src*="/re8ch-footer.js"]');
 const scriptUrl = new URL(scriptElement?.src || 'https://brand-assets.re8ch.com/dist/re8ch-footer.js', document.baseURI);
@@ -32,13 +37,13 @@ const RE8CH_FOOTER_CONFIG = {
     { id: 'aesthete', label: 'Aesthete', href: 'https://aesthete.re8ch.com', icon: 'PRODUCTS/aesthete/SVG/icon.svg', brandColor: '#d6a23e' },
     { id: 'phonaid', label: 'Phonaid', href: { en: 'https://phonaid.com/' }, icon: 'PRODUCTS/phonaid/SVG/icon.svg', brandColor: '#8b5cf6' },
     { id: 'cluster', label: 'Pillars Cloud', href: 'https://cluster.re8ch.com', icon: 'PRODUCTS/pillars-cloud/PNG/icon-64.png', brandColor: '#155eef' },
-    { id: 'observable', label: 'Siren (Observability Tools)', href: 'https://observable.re8ch.com', icon: 'PRODUCTS/siren/PNG/icon-64.png', brandColor: '#f04438' },
-    { id: 'registry-image', label: 'Strata Silica', href: 'https://image.re8ch.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', brandColor: '#12b76a' },
+    { id: 'observable', label: 'Siren (Observability Tools)', href: 'https://srn.observer', icon: 'PRODUCTS/siren/PNG/icon-64.png', brandColor: '#f04438' },
+    { id: 'registry-image', label: 'Strata Silica', href: 'https://stsil.com', icon: 'PRODUCTS/strata-silica/PNG/icon-64.png', brandColor: '#12b76a' },
     { id: 'user-hub', label: 'User Hub', href: { en: 'https://auth.re8ch.com/' }, icon: 'PRODUCTS/user-hub/SVG/icon.svg', brandColor: '#0a7fbe' },
     { id: 'advfab', label: 'AdvFab', href: { en: 'https://advfab.org/', 'zh-CN': 'https://advfab.org/zh-CN/' }, icon: 'PRODUCTS/advfab/SVG/icon.svg', brandColor: '#0d9488' },
     { id: 'among-clusters', label: 'Among Clusters', href: { en: 'https://amocls.org/en/', 'zh-CN': 'https://amocls.org/zh-CN/' }, icon: 'PRODUCTS/among-clusters/SVG/icon.svg', brandColor: '#6d5dfc' },
     { id: 'public-edge', label: 'Public Edge', href: { en: 'https://pbedge.org/en/', 'zh-CN': 'https://pbedge.org/zh-CN/' }, icon: 'PRODUCTS/public-edge/SVG/icon.svg', brandColor: '#e0700b' },
-    { id: 'bifurcate', label: 'Bifurcate', href: { en: 'https://bifurc.org/', 'zh-CN': 'https://bifurc.org/zh/' }, icon: 'ORGS/bifurcate-systems/avatar.svg', brandColor: '#07856f' },
+    { id: 'bifurcate', label: 'Bifurcate', href: { en: 'https://bifurc.org/', 'zh-CN': 'https://bifurc.org/zh/' }, icon: 'PRODUCTS/bifurcate/SVG/icon.svg', brandColor: '#07856f' },
   ],
   companyRecords: [
     {
@@ -1641,7 +1646,7 @@ class Re8chFooter extends HTMLElement {
     const aria = `${label} ${copy.productSuffix}${isActive ? `, ${copy.currentProduct}` : ''}`;
     return `
       <a class="re8ch-footer__product-link" href="${escapeHtml(productHref(product.href, locale))}" data-product-id="${escapeHtml(product.id)}" data-active="${isActive ? 'true' : 'false'}" title="${escapeHtml(aria)}" aria-label="${escapeHtml(aria)}" ${isActive ? 'aria-current="page"' : ''}${style}>
-        ${productIcon(product.icon)}
+        ${productIcon(themedProductIcon(product.icon, this.dataset?.theme))}
         <span dir="auto">${escapeHtml(label)}</span>
       </a>`;
   }
