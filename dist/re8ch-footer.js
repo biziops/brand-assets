@@ -157,7 +157,7 @@ const RE8CH_FOOTER_CONFIG = {
     { id: 'founder', label: 'Founder Profile', href: 'https://2wood.cn/', title: 'Woomoo Neo · 2wood.cn', icon: 'person' },
   ],
   legal: {
-    copyright: '© 2026 RE8CH / 涟源市杨市镇锐奇软件开发工作室 / Reachieve LLC. All rights reserved.',
+    copyright: '© 2026 RE8CH / Reachieve LLC. All rights reserved.',
     icp: '湘ICP备2025130798号-4',
     icpHref: 'https://beian.miit.gov.cn',
     icpLogo: 'national-emblem.png',
@@ -1809,6 +1809,7 @@ class Re8chFooter extends HTMLElement {
     'brand-badge',
     'products-label',
     'product-ids',
+    'region',
     'record-ids',
     'records-visible',
     'hide-products',
@@ -1872,8 +1873,19 @@ class Re8chFooter extends HTMLElement {
       if (this.hasAttribute(attr)) target[key] = this.getAttribute(attr);
     });
 
+    // Jurisdiction is a property of the deployment, never of the chosen language.
+    const hostname = window.location.hostname;
+    const china = hostname === 'www.re8ch.com' || (hostname !== 're8ch.com' &&
+      (this.getAttribute('region') || (scriptUrl.hostname === 'zh-brand-assets.re8ch.com' ? 'china' : 'global')) === 'china');
+    data.legal.china = china;
+    const regionalIds = china ? ['china-business-license', 'icp', 'mps', 'china-credit']
+      : ['reachieve-certificate', 'montana-sos', 'duns'];
+    data.companyRecords = data.companyRecords.filter(({ id }) =>
+      regionalIds.includes(id) || id === 'linkedin' || id === 'crunchbase');
+    if (!china && !this.hasAttribute('address-title')) data.legal.addressTitle = 'Reachieve LLC';
     if (!this.hasAttribute('copyright') && data.legal.copyright === RE8CH_FOOTER_CONFIG.legal.copyright) {
-      data.legal.copyright = data.legal.copyright.replace(FOOTER_CONTENT.en.rights, copy.rights);
+      const owner = china ? '涟源市杨市镇锐奇软件开发工作室' : 'Reachieve LLC';
+      data.legal.copyright = `© 2026 RE8CH / ${owner}. ${copy.rights}`;
     }
     if (!this.hasAttribute('products-label')) data.layout.productsLabel = copy.productsLabel;
     if (!this.hasAttribute('contact-label')) {
@@ -2020,9 +2032,9 @@ class Re8chFooter extends HTMLElement {
           <span title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)}</span></span>
         </nav>
         <nav class="re8ch-footer__filings" aria-label="${escapeHtml(copy.filings)}">
-          <a href="https://re8ch.com/${escapeHtml(routeLocale(locale))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
-          <a href="${escapeHtml(legal.icpHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.icpLogo))}" alt=""><span>${escapeHtml(legal.icp)}</span></a>
-          <a href="${escapeHtml(legal.mpsHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.mpsLogo))}" alt=""><span>${escapeHtml(legal.mps)}</span></a>
+          <a href="https://${legal.china ? 'www.' : ''}re8ch.com/${escapeHtml(routeLocale(locale))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
+          ${legal.china ? `<a href="${escapeHtml(legal.icpHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.icpLogo))}" alt=""><span>${escapeHtml(legal.icp)}</span></a>
+          <a href="${escapeHtml(legal.mpsHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.mpsLogo))}" alt=""><span>${escapeHtml(legal.mps)}</span></a>` : ''}
         </nav>
       </div>`;
   }

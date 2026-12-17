@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-function components(pathname = '/') {
+function components(pathname = '/', hostname = 'example.test') {
   class Element {
     attributes = new Map();
     dataset = {};
@@ -12,7 +12,7 @@ function components(pathname = '/') {
     hasAttribute(name) { return this.attributes.has(name); }
     setAttribute(name, value) { this.attributes.set(name, value); }
   }
-  const window = { location: { hostname: 'example.test', pathname } };
+  const window = { location: { hostname, pathname } };
   const document = { baseURI: 'https://example.test/', documentElement: { dataset: {} }, querySelector: () => null };
   const context = vm.createContext({
     window, document, HTMLElement: Element, URL, customElements: { get() {}, define() {} },
@@ -69,4 +69,22 @@ test('untranslated site routes fall back safely without changing footer language
   fallback.setAttribute('locale', 'unknown');
   fallback.render();
   assert.equal(fallback.lang, 'en');
+});
+
+test('deployment selects records and copyright independently of language', () => {
+  for (const hostname of ['www.re8ch.com', 're8ch.com', '8i.fyi']) {
+    const { footer } = components('/', hostname);
+    for (const locale of ['zh-CN', 'en', 'sv']) {
+      footer.setAttribute('locale', locale);
+      footer.render();
+      const cn = hostname === 'www.re8ch.com';
+      for (const term of ['涟源市', '湘ICP备', '湘公网安备', 'beian.miit.gov.cn', 'beian.mps.gov.cn']) {
+        assert.equal(footer.innerHTML.includes(term), cn, term);
+      }
+      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate']) {
+        assert.equal(footer.innerHTML.includes(term), !cn, term);
+      }
+      assert.equal(footer.componentConfig().companyRecords.length, cn ? 6 : 5);
+    }
+  }
 });
