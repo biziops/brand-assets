@@ -381,6 +381,10 @@ const NAVIGATOR_UI_COPY = {
   fil: { menu: 'Menu', language: 'Wika', theme: 'Tema', darkTheme: 'Madilim na tema', autoTheme: 'Awtomatikong tema', lightTheme: 'Maliwanag na tema', accessibility: 'Pagiging naa-access', accessibilitySettings: 'Mabilisang setting sa accessibility', reduceMotion: 'Bawasan ang galaw', highContrast: 'Mataas na contrast', largerText: 'Mas malaking text', glass: 'Salamin', glassOpacity: 'Opacity ng salamin' },
   uk: { menu: 'Меню', language: 'Мова', theme: 'Тема', darkTheme: 'Темна тема', autoTheme: 'Автоматична тема', lightTheme: 'Світла тема', accessibility: 'Доступність', accessibilitySettings: 'Швидкі налаштування доступності', reduceMotion: 'Менше руху', highContrast: 'Високий контраст', largerText: 'Більший текст', glass: 'Скло', glassOpacity: 'Прозорість скла' },
   he: { menu: 'תפריט', language: 'שפה', theme: 'ערכת נושא', darkTheme: 'ערכת נושא כהה', autoTheme: 'ערכת נושא אוטומטית', lightTheme: 'ערכת נושא בהירה', accessibility: 'נגישות', accessibilitySettings: 'הגדרות נגישות מהירות', reduceMotion: 'הפחתת תנועה', highContrast: 'ניגודיות גבוהה', largerText: 'טקסט גדול יותר', glass: 'זכוכית', glassOpacity: 'אטימות זכוכית' },
+  ha: {"menu": "Jerin zaɓuɓɓuka", "language": "Harshe", "theme": "Jigo", "darkTheme": "Jigo mai duhu", "autoTheme": "Bi jigon na’ura", "lightTheme": "Jigo mai haske", "accessibility": "Sauƙin amfani", "accessibilitySettings": "Saitunan sauƙin amfani na gaggawa", "reduceMotion": "Rage motsi", "highContrast": "Ƙara bambancin launi", "largerText": "Girman rubutu", "glass": "Gilashi", "glassOpacity": "Matakin rashin ganin ta cikin gilashi"},
+  el: {"menu": "Μενού", "language": "Γλώσσα", "theme": "Θέμα", "darkTheme": "Σκούρο θέμα", "autoTheme": "Θέμα συστήματος", "lightTheme": "Ανοιχτό θέμα", "accessibility": "Προσβασιμότητα", "accessibilitySettings": "Γρήγορες ρυθμίσεις προσβασιμότητας", "reduceMotion": "Μείωση κίνησης", "highContrast": "Υψηλή αντίθεση", "largerText": "Μεγαλύτερο κείμενο", "glass": "Γυαλί", "glassOpacity": "Αδιαφάνεια γυαλιού"},
+  cs: {"menu": "Nabídka", "language": "Jazyk", "theme": "Motiv", "darkTheme": "Tmavý motiv", "autoTheme": "Podle systému", "lightTheme": "Světlý motiv", "accessibility": "Přístupnost", "accessibilitySettings": "Rychlé nastavení přístupnosti", "reduceMotion": "Omezit pohyb", "highContrast": "Vysoký kontrast", "largerText": "Větší text", "glass": "Sklo", "glassOpacity": "Neprůhlednost skla"},
+  sv: {"menu": "Meny", "language": "Språk", "theme": "Tema", "darkTheme": "Mörkt tema", "autoTheme": "Följ systemtemat", "lightTheme": "Ljust tema", "accessibility": "Tillgänglighet", "accessibilitySettings": "Snabbinställningar för tillgänglighet", "reduceMotion": "Minska rörelser", "highContrast": "Hög kontrast", "largerText": "Större text", "glass": "Glas", "glassOpacity": "Glasets opacitet"},
 };
 
 function escapeHtml(value) {
@@ -475,7 +479,9 @@ function normalizeNavigatorLocale(locale) {
   if (['zh', 'zh-cn', 'zh-hans', 'zh-hans-cn'].includes(normalized)) return 'zh-CN';
   if (['zh-tw', 'zh-hant', 'zh-hant-tw', 'zh-hk', 'zh-mo'].includes(normalized)) return 'zh-TW';
   if (normalized === 'pt' || normalized.startsWith('pt-')) return 'pt-BR';
-  return Object.keys(NAVIGATOR_UI_COPY).find((key) => localeKey(key) === normalized) || normalized;
+  return Object.keys(NAVIGATOR_UI_COPY).find((key) => localeKey(key) === normalized)
+    || Object.keys(NAVIGATOR_UI_COPY).find((key) => key === normalized.split('-')[0])
+    || normalized;
 }
 
 function localizedValue(label, locale) {
@@ -723,8 +729,8 @@ class Re8chNavigator extends HTMLElement {
         <svg width="0" height="0" aria-hidden="true" style="position:absolute">
           <defs>
             <filter id="edge-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-              <feImage preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='30'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2380ff80'/%3E%3Cstop offset='.22' stop-color='%23808080'/%3E%3Cstop offset='.78' stop-color='%23808080'/%3E%3Cstop offset='1' stop-color='%23800080'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23a)'/%3E%3C/svg%3E" result="map"/>
-              <feDisplacementMap in="SourceGraphic" in2="map" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+              <feImage preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='30'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2380ff80'/%3E%3Cstop offset='.13' stop-color='%23808080'/%3E%3Cstop offset='.87' stop-color='%23808080'/%3E%3Cstop offset='1' stop-color='%23800080'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23a)'/%3E%3C/svg%3E" result="map"/>
+              <feDisplacementMap in="SourceGraphic" in2="map" scale="10" xChannelSelector="R" yChannelSelector="G"/>
             </filter>
           </defs>
         </svg>
@@ -890,6 +896,8 @@ class Re8chNavigator extends HTMLElement {
     // A single page can scroll from a dark photograph to a white section.
     if (strip && document.elementsFromPoint) {
       const zones = [...strip.children].filter(el => el.matches('a,button,div'));
+      const mark = this.data.productId === '8iops' && strip.querySelector('.re8ch-nav__mark img');
+      const original = mark && mark.src;
       let frame = 0;
       const sample = () => {
         frame = 0;
@@ -906,6 +914,10 @@ class Re8chNavigator extends HTMLElement {
           return false;
         });
         zones.forEach((zone, index) => zone.toggleAttribute('data-light-ink', ink[index]));
+        if (mark) {
+          const src = ink[0] ? original.replace('/icon.svg', '/icon-dark.svg') : original;
+          if (mark.src !== src) mark.src = src;
+        }
       };
       const schedule = () => { if (!frame) frame = requestAnimationFrame(sample); };
       for (const name of ['scroll', 'resize', 'load', 're8ch-theme-change']) {

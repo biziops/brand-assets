@@ -724,12 +724,12 @@ label:focus-within {
 .re8ch-nav::before {
   content:""; position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(to bottom,#ffffff47,transparent 3px,transparent calc(100% - 3px),#ffffff38);
-  -webkit-backdrop-filter:blur(3px) saturate(145%);
-  backdrop-filter:blur(3px) saturate(145%);
+  -webkit-backdrop-filter:saturate(115%);
+  backdrop-filter:saturate(115%);
   box-shadow:inset 0 1px #ffffff85,inset 0 -1px #ffffff57,0 1px #1027381f,0 2px 7px #142d4610;
 }
 @supports (backdrop-filter:url(#edge-lens)) {
-  .re8ch-nav::before { backdrop-filter:blur(2.6px) saturate(150%) url(#edge-lens) }
+  .re8ch-nav::before { backdrop-filter:saturate(115%) url(#edge-lens) }
 }
 .re8ch-nav::after {display:none}
 .re8ch-nav .re8ch-nav__inner { position:relative; min-height:30px; max-width:none; padding-inline:10px; gap:8px }
@@ -798,7 +798,7 @@ label:focus-within {
   background:radial-gradient(ellipse 140px 26px at var(--shine-x,-200px) 0,#ffffff3d,transparent);
 }
 .re8ch-nav__inner :is(strong,.re8ch-nav__link,.re8ch-nav__action,button) {
-  text-shadow:0 0 2px var(--halo,#fff),0 0 5px var(--halo,#fff);
+  text-shadow:none;
 }
 .re8ch-nav__inner :is(.re8ch-nav__brand strong,.re8ch-nav__link,.re8ch-nav__action) {
   color:var(--crystal-ink);
@@ -821,7 +821,7 @@ label:focus-within {
 }
 .re8ch-nav__inner .re8ch-nav__theme-zone {border-radius:50%;color:var(--crystal-ink)}
 .re8ch-nav .re8ch-nav__mark img {
-  filter:saturate(1.2) drop-shadow(0 1px .55px #fff) drop-shadow(0 0 5px #ffffffae);
+  filter:none;
 }
 .re8ch-nav .re8ch-nav__popover {
   background:linear-gradient(142deg,#ffffff9e,transparent 62%),rgb(233 245 255 / .74);
@@ -848,8 +848,7 @@ label:focus-within {
   --halo:#0a1524;
 }
 .re8ch-nav__inner :is(.re8ch-nav__links > a,.re8ch-nav__brand strong,.re8ch-nav__action,.re8ch-nav__language-button,.re8ch-nav__icon-button,.re8ch-nav__theme-control) {
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+
   border-radius:12px;
 }
 .re8ch-nav__menu span:not(.re8ch-nav__sr) {background:var(--crystal-ink)}
@@ -859,46 +858,29 @@ label:focus-within {
 }
 .re8ch-nav__inner :is(.re8ch-nav__theme-zone[aria-current=true],button:hover,button[aria-expanded=true]) svg {filter:none}
 
-/* Bevel and a narrow specular cut inside the lettering only. */
-@supports (background-clip:text) {
-  @media (forced-colors:none) {
-    .re8ch-nav__inner {
-      --facet:#12324ebf;
-      --depth:#05203686;
-      --reflection:#6694aeca;
-      --rim:#102d46bb;
-    }
-    .re8ch-nav__inner [data-light-ink] {
-      --facet:#e0f6ffcc;
-      --depth:#b2def977;
-      --reflection:#fff;
-      --rim:#ecfaffc9;
-    }
+/* Clear glyph cores. Opposing, unblurred edges follow the counters too. */
+.re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
+  font-size:14px;
+  font-weight:900;
+  letter-spacing:-.015em;
+  line-height:1.3;
+}
+@supports (-webkit-text-stroke:1px currentColor) {
+  @media (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
     .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__brand strong,.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__locale-label,.glass-label) {
-      font-weight:700;
-      letter-spacing:.005em;
-      background-image:linear-gradient(var(--cut,142deg),var(--reflection) 12%,var(--facet) 26%,var(--depth) 45%,var(--reflection) 51%,var(--facet) 56%,var(--depth) 70%,var(--facet) 86%);
-      -webkit-background-clip:text;
-      background-clip:text;
       -webkit-text-fill-color:transparent;
-      -webkit-text-stroke:.28px var(--rim);
-      text-shadow:none;
-      filter:none;
+      -webkit-text-stroke:.68px currentColor;
+      font-weight:800;
     }
     .re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
-      --cut:171deg;
-      font-weight:850;
-      -webkit-text-stroke:.42px var(--rim);
-      filter:drop-shadow(0 .65px .35px rgb(0 20 40 / 25%));
-      font-size:14px;
-      letter-spacing:-.025em;
-      line-height:1.3;
+      font-weight:900;
+      -webkit-text-stroke-width:.85px;
+      filter:drop-shadow(0 .65px 0 #00142480);
     }
   }
 }
-.re8ch-nav__inner [data-light-ink] :is(button:hover,button[aria-expanded=true],a:hover) {
-  --facet:#12324ebf;
-  --depth:#05203686;
-  --reflection:#6694aeca;
-  --rim:#102d46bb;
+
+:host-context(:root[data-re8ch-high-contrast="true"]) .re8ch-nav__inner :is(strong,a,.glass-label,.re8ch-nav__locale-label) {
+  -webkit-text-fill-color:currentColor !important;
+  -webkit-text-stroke:0 !important;
 }
