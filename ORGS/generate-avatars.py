@@ -10,9 +10,6 @@ PRODUCTS = ROOT.parent / "PRODUCTS"
 NS = "{http://www.w3.org/2000/svg}"
 
 PRODUCT_MARKS = {
-    "aesthete-robotics": "aesthete",
-    "anycam-app": "anycam",
-    "anysiteonearth": "anysiteonearth",
     "compocv": "compocv",
     "lizhang-ledger": "lizhang-ledger",
     "phonaid": "phonaid",
