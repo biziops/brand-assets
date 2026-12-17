@@ -776,3 +776,17 @@ re8ch-footer .product-directory .re8ch-footer__product-link :is(img,svg) {
 @media(max-width:480px) {
   re8ch-footer .product-directory { grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px }
 }
+
+/* Compact product index and legal rails. */
+re8ch-footer .re8ch-footer { padding:6px 16px 3px }
+re8ch-footer .product-directory {grid-template-columns:repeat(8,minmax(0,1fr));gap:2px 6px;padding:9px 0}
+re8ch-footer .product-directory .re8ch-footer__rail-label {padding:0 5px 4px;font-size:10px;min-height:14px}
+re8ch-footer .product-directory .re8ch-footer__product-link {padding:4px 5px;gap:5px;font-size:10px;min-height:22px;border-radius:6px}
+re8ch-footer .product-directory .re8ch-footer__product-link :is(img,svg) {width:14px;height:14px}
+@media(max-width:950px){re8ch-footer .product-directory {grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){re8ch-footer .product-directory {grid-template-columns:repeat(2,minmax(0,1fr))}}
+re8ch-footer .re8ch-footer__records-section {margin:0;padding:0}
+re8ch-footer .re8ch-footer__rail-shell--records {padding-block:0;margin-block:0}
+re8ch-footer .re8ch-footer__inner > :last-child {padding-block:3px; margin-block:0}
+re8ch-footer .product-directory {padding-block:4px}
+re8ch-footer .product-directory .re8ch-footer__product-link {padding-block:2px;min-height:18px}

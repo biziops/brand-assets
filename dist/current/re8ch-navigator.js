@@ -720,6 +720,14 @@ class Re8chNavigator extends HTMLElement {
 
     const markup = `
       <nav class="re8ch-nav" aria-label="${escapeHtml(brand)}">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+          <defs>
+            <filter id="edge-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feImage preserveAspectRatio="none" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='30'%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%2380ff80'/%3E%3Cstop offset='.22' stop-color='%23808080'/%3E%3Cstop offset='.78' stop-color='%23808080'/%3E%3Cstop offset='1' stop-color='%23800080'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23a)'/%3E%3C/svg%3E" result="map"/>
+              <feDisplacementMap in="SourceGraphic" in2="map" scale="17" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+          </defs>
+        </svg>
         <div class="re8ch-nav__inner">
           <a class="re8ch-nav__brand" href="${escapeHtml(homeHref)}" aria-label="${escapeHtml(brand)}">
             <span class="re8ch-nav__mark"><img src="${escapeHtml(iconHref)}" alt="" decoding="async"></span>
