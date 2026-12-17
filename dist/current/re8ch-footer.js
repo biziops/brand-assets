@@ -1879,9 +1879,9 @@ class Re8chFooter extends HTMLElement {
       (this.getAttribute('region') || (scriptUrl.hostname === 'zh-brand-assets.re8ch.com' ? 'china' : 'global')) === 'china');
     data.legal.china = china;
     const regionalIds = china ? ['china-business-license', 'icp', 'mps', 'china-credit']
-      : ['reachieve-certificate', 'montana-sos', 'duns'];
+      : ['reachieve-certificate', 'montana-sos', 'duns', 'linkedin', 'crunchbase'];
     data.companyRecords = data.companyRecords.filter(({ id }) =>
-      regionalIds.includes(id) || id === 'linkedin' || id === 'crunchbase');
+      regionalIds.includes(id));
     if (!china && !this.hasAttribute('address-title')) data.legal.addressTitle = 'Reachieve LLC';
     if (!this.hasAttribute('copyright') && data.legal.copyright === RE8CH_FOOTER_CONFIG.legal.copyright) {
       const owner = china ? '涟源市杨市镇锐奇软件开发工作室' : 'Reachieve LLC';
