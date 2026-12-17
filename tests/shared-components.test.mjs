@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261217-0e183a5';
+  const version = '20261217-080572a';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -150,13 +150,13 @@ test('all 27 locales cover every product, brand and record detail', () => {
         assert.ok(!html.includes(`${product.label} ·`), `${locale}: mixed product label`);
       }
     }
-    assert.equal(config.companyRecords.length, 9);
+    assert.equal(config.companyRecords.length, 5);
     for (const record of config.companyRecords) {
       for (const key of ['name', 'description', 'detail', 'action']) assert.ok(record[key], `${locale}: ${record.id}.${key}`);
       assert.ok(!record.detail.includes('{name}'));
       if (!locale.startsWith('zh')) assert.ok(!record.detail.includes('公开'));
     }
-    assert.equal(config.companyRecords.find(record => record.id === 'icp').description, '湘ICP备2025130798号-4');
+    assert.ok(!config.companyRecords.some(record => record.id === 'icp'));
     assert.equal(config.companyRecords.find(record => record.id === 'duns').description, '12-474-2472');
   }
 });
