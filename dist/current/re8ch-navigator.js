@@ -885,6 +885,13 @@ class Re8chNavigator extends HTMLElement {
 
   bindEvents() {
     const { signal } = this.abortController;
+    const strip = this.shadowRoot.querySelector('.re8ch-nav__inner');
+    if (strip && window.matchMedia?.('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+      strip.addEventListener('pointermove', event => {
+        strip.style.setProperty('--shine-x', (event.clientX - strip.getBoundingClientRect().left) + 'px');
+      }, { signal, passive:true });
+      strip.addEventListener('pointerleave', () => strip.style.removeProperty('--shine-x'), { signal });
+    }
     const menuButton = this.shadowRoot.querySelector('.re8ch-nav__menu');
     const panel = this.shadowRoot.querySelector('.re8ch-nav__panel');
     menuButton?.addEventListener('click', () => {
