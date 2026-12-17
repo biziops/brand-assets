@@ -858,25 +858,18 @@ label:focus-within {
 }
 .re8ch-nav__inner :is(.re8ch-nav__theme-zone[aria-current=true],button:hover,button[aria-expanded=true]) svg {filter:none}
 
-/* Clear glyph cores. Opposing, unblurred edges follow the counters too. */
+/* A fine refractive edge keeps the letterforms readable on moving backgrounds. */
 .re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
-  font-size:14px;
-  font-weight:900;
-  letter-spacing:-.015em;
-  line-height:1.3;
+  font-size:21px;
+  font-weight:650;
+  letter-spacing:-.03em;
+  line-height:1.1;
 }
-@supports (-webkit-text-stroke:1px currentColor) {
-  @media (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
-    .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__brand strong,.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__locale-label,.glass-label) {
-      -webkit-text-fill-color:transparent;
-      -webkit-text-stroke:.68px currentColor;
-      font-weight:800;
-    }
-    .re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
-      font-weight:900;
-      -webkit-text-stroke-width:.85px;
-      filter:drop-shadow(0 .65px 0 #00142480);
-    }
+@media (forced-colors:none) and (not (prefers-reduced-transparency:reduce)) {
+  .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__brand strong,.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__locale-label,.glass-label) {
+    -webkit-text-fill-color:color-mix(in srgb,currentColor 68%,transparent);
+    -webkit-text-stroke:.26px currentColor;
+    text-shadow:0 .45px 0 color-mix(in srgb,var(--halo,white) 45%,transparent);
   }
 }
 
@@ -885,18 +878,14 @@ label:focus-within {
   -webkit-text-stroke:0 !important;
 }
 
-/* Keep the optical strip fixed while the type fills its height. */
-.re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
-  font-size:28px;
-  line-height:30px;
-}
 .re8ch-nav__inner :is(.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__language-button) {
-  font-size:20px;
+  font-size:15px;
+  font-weight:550;
   height:26px;
   line-height:1;
 }
-.re8ch-nav__inner .re8ch-nav__locale-label {font-size:18px}
-.re8ch-nav__inner .glass-label {font-size:20px}
+.re8ch-nav__inner .re8ch-nav__locale-label {font-size:13px;font-weight:600}
+.re8ch-nav__inner .glass-label {font-size:15px;font-weight:550}
 .re8ch-nav__inner .directory-links a {font-size:15px;line-height:1.25;padding:7px 10px}
 .re8ch-nav__inner .directory-panel[data-open] {width:min(390px,92vw);grid-template-columns:140px minmax(0,1fr)}
 .re8ch-nav__inner .poster {
@@ -917,9 +906,8 @@ label:focus-within {
   }
   .directory-links a:is(:hover,:focus-visible) {background:#fff6;box-shadow:var(--crystal-edge)}
   .re8ch-nav .re8ch-nav__inner .directory-links a {
-    -webkit-text-fill-color:transparent;
-    -webkit-text-stroke:.72px currentColor;
-    font-weight:800;
+    font-weight:550;
+    letter-spacing:-.01em;
   }
 }
 @media(max-width:860px) {
