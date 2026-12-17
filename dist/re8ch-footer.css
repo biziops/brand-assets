@@ -763,8 +763,8 @@ re8ch-footer .product-directory {
   flex-wrap:wrap;
   align-items:center;
   justify-content:center;
-  gap:18px 0;
-  padding:20px 0 19px;
+  gap:5px 0;
+  padding:10px 0;
   container-type:inline-size;
 }
 /* Engraved ribbons, fine waves and guilloche rosettes print to all four edges. */
@@ -784,7 +784,7 @@ re8ch-footer .re8ch-footer::before {
   re8ch-footer .re8ch-footer::before {display:none}
 }
 re8ch-footer .product-directory .re8ch-footer__product-link {
-  flex:1 0 6.25%;
+  flex:1 0 auto;
   flex-direction:row;
   justify-content:center;
   align-items:center;
@@ -792,7 +792,7 @@ re8ch-footer .product-directory .re8ch-footer__product-link {
   padding:0 2px;
   box-sizing:border-box;
   min-width:0;
-  min-height:44px;
+  min-height:32px;
   text-align:start;
   font-size:var(--caption,10px);
   font-weight:550;
@@ -812,7 +812,7 @@ re8ch-footer .product-directory .re8ch-footer__product-link :is(img,svg) {
   height:var(--size,34px);
   object-fit:contain;
   opacity:1;
-  filter:drop-shadow(0 3px 5px color-mix(in srgb,var(--item-color) 16%,transparent));
+  filter:drop-shadow(0 1px 2px color-mix(in srgb,var(--item-color) 16%,transparent));
   transition:transform .23s ease;
 }
 re8ch-footer .product-directory [data-product-id] span {min-width:0;max-width:78px;margin:0;text-wrap:balance}
@@ -829,29 +829,32 @@ re8ch-footer .product-directory .re8ch-footer__product-link:focus-visible {
 @media(prefers-reduced-motion:no-preference) {
   re8ch-footer .product-directory a:is(:hover,:focus-visible) :is(img,svg) {transform:translateY(-3px) scale(1.09)}
 }
-re8ch-footer .product-directory [data-product-id="compocv"] {--size:36px;--lift:-7px;--caption:10px}
-re8ch-footer .product-directory [data-product-id="ledger"] {--size:29px;--lift:10px}
-re8ch-footer .product-directory [data-product-id="anysite"] {--size:38px;--lift:-11px}
-re8ch-footer .product-directory [data-product-id="anycam"] {--size:45px;--lift:5px;--caption:11px}
-re8ch-footer .product-directory [data-product-id="aesthete"] {--size:32px;--lift:12px}
-re8ch-footer .product-directory [data-product-id="phonaid"] {--size:39px;--lift:-9px}
-re8ch-footer .product-directory [data-product-id="cluster"] {--size:48px;--lift:3px;--caption:11px}
-re8ch-footer .product-directory [data-product-id="observable"] {--size:32px;--lift:9px;--caption:9px}
-re8ch-footer .product-directory [data-product-id="registry-image"] {--size:40px;--lift:-10px}
-re8ch-footer .product-directory [data-product-id="user-hub"] {--size:34px;--lift:7px}
-re8ch-footer .product-directory [data-product-id="advfab"] {--size:40px;--lift:-6px;--caption:11px}
-re8ch-footer .product-directory [data-product-id="among-clusters"] {--size:30px;--lift:10px;--caption:9px}
-re8ch-footer .product-directory [data-product-id="public-edge"] {--size:43px;--lift:-8px}
-re8ch-footer .product-directory [data-product-id="bifurcate"] {--size:31px;--lift:9px}
-re8ch-footer .product-directory [data-product-id="8iops"] {--size:44px;--lift:-5px;--caption:12px}
-re8ch-footer .product-directory [data-product-id="biziops"] {--size:41px;--lift:10px}
-@container (max-width:1510px) {
+re8ch-footer .product-directory [data-product-id="compocv"] {--size:22px;--lift:-3px;--caption:10px}
+re8ch-footer .product-directory [data-product-id="ledger"] {--size:18px;--lift:4px}
+re8ch-footer .product-directory [data-product-id="anysite"] {--size:23px;--lift:-4px}
+re8ch-footer .product-directory [data-product-id="anycam"] {--size:27px;--lift:2px;--caption:11px}
+re8ch-footer .product-directory [data-product-id="aesthete"] {--size:20px;--lift:5px}
+re8ch-footer .product-directory [data-product-id="phonaid"] {--size:24px;--lift:-3px}
+re8ch-footer .product-directory [data-product-id="cluster"] {--size:29px;--lift:1px;--caption:11px}
+re8ch-footer .product-directory [data-product-id="observable"] {--size:20px;--lift:3px;--caption:9px}
+re8ch-footer .product-directory [data-product-id="registry-image"] {--size:24px;--lift:-4px}
+re8ch-footer .product-directory [data-product-id="user-hub"] {--size:21px;--lift:3px}
+re8ch-footer .product-directory [data-product-id="advfab"] {--size:24px;--lift:-2px;--caption:11px}
+re8ch-footer .product-directory [data-product-id="among-clusters"] {--size:18px;--lift:4px;--caption:9px}
+re8ch-footer .product-directory [data-product-id="public-edge"] {--size:26px;--lift:-3px}
+re8ch-footer .product-directory [data-product-id="bifurcate"] {--size:19px;--lift:3px}
+re8ch-footer .product-directory [data-product-id="8iops"] {--size:27px;--lift:-2px;--caption:12px}
+re8ch-footer .product-directory [data-product-id="biziops"] {--size:25px;--lift:4px}
+@media (pointer:coarse) {
+  re8ch-footer .product-directory .re8ch-footer__product-link {min-height:44px}
+}
+@container (max-width:1230px) {
   re8ch-footer .product-directory .re8ch-footer__product-link {flex-basis:12.5%}
 }
-@container (max-width:790px) {
+@container (max-width:850px) {
   re8ch-footer .product-directory .re8ch-footer__product-link {flex-basis:25%}
 }
-@container (max-width:410px) {
+@container (max-width:340px) {
   re8ch-footer .product-directory .re8ch-footer__product-link {flex-basis:50%;justify-content:flex-start;padding-inline-start:5%}
 }
 
