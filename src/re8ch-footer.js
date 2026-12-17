@@ -1,5 +1,8 @@
 (() => {
 function themedProductIcon(src, theme) {
+  if (theme === 'dark' && /PRODUCTS\/(?:anycam|anysiteonearth|user-hub)\/SVG\/icon\.svg/.test(src)) {
+    return src.replace('/icon.svg', '/icon-invert.svg');
+  }
   return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate|8iops|biziops)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
     dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
 }
@@ -1706,7 +1709,7 @@ class Re8chFooter extends HTMLElement {
     return `
       <a class="re8ch-footer__product-link" href="${escapeHtml(productHref(product.href, locale))}" data-product-id="${escapeHtml(product.id)}" data-active="${isActive ? 'true' : 'false'}" title="${escapeHtml(aria)}" aria-label="${escapeHtml(aria)}" ${isActive ? 'aria-current="page"' : ''}${style}>
         ${productIcon(themedProductIcon(product.icon, this.dataset?.theme))}
-        <span dir="auto">${escapeHtml(label)}</span>
+        <span dir="auto">${escapeHtml(product.id === "observable" ? "Siren" : label)}</span>
       </a>`;
   }
 

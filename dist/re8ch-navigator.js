@@ -747,7 +747,7 @@ class Re8chNavigator extends HTMLElement {
               ${links.slice(0, 2).map(link => this.renderLink(link, locale)).join('')}
               ${links.length > 2 ? `
                 <div class="re8ch-nav__menu-wrap directory">
-                  <button class="re8ch-nav__language-button" type="button" data-re8ch-menu-button="directory" aria-expanded="false">${escapeHtml(ui.menu)} <span aria-hidden="true">⌄</span></button>
+                  <button class="re8ch-nav__language-button" type="button" data-re8ch-menu-button="directory" aria-expanded="false"><span class="glass-label">${escapeHtml(ui.menu)}</span> <span aria-hidden="true">⌄</span></button>
                   <div class="re8ch-nav__popover directory-panel" data-re8ch-menu="directory">
                     <a href="${escapeHtml(homeHref)}" class="poster">
                       <img alt="" src="${escapeHtml(iconHref)}"><strong>${escapeHtml(brand)} ↗</strong>
