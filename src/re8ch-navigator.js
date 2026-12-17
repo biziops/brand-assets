@@ -695,7 +695,8 @@ class Re8chNavigator extends HTMLElement {
       this.getAttribute('extra-actions'),
       config.extraActions[productId] || []
     );
-    const brand = this.getAttribute('brand') || (productId === 're8ch' ? product.label : `RE8CH ${product.label}`);
+    const title = this.getAttribute('brand') || product.label;
+    const brand = productId === 're8ch' ? title : title.replace(/^RE8CH\s+/i, '');
     const homeHref = route?.home || this.getAttribute('home-href') || product.href || '/';
     return { productId, product, locale, links, languages, languageCatalog, languageMode, extraActions, brand, homeHref };
   }
