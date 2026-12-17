@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261217-503d2f5';
+  const version = '20261217-5a4dc83';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -285,5 +285,17 @@ test('approved transparent marks have a distinct dark palette and share the same
     assert.ok(light.includes(png) && dark.includes(png));
     assert.match(dark, /filter="url\(#night\)"/);
     assert.doesNotMatch(light + dark, /<rect/);
+  }
+});
+
+test('product navigation uses standalone names while keeping the corporate title', () => {
+  const { Class } = load('navigator');
+  for (const [product, brand, expected] of [
+    ['8iops', null, '8i'], ['biziops', 'Re8ch Biziops', 'Biziops'],
+    ['public-edge', 'Public Edge', 'Public Edge'], ['re8ch', 'RE8CH Studio', 'RE8CH Studio'],
+  ]) {
+    const nav = new Class();
+    nav.getAttribute = key => ({product, brand})[key] || null;
+    assert.equal(nav.data.brand, expected);
   }
 });
