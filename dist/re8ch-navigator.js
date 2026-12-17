@@ -45,11 +45,6 @@ SOFTWARE.
 
 */
 (() => {
-function themedProductIcon(src, theme) {
-  return String(src || '').replace(/(PRODUCTS\/(?:among-clusters|advfab|public-edge|bifurcate|8iops|biziops)\/SVG\/)icon(?:-dark|-light)?\.svg/, (_, dir) =>
-    dir + (theme === 'dark' ? 'icon-dark.svg' : 'icon-light.svg'));
-}
-
 const currentScript = document.currentScript;
 const scriptElement = currentScript || document.querySelector('script[src*="/re8ch-navigator.js"]');
 const scriptUrl = new URL(scriptElement?.src || 'https://brand-assets.re8ch.com/dist/re8ch-navigator.js', document.baseURI);
@@ -73,6 +68,197 @@ const STORAGE_KEYS = {
 const USER_HUB_ORIGIN = new URL(USER_HUB_URL).origin;
 const GO_TRUE_MESSAGE_TYPE = 're8ch-gotrue-session';
 const GO_TRUE_CHANNEL = 're8ch-gotrue-session';
+
+const SITE_ROUTES = {
+  "public-edge": {
+    "en": {
+      "home": "/en/",
+      "links": [
+        {
+          "label": "Selector",
+          "href": "/en/#selector"
+        },
+        {
+          "label": "Components",
+          "href": "/en/#components"
+        },
+        {
+          "label": "Boundaries",
+          "href": "/en/#boundaries"
+        },
+        {
+          "label": "Install",
+          "href": "/en/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/wiki/"
+        },
+        {
+          "label": "Community",
+          "href": "/community/"
+        }
+      ]
+    },
+    "zh-CN": {
+      "home": "/zh-CN/",
+      "links": [
+        {
+          "label": "选择器",
+          "href": "/zh-CN/#selector"
+        },
+        {
+          "label": "组件",
+          "href": "/zh-CN/#components"
+        },
+        {
+          "label": "边界",
+          "href": "/zh-CN/#boundaries"
+        },
+        {
+          "label": "安装",
+          "href": "/zh-CN/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/wiki/"
+        },
+        {
+          "label": "社区",
+          "href": "/community/"
+        }
+      ]
+    }
+  },
+  "advfab": {
+    "en": {
+      "home": "/",
+      "links": [
+        {
+          "label": "Evidence",
+          "href": "/#evidence"
+        },
+        {
+          "label": "Questions",
+          "href": "/#questions"
+        },
+        {
+          "label": "Boundaries",
+          "href": "/#boundaries"
+        },
+        {
+          "label": "Install",
+          "href": "/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/handbook/"
+        },
+        {
+          "label": "Community",
+          "href": "/community/"
+        },
+        {
+          "label": "Snapshot",
+          "href": "/snapshot/"
+        }
+      ]
+    },
+    "zh-CN": {
+      "home": "/zh-CN/",
+      "links": [
+        {
+          "label": "证据",
+          "href": "/zh-CN/#evidence"
+        },
+        {
+          "label": "问题",
+          "href": "/zh-CN/#questions"
+        },
+        {
+          "label": "边界",
+          "href": "/zh-CN/#boundaries"
+        },
+        {
+          "label": "安装",
+          "href": "/zh-CN/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/handbook/"
+        },
+        {
+          "label": "社区",
+          "href": "/community/"
+        },
+        {
+          "label": "快照",
+          "href": "/zh-CN/snapshot/"
+        }
+      ]
+    }
+  },
+  "among-clusters": {
+    "en": {
+      "home": "/en/",
+      "links": [
+        {
+          "label": "Handshake",
+          "href": "/en/#handshake"
+        },
+        {
+          "label": "Trust model",
+          "href": "/en/#trust"
+        },
+        {
+          "label": "Components",
+          "href": "/en/#components"
+        },
+        {
+          "label": "Install",
+          "href": "/en/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/wiki/"
+        },
+        {
+          "label": "Community",
+          "href": "/community/"
+        }
+      ]
+    },
+    "zh-CN": {
+      "home": "/zh-CN/",
+      "links": [
+        {
+          "label": "握手",
+          "href": "/zh-CN/#handshake"
+        },
+        {
+          "label": "信任模型",
+          "href": "/zh-CN/#trust"
+        },
+        {
+          "label": "组件",
+          "href": "/zh-CN/#components"
+        },
+        {
+          "label": "安装",
+          "href": "/zh-CN/#install"
+        },
+        {
+          "label": "Wiki",
+          "href": "/wiki/"
+        },
+        {
+          "label": "社区",
+          "href": "/community/"
+        }
+      ]
+    }
+  }
+};
 
 const PRODUCT_CONFIG = {
   re8ch: { label: 'RE8CH', href: 'https://re8ch.com', icon: 'SVG/logo.svg', color: '#2563eb' },
@@ -488,7 +674,8 @@ class Re8chNavigator extends HTMLElement {
     const productId = normalizeProductId(this.getAttribute('product'));
     const product = config.products[productId] || config.products.re8ch;
     const locale = this.getAttribute('locale') || document.documentElement.lang || 'en';
-    const links = parseJsonAttribute(
+    const route = SITE_ROUTES[productId]?.[locale];
+    const links = route?.links || parseJsonAttribute(
       this.getAttribute('links'),
       config.links[productId] || (productId === 're8ch' ? DEFAULT_LINKS.re8ch : DEFAULT_LINKS.product)
     );
@@ -503,7 +690,7 @@ class Re8chNavigator extends HTMLElement {
       config.extraActions[productId] || []
     );
     const brand = this.getAttribute('brand') || (productId === 're8ch' ? product.label : `RE8CH ${product.label}`);
-    const homeHref = this.getAttribute('home-href') || product.href || '/';
+    const homeHref = route?.home || this.getAttribute('home-href') || product.href || '/';
     return { productId, product, locale, links, languages, languageCatalog, languageMode, extraActions, brand, homeHref };
   }
 
@@ -515,7 +702,8 @@ class Re8chNavigator extends HTMLElement {
     const sticky = this.getAttribute('sticky') || 'true';
     const maxWidth = this.getAttribute('max-width') || '1240px';
     const activeColor = product.color || '#2563eb';
-    const iconHref = product.icon?.startsWith('http') ? product.icon : `${ASSET_BASE}/${product.icon}${ASSET_QUERY}`;
+    const icon = PRODUCT_CONFIG[productId]?.icon || product.icon;
+    const iconHref = icon?.startsWith('http') ? icon : `${ASSET_BASE}/${icon}${ASSET_QUERY}`;
     const resolvedLanguages = resolveLanguages(languageCatalog, languages, locale, languageMode);
     const quickActions = extraActions.filter((action) => isAuthAction(action, locale));
     const identity = this.goTrueIdentity || null;
@@ -534,7 +722,7 @@ class Re8chNavigator extends HTMLElement {
       <nav class="re8ch-nav" aria-label="${escapeHtml(brand)}">
         <div class="re8ch-nav__inner">
           <a class="re8ch-nav__brand" href="${escapeHtml(homeHref)}" aria-label="${escapeHtml(brand)}">
-            <span class="re8ch-nav__mark"><img src="${escapeHtml(themedProductIcon(iconHref, this.getAttribute('data-theme')))}" alt="" decoding="async"></span>
+            <span class="re8ch-nav__mark"><img src="${escapeHtml(iconHref)}" alt="" decoding="async"></span>
             <strong>${escapeHtml(brand)}</strong>
           </a>
           <div class="re8ch-nav__quick-actions" aria-label="${escapeHtml(ui.accessibilitySettings)}">
@@ -548,7 +736,17 @@ class Re8chNavigator extends HTMLElement {
           </button>
           <div class="re8ch-nav__panel" id="re8ch-nav-panel">
             <div class="re8ch-nav__links">
-              ${links.map((link) => this.renderLink(link, locale)).join('')}
+              ${links.slice(0, 2).map(link => this.renderLink(link, locale)).join('')}
+              ${links.length > 2 ? `
+                <div class="re8ch-nav__menu-wrap directory">
+                  <button class="re8ch-nav__language-button" type="button" data-re8ch-menu-button="directory" aria-expanded="false">${escapeHtml(ui.menu)} <span aria-hidden="true">⌄</span></button>
+                  <div class="re8ch-nav__popover directory-panel" data-re8ch-menu="directory">
+                    <a href="${escapeHtml(homeHref)}" class="poster">
+                      <img alt="" src="${escapeHtml(iconHref)}"><strong>${escapeHtml(brand)} ↗</strong>
+                    </a>
+                    <div class="directory-links">${links.slice(2).map(link => this.renderLink(link, locale)).join('')}</div>
+                  </div>
+                </div>` : ''}
             </div>
             <div class="re8ch-nav__actions">
               ${extraActions.map((action) => this.renderAction(action, locale)).join('')}
@@ -759,11 +957,6 @@ class Re8chNavigator extends HTMLElement {
     document.documentElement.dataset.theme = resolved;
     document.documentElement.dataset.themePreference = this.themePreference;
     this.setAttribute('data-theme', resolved);
-    const mark = this.shadowRoot?.querySelector?.('.re8ch-nav__mark img');
-    if (mark?.src) {
-      const next = themedProductIcon(mark.src, resolved);
-      if (next !== mark.src) mark.src = next;
-    }
     this.syncControlState();
     this.syncFooters(resolved);
     window.dispatchEvent(new CustomEvent('re8ch-theme-change', { detail: { theme: resolved, preference: this.themePreference } }));

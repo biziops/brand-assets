@@ -1376,7 +1376,10 @@ function baseConfig() {
     }
     return record;
   });
-  return mergeConfig(data, window.RE8CH_FOOTER_CONFIG);
+  const merged = mergeConfig(data, window.RE8CH_FOOTER_CONFIG);
+  // Site configuration may predate the shared product directory.
+  merged.products = structuredCloneSafe(RE8CH_FOOTER_CONFIG.products);
+  return merged;
 }
 
 function escapeHtml(value) {
@@ -1657,7 +1660,7 @@ class Re8chFooter extends HTMLElement {
   render() {
     const data = this.componentConfig();
     const activeProduct = this.getAttribute('active-product') || '';
-    const theme = this.getAttribute('theme') || 'light';
+    const theme = document.documentElement.dataset?.theme || this.getAttribute('theme') || (window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const compact = boolAttr(this.getAttribute('compact'));
     const variant = this.getAttribute('variant') || 'standard';
 
@@ -1687,7 +1690,7 @@ class Re8chFooter extends HTMLElement {
         <span>${escapeHtml(brand.name)}</span>
       </a>
       ${products.map((product) => this.renderProduct(product, activeProduct, locale, copy)).join('')}`;
-    return this.renderScrollRail('products', label || copy.productsLabel, items, {}, copy);
+    return `<nav class="product-directory" aria-label="${escapeHtml(label || copy.productsLabel)}">${items}</nav>`;
   }
 
   renderProduct(product, activeProduct, locale, copy) {
