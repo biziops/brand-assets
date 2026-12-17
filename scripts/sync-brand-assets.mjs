@@ -343,7 +343,23 @@ async function main() {
   console.log(`Prepared ${files.length} brand asset objects.`);
 
   if (target === 'r2' || target === 'all') await syncR2(files);
-  if (target === 'cos' || target === 'all') await syncCOS(files);
+  if (target === 'cos' || target === 'all') {
+    await syncCOS(files);
+    // Older edge entries can outlive a successful upload at stable icon URLs.
+    // Revalidate on retries too, even when COS already has identical bytes.
+    if (!dryRun && process.env.GITHUB_ACTIONS === 'true' && cosBucket === 'brandassets-1301339749') {
+      const { teo } = await import('tencentcloud-sdk-nodejs-teo');
+      const { refreshChina } = await import('./refresh-china.mjs');
+      const client = new teo.v20220901.Client({
+        credential: {
+          secretId: process.env.COS_SECRET_ID,
+          secretKey: process.env.COS_SECRET_KEY,
+        },
+        region: '',
+      });
+      console.log('EdgeOne brand asset revalidation:', await refreshChina(client));
+    }
+  }
 }
 
 main().catch((error) => {
