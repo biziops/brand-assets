@@ -39,5 +39,8 @@
     "mime-types": "^3.0.2",
     "sharp": "^0.34.5",
     "wrangler": "^4.100.0"
+  },
+  "dependencies": {
+    "tencentcloud-sdk-nodejs-teo": "4.1.366"
   }
 }
