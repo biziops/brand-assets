@@ -1,5 +1,4 @@
 re8ch-footer {
-  --re8ch-footer-bg: #fff;
   --re8ch-footer-ink: #0f172a;
   --re8ch-footer-muted: #64748b;
   --re8ch-footer-soft: #94a3b8;
@@ -16,7 +15,6 @@ re8ch-footer {
 }
 
 re8ch-footer[data-theme="dark"] {
-  --re8ch-footer-bg: #000;
   --re8ch-footer-ink: #f8fafc;
   --re8ch-footer-muted: #a8b3c4;
   --re8ch-footer-soft: #718096;
@@ -33,6 +31,7 @@ re8ch-footer *::after {
 }
 
 .re8ch-footer {
+  --re8ch-footer-bg: #fff;
   background:var(--re8ch-footer-bg);
   border-top: 1px solid var(--re8ch-footer-line);
   padding: 28px 40px 8px;
@@ -515,7 +514,7 @@ re8ch-footer[data-theme="dark"] .re8ch-footer__rail-button {
 }
 
 re8ch-footer[data-theme="dark"] .re8ch-footer {
-  background:var(--re8ch-footer-bg);
+  --re8ch-footer-bg: #000;
 }
 
 re8ch-footer[data-theme="dark"] .re8ch-footer__contact-row a,
