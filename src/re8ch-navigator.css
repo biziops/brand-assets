@@ -884,3 +884,57 @@ label:focus-within {
   -webkit-text-fill-color:currentColor !important;
   -webkit-text-stroke:0 !important;
 }
+
+/* Keep the optical strip fixed while the type fills its height. */
+.re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
+  font-size:28px;
+  line-height:30px;
+}
+.re8ch-nav__inner :is(.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__language-button) {
+  font-size:20px;
+  height:26px;
+  line-height:1;
+}
+.re8ch-nav__inner .re8ch-nav__locale-label {font-size:18px}
+.re8ch-nav__inner .glass-label {font-size:20px}
+.re8ch-nav__inner .directory-links a {font-size:15px;line-height:1.25;padding:7px 10px}
+.re8ch-nav__inner .directory-panel[data-open] {width:min(390px,92vw);grid-template-columns:140px minmax(0,1fr)}
+.re8ch-nav__inner .poster {
+  background:radial-gradient(ellipse at 15% 0,#fffe,transparent 55%),color-mix(in srgb,var(--re8ch-nav-accent) 19%,transparent);
+  box-shadow:var(--crystal-edge);
+}
+.re8ch-nav__inner .poster strong {font-size:15px;text-shadow:none}
+@media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__popover[data-open],
+  .re8ch-nav .re8ch-nav__panel[data-open] {
+    background:linear-gradient(155deg,#fff9,transparent 36%,#fff3 76%,#fffb),rgb(234 246 255 / 59%);
+    border:1px solid #ffffffb3;
+    box-shadow:inset 1px 1px 1px white,inset -1px -1px 2px #ffffffa6,0 10px 30px #071e3a24;
+    -webkit-backdrop-filter:blur(12px) saturate(165%);
+    backdrop-filter:blur(12px) saturate(165%);
+    --crystal-ink:#10293b;
+    color:var(--crystal-ink);
+  }
+  .directory-links a:is(:hover,:focus-visible) {background:#fff6;box-shadow:var(--crystal-edge)}
+  .re8ch-nav .re8ch-nav__inner .directory-links a {
+    -webkit-text-fill-color:transparent;
+    -webkit-text-stroke:.72px currentColor;
+    font-weight:800;
+  }
+}
+@media(max-width:860px) {
+  .re8ch-nav .re8ch-nav__inner .directory-panel[data-open] {width:100%;grid-template-columns:1fr}
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__panel[data-open] {
+    position:absolute;inset:34px 6px auto;
+  }
+}
+@media(max-width:860px) {
+  .re8ch-nav .re8ch-nav__inner {flex-wrap:nowrap}
+  .re8ch-nav__quick-actions,.re8ch-nav__menu {flex:none}
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {max-width:none;min-width:0}
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__panel[data-open] {width:auto}
+}
+@media(max-width:470px) {
+  /* Account links remain available inside the expanded menu. */
+  .re8ch-nav__quick-actions .re8ch-nav__quick-auth {display:none}
+}
