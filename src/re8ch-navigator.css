@@ -863,32 +863,33 @@ label:focus-within {
 @supports (background-clip:text) {
   @media (forced-colors:none) {
     .re8ch-nav__inner {
-      --facet:#19425b;
-      --depth:#061928;
-      --reflection:#90b8c9;
-      --rim:#13344e;
+      --facet:#12324ebf;
+      --depth:#05203686;
+      --reflection:#6694aeca;
+      --rim:#102d46bb;
     }
     .re8ch-nav__inner [data-light-ink] {
-      --facet:#f6fdff;
-      --depth:#b5d6ed;
+      --facet:#e0f6ffcc;
+      --depth:#b2def977;
       --reflection:#fff;
-      --rim:#ecfaff;
+      --rim:#ecfaffc9;
     }
     .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__brand strong,.re8ch-nav__links > a,.re8ch-nav__action,.re8ch-nav__locale-label,.glass-label) {
       font-weight:700;
       letter-spacing:.005em;
-      background-image:linear-gradient(175deg,var(--reflection) 4%,var(--facet) 28%,var(--depth) 47%,var(--reflection) 51%,var(--facet) 61%,var(--depth) 92%);
+      background-image:linear-gradient(var(--cut,142deg),var(--reflection) 12%,var(--facet) 26%,var(--depth) 45%,var(--reflection) 51%,var(--facet) 56%,var(--depth) 70%,var(--facet) 86%);
       -webkit-background-clip:text;
       background-clip:text;
       -webkit-text-fill-color:transparent;
-      -webkit-text-stroke:.12px var(--rim);
+      -webkit-text-stroke:.28px var(--rim);
       text-shadow:none;
-      filter:drop-shadow(0 .35px .3px var(--depth));
+      filter:none;
     }
     .re8ch-nav .re8ch-nav__inner .re8ch-nav__brand strong {
-      font-weight:900;
-      -webkit-text-stroke:.23px var(--rim);
-      filter:drop-shadow(0 .8px .1px var(--depth)) drop-shadow(0 1px .7px var(--halo,#fff));
+      --cut:171deg;
+      font-weight:850;
+      -webkit-text-stroke:.42px var(--rim);
+      filter:drop-shadow(0 .65px .35px rgb(0 20 40 / 25%));
       font-size:14px;
       letter-spacing:-.025em;
       line-height:1.3;
@@ -896,8 +897,8 @@ label:focus-within {
   }
 }
 .re8ch-nav__inner [data-light-ink] :is(button:hover,button[aria-expanded=true],a:hover) {
-  --facet:#19425b;
-  --depth:#061928;
-  --reflection:#90b8c9;
-  --rim:#13344e;
+  --facet:#12324ebf;
+  --depth:#05203686;
+  --reflection:#6694aeca;
+  --rim:#102d46bb;
 }
