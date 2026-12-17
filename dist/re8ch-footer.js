@@ -229,6 +229,10 @@ const FOOTER_LOCALE_COPY = {
   fil: { productsLabel: 'Mga produkto', recordsLabel: 'Mga rekord ng kumpanya at pampublikong profile', contact: 'Makipag-ugnayan', career: 'Sumali sa amin', address: 'Nasaan kami', productSuffix: 'produkto', currentProduct: 'kasalukuyang produkto', scrollLeft: 'Mag-scroll pakaliwa', scrollRight: 'Mag-scroll pakanan' },
   uk: { productsLabel: 'Продукти', recordsLabel: 'Записи компанії та публічні профілі', contact: 'Зв’язатися', career: 'Приєднатися', address: 'Де ми', productSuffix: 'продукт', currentProduct: 'поточний продукт', scrollLeft: 'Прокрутити ліворуч', scrollRight: 'Прокрутити праворуч' },
   he: { productsLabel: 'מוצרים', recordsLabel: 'רשומות חברה ופרופילים ציבוריים', contact: 'צרו קשר', career: 'הצטרפו אלינו', address: 'איפה אנחנו', productSuffix: 'מוצר', currentProduct: 'המוצר הנוכחי', scrollLeft: 'גלול שמאלה', scrollRight: 'גלול ימינה' },
+  ha: { productsLabel: 'Samfura', recordsLabel: 'Bayanan kamfani da shafukan jama’a', contact: 'Tuntuɓe mu', career: 'Ku shiga ƙungiyarmu', address: 'Inda muke', productSuffix: 'samfur', currentProduct: 'samfur na yanzu', scrollLeft: 'Gungura hagu', scrollRight: 'Gungura dama' },
+  el: { productsLabel: 'Προϊόντα', recordsLabel: 'Μητρώα εταιρειών και δημόσια προφίλ', contact: 'Επικοινωνία', career: 'Ελάτε στην ομάδα μας', address: 'Πού βρισκόμαστε', productSuffix: 'προϊόν', currentProduct: 'τρέχον προϊόν', scrollLeft: 'Κύλιση αριστερά', scrollRight: 'Κύλιση δεξιά' },
+  cs: { productsLabel: 'Produkty', recordsLabel: 'Firemní rejstříky a veřejné profily', contact: 'Kontaktujte nás', career: 'Přidejte se k nám', address: 'Kde nás najdete', productSuffix: 'produkt', currentProduct: 'aktuální produkt', scrollLeft: 'Posunout doleva', scrollRight: 'Posunout doprava' },
+  sv: { productsLabel: 'Produkter', recordsLabel: 'Företagsregister och offentliga profiler', contact: 'Kontakta oss', career: 'Jobba hos oss', address: 'Här finns vi', productSuffix: 'produkt', currentProduct: 'aktuell produkt', scrollLeft: 'Rulla åt vänster', scrollRight: 'Rulla åt höger' },
 };
 
 const FOOTER_CONTENT = {
@@ -270,7 +274,8 @@ const FOOTER_CONTENT = {
     "pause": "Pause automatic scrolling",
     "founder": "Founder profile",
     "home": "Home",
-    "filings": "Website filings"
+    "filings": "Website filings",
+    "rights": "All rights reserved."
   },
   "zh-CN": {
     "brand": "锐奇 RE8CH",
@@ -310,7 +315,8 @@ const FOOTER_CONTENT = {
     "pause": "暂停自动滚动",
     "founder": "创始人档案",
     "home": "首页",
-    "filings": "网站备案"
+    "filings": "网站备案",
+    "rights": "保留所有权利。"
   },
   "zh-TW": {
     "brand": "銳奇 RE8CH",
@@ -350,7 +356,8 @@ const FOOTER_CONTENT = {
     "pause": "暫停自動捲動",
     "founder": "創辦人檔案",
     "home": "首頁",
-    "filings": "網站備案"
+    "filings": "網站備案",
+    "rights": "保留所有權利。"
   },
   "es": {
     "brand": "RE8CH",
@@ -377,7 +384,9 @@ const FOOTER_CONTENT = {
       "duns": "Número D-U-N-S",
       "icp": "Registro ICP",
       "mps": "Registro de seguridad pública",
-      "china-credit": "Registro empresarial de China"
+      "china-credit": "Registro empresarial de China",
+      "reachieve-certificate": "Certificado de Reachieve LLC",
+      "china-business-license": "Licencia comercial china"
     },
     "kinds": [
       "Registro mercantil",
@@ -390,7 +399,8 @@ const FOOTER_CONTENT = {
     "pause": "Pausar desplazamiento automático",
     "founder": "Perfil del fundador",
     "home": "Inicio",
-    "filings": "Registros del sitio"
+    "filings": "Registros del sitio",
+    "rights": "Todos los derechos reservados."
   },
   "ar": {
     "brand": "RE8CH",
@@ -417,7 +427,9 @@ const FOOTER_CONTENT = {
       "duns": "رقم D-U-N-S",
       "icp": "تسجيل ICP",
       "mps": "تسجيل الأمن العام",
-      "china-credit": "سجل الشركات الصيني"
+      "china-credit": "سجل الشركات الصيني",
+      "reachieve-certificate": "شهادة Reachieve LLC",
+      "china-business-license": "رخصة العمل الصينية"
     },
     "kinds": [
       "سجل الشركات",
@@ -430,7 +442,8 @@ const FOOTER_CONTENT = {
     "pause": "إيقاف التمرير التلقائي",
     "founder": "ملف المؤسس",
     "home": "الرئيسية",
-    "filings": "تسجيلات الموقع"
+    "filings": "تسجيلات الموقع",
+    "rights": "جميع الحقوق محفوظة."
   },
   "hi": {
     "brand": "RE8CH",
@@ -457,7 +470,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S संख्या",
       "icp": "ICP पंजीकरण",
       "mps": "सार्वजनिक सुरक्षा पंजीकरण",
-      "china-credit": "चीनी व्यापार रजिस्ट्री"
+      "china-credit": "चीनी व्यापार रजिस्ट्री",
+      "reachieve-certificate": "Reachieve LLC का प्रमाणपत्र",
+      "china-business-license": "चीनी व्यापार लाइसेंस"
     },
     "kinds": [
       "कंपनी रजिस्ट्री",
@@ -470,7 +485,8 @@ const FOOTER_CONTENT = {
     "pause": "स्वचालित स्क्रॉल रोकें",
     "founder": "संस्थापक की प्रोफ़ाइल",
     "home": "मुखपृष्ठ",
-    "filings": "वेबसाइट पंजीकरण"
+    "filings": "वेबसाइट पंजीकरण",
+    "rights": "सर्वाधिकार सुरक्षित।"
   },
   "pt-BR": {
     "brand": "RE8CH",
@@ -497,7 +513,9 @@ const FOOTER_CONTENT = {
       "duns": "Número D-U-N-S",
       "icp": "Registro ICP",
       "mps": "Registro de segurança pública",
-      "china-credit": "Registro empresarial chinês"
+      "china-credit": "Registro empresarial chinês",
+      "reachieve-certificate": "Certificado da Reachieve LLC",
+      "china-business-license": "Licença comercial chinesa"
     },
     "kinds": [
       "Registro empresarial",
@@ -510,7 +528,8 @@ const FOOTER_CONTENT = {
     "pause": "Pausar rolagem automática",
     "founder": "Perfil do fundador",
     "home": "Início",
-    "filings": "Registros do site"
+    "filings": "Registros do site",
+    "rights": "Todos os direitos reservados."
   },
   "bn": {
     "brand": "RE8CH",
@@ -537,7 +556,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S নম্বর",
       "icp": "ICP নিবন্ধন",
       "mps": "জননিরাপত্তা নিবন্ধন",
-      "china-credit": "চীনা ব্যবসা নিবন্ধন"
+      "china-credit": "চীনা ব্যবসা নিবন্ধন",
+      "reachieve-certificate": "Reachieve LLC-এর সনদ",
+      "china-business-license": "চীনা ব্যবসায়িক লাইসেন্স"
     },
     "kinds": [
       "কোম্পানি নিবন্ধন",
@@ -550,7 +571,8 @@ const FOOTER_CONTENT = {
     "pause": "স্বয়ংক্রিয় স্ক্রল থামান",
     "founder": "প্রতিষ্ঠাতার প্রোফাইল",
     "home": "হোম",
-    "filings": "ওয়েবসাইট নিবন্ধন"
+    "filings": "ওয়েবসাইট নিবন্ধন",
+    "rights": "সর্বস্বত্ব সংরক্ষিত।"
   },
   "ru": {
     "brand": "RE8CH",
@@ -577,7 +599,9 @@ const FOOTER_CONTENT = {
       "duns": "Номер D-U-N-S",
       "icp": "Регистрация ICP",
       "mps": "Регистрация общественной безопасности",
-      "china-credit": "Реестр компаний Китая"
+      "china-credit": "Реестр компаний Китая",
+      "reachieve-certificate": "Свидетельство Reachieve LLC",
+      "china-business-license": "Лицензия на ведение бизнеса в Китае"
     },
     "kinds": [
       "Реестр компаний",
@@ -590,7 +614,8 @@ const FOOTER_CONTENT = {
     "pause": "Приостановить автопрокрутку",
     "founder": "Профиль основателя",
     "home": "Главная",
-    "filings": "Регистрации сайта"
+    "filings": "Регистрации сайта",
+    "rights": "Все права защищены."
   },
   "ja": {
     "brand": "RE8CH",
@@ -617,7 +642,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S番号",
       "icp": "ICP登録",
       "mps": "公安登録",
-      "china-credit": "中国企業信用情報"
+      "china-credit": "中国企業信用情報",
+      "reachieve-certificate": "Reachieve LLC 存続証明書",
+      "china-business-license": "中国の営業許可証"
     },
     "kinds": [
       "企業登記",
@@ -630,7 +657,8 @@ const FOOTER_CONTENT = {
     "pause": "自動スクロールを一時停止",
     "founder": "創業者プロフィール",
     "home": "ホーム",
-    "filings": "サイト登録情報"
+    "filings": "サイト登録情報",
+    "rights": "すべての権利を留保します。"
   },
   "fr": {
     "brand": "RE8CH",
@@ -657,7 +685,9 @@ const FOOTER_CONTENT = {
       "duns": "Numéro D-U-N-S",
       "icp": "Enregistrement ICP",
       "mps": "Enregistrement de sécurité publique",
-      "china-credit": "Registre des entreprises chinoises"
+      "china-credit": "Registre des entreprises chinoises",
+      "reachieve-certificate": "Certificat de Reachieve LLC",
+      "china-business-license": "Licence commerciale chinoise"
     },
     "kinds": [
       "Registre des entreprises",
@@ -670,7 +700,8 @@ const FOOTER_CONTENT = {
     "pause": "Suspendre le défilement automatique",
     "founder": "Profil du fondateur",
     "home": "Accueil",
-    "filings": "Enregistrements du site"
+    "filings": "Enregistrements du site",
+    "rights": "Tous droits réservés."
   },
   "de": {
     "brand": "RE8CH",
@@ -697,7 +728,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S-Nummer",
       "icp": "ICP-Registrierung",
       "mps": "Registrierung der öffentlichen Sicherheit",
-      "china-credit": "Chinesisches Unternehmensregister"
+      "china-credit": "Chinesisches Unternehmensregister",
+      "reachieve-certificate": "Bescheinigung für Reachieve LLC",
+      "china-business-license": "Chinesische Geschäftslizenz"
     },
     "kinds": [
       "Unternehmensregister",
@@ -710,7 +743,8 @@ const FOOTER_CONTENT = {
     "pause": "Automatisches Scrollen pausieren",
     "founder": "Gründerprofil",
     "home": "Startseite",
-    "filings": "Website-Registrierungen"
+    "filings": "Website-Registrierungen",
+    "rights": "Alle Rechte vorbehalten."
   },
   "ko": {
     "brand": "RE8CH",
@@ -737,7 +771,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S 번호",
       "icp": "ICP 등록",
       "mps": "공안 등록",
-      "china-credit": "중국 기업 신용 정보"
+      "china-credit": "중국 기업 신용 정보",
+      "reachieve-certificate": "Reachieve LLC 증명서",
+      "china-business-license": "중국 영업 허가증"
     },
     "kinds": [
       "기업 등록부",
@@ -750,7 +786,8 @@ const FOOTER_CONTENT = {
     "pause": "자동 스크롤 일시 정지",
     "founder": "창업자 프로필",
     "home": "홈",
-    "filings": "웹사이트 등록"
+    "filings": "웹사이트 등록",
+    "rights": "모든 권리 보유."
   },
   "id": {
     "brand": "RE8CH",
@@ -777,7 +814,9 @@ const FOOTER_CONTENT = {
       "duns": "Nomor D-U-N-S",
       "icp": "Pendaftaran ICP",
       "mps": "Pendaftaran keamanan publik",
-      "china-credit": "Registri bisnis Tiongkok"
+      "china-credit": "Registri bisnis Tiongkok",
+      "reachieve-certificate": "Sertifikat Reachieve LLC",
+      "china-business-license": "Izin usaha Tiongkok"
     },
     "kinds": [
       "Registri perusahaan",
@@ -790,7 +829,8 @@ const FOOTER_CONTENT = {
     "pause": "Jeda gulir otomatis",
     "founder": "Profil pendiri",
     "home": "Beranda",
-    "filings": "Pendaftaran situs"
+    "filings": "Pendaftaran situs",
+    "rights": "Hak cipta dilindungi."
   },
   "tr": {
     "brand": "RE8CH",
@@ -817,7 +857,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S numarası",
       "icp": "ICP kaydı",
       "mps": "Kamu güvenliği kaydı",
-      "china-credit": "Çin işletme sicili"
+      "china-credit": "Çin işletme sicili",
+      "reachieve-certificate": "Reachieve LLC belgesi",
+      "china-business-license": "Çin işletme ruhsatı"
     },
     "kinds": [
       "Şirket sicili",
@@ -830,7 +872,8 @@ const FOOTER_CONTENT = {
     "pause": "Otomatik kaydırmayı duraklat",
     "founder": "Kurucu profili",
     "home": "Ana sayfa",
-    "filings": "Site kayıtları"
+    "filings": "Site kayıtları",
+    "rights": "Tüm hakları saklıdır."
   },
   "vi": {
     "brand": "RE8CH",
@@ -857,7 +900,9 @@ const FOOTER_CONTENT = {
       "duns": "Mã D-U-N-S",
       "icp": "Đăng ký ICP",
       "mps": "Đăng ký an ninh công cộng",
-      "china-credit": "Đăng ký doanh nghiệp Trung Quốc"
+      "china-credit": "Đăng ký doanh nghiệp Trung Quốc",
+      "reachieve-certificate": "Giấy chứng nhận Reachieve LLC",
+      "china-business-license": "Giấy phép kinh doanh tại Trung Quốc"
     },
     "kinds": [
       "Đăng ký doanh nghiệp",
@@ -870,7 +915,8 @@ const FOOTER_CONTENT = {
     "pause": "Tạm dừng cuộn tự động",
     "founder": "Hồ sơ nhà sáng lập",
     "home": "Trang chủ",
-    "filings": "Đăng ký trang web"
+    "filings": "Đăng ký trang web",
+    "rights": "Bảo lưu mọi quyền."
   },
   "it": {
     "brand": "RE8CH",
@@ -897,7 +943,9 @@ const FOOTER_CONTENT = {
       "duns": "Numero D-U-N-S",
       "icp": "Registrazione ICP",
       "mps": "Registrazione di pubblica sicurezza",
-      "china-credit": "Registro imprese cinese"
+      "china-credit": "Registro imprese cinese",
+      "reachieve-certificate": "Certificato di Reachieve LLC",
+      "china-business-license": "Licenza commerciale cinese"
     },
     "kinds": [
       "Registro imprese",
@@ -910,7 +958,8 @@ const FOOTER_CONTENT = {
     "pause": "Pausa scorrimento automatico",
     "founder": "Profilo del fondatore",
     "home": "Home",
-    "filings": "Registrazioni del sito"
+    "filings": "Registrazioni del sito",
+    "rights": "Tutti i diritti riservati."
   },
   "fa": {
     "brand": "RE8CH",
@@ -937,7 +986,9 @@ const FOOTER_CONTENT = {
       "duns": "شماره D-U-N-S",
       "icp": "ثبت ICP",
       "mps": "ثبت امنیت عمومی",
-      "china-credit": "ثبت شرکت‌های چین"
+      "china-credit": "ثبت شرکت‌های چین",
+      "reachieve-certificate": "گواهی Reachieve LLC",
+      "china-business-license": "مجوز کسب‌وکار چین"
     },
     "kinds": [
       "ثبت شرکت",
@@ -950,7 +1001,8 @@ const FOOTER_CONTENT = {
     "pause": "توقف پیمایش خودکار",
     "founder": "نمایه بنیان‌گذار",
     "home": "خانه",
-    "filings": "ثبت‌های وب‌سایت"
+    "filings": "ثبت‌های وب‌سایت",
+    "rights": "تمامی حقوق محفوظ است."
   },
   "ur": {
     "brand": "RE8CH",
@@ -977,7 +1029,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S نمبر",
       "icp": "ICP رجسٹریشن",
       "mps": "عوامی سلامتی رجسٹریشن",
-      "china-credit": "چینی کاروباری رجسٹری"
+      "china-credit": "چینی کاروباری رجسٹری",
+      "reachieve-certificate": "Reachieve LLC کا سرٹیفکیٹ",
+      "china-business-license": "چین کا کاروباری لائسنس"
     },
     "kinds": [
       "کمپنی رجسٹری",
@@ -990,7 +1044,8 @@ const FOOTER_CONTENT = {
     "pause": "خودکار اسکرول روکیں",
     "founder": "بانی کا پروفائل",
     "home": "صفحۂ اول",
-    "filings": "ویب سائٹ رجسٹریشن"
+    "filings": "ویب سائٹ رجسٹریشن",
+    "rights": "جملہ حقوق محفوظ ہیں۔"
   },
   "th": {
     "brand": "RE8CH",
@@ -1017,7 +1072,9 @@ const FOOTER_CONTENT = {
       "duns": "หมายเลข D-U-N-S",
       "icp": "การจดทะเบียน ICP",
       "mps": "ทะเบียนความปลอดภัยสาธารณะ",
-      "china-credit": "ทะเบียนธุรกิจจีน"
+      "china-credit": "ทะเบียนธุรกิจจีน",
+      "reachieve-certificate": "หนังสือรับรอง Reachieve LLC",
+      "china-business-license": "ใบอนุญาตประกอบธุรกิจในจีน"
     },
     "kinds": [
       "ทะเบียนบริษัท",
@@ -1030,7 +1087,8 @@ const FOOTER_CONTENT = {
     "pause": "หยุดเลื่อนอัตโนมัติชั่วคราว",
     "founder": "โปรไฟล์ผู้ก่อตั้ง",
     "home": "หน้าแรก",
-    "filings": "ทะเบียนเว็บไซต์"
+    "filings": "ทะเบียนเว็บไซต์",
+    "rights": "สงวนลิขสิทธิ์"
   },
   "pl": {
     "brand": "RE8CH",
@@ -1057,7 +1115,9 @@ const FOOTER_CONTENT = {
       "duns": "Numer D-U-N-S",
       "icp": "Rejestracja ICP",
       "mps": "Rejestracja bezpieczeństwa publicznego",
-      "china-credit": "Chiński rejestr firm"
+      "china-credit": "Chiński rejestr firm",
+      "reachieve-certificate": "Certyfikat Reachieve LLC",
+      "china-business-license": "Chińska licencja na działalność"
     },
     "kinds": [
       "Rejestr firm",
@@ -1070,7 +1130,8 @@ const FOOTER_CONTENT = {
     "pause": "Wstrzymaj automatyczne przewijanie",
     "founder": "Profil założyciela",
     "home": "Strona główna",
-    "filings": "Rejestracje witryny"
+    "filings": "Rejestracje witryny",
+    "rights": "Wszelkie prawa zastrzeżone."
   },
   "nl": {
     "brand": "RE8CH",
@@ -1097,7 +1158,9 @@ const FOOTER_CONTENT = {
       "duns": "D-U-N-S-nummer",
       "icp": "ICP-registratie",
       "mps": "Registratie openbare veiligheid",
-      "china-credit": "Chinees bedrijfsregister"
+      "china-credit": "Chinees bedrijfsregister",
+      "reachieve-certificate": "Certificaat van Reachieve LLC",
+      "china-business-license": "Chinese bedrijfsvergunning"
     },
     "kinds": [
       "Bedrijfsregister",
@@ -1110,7 +1173,8 @@ const FOOTER_CONTENT = {
     "pause": "Automatisch scrollen pauzeren",
     "founder": "Oprichtersprofiel",
     "home": "Home",
-    "filings": "Websiteregistraties"
+    "filings": "Websiteregistraties",
+    "rights": "Alle rechten voorbehouden."
   },
   "sw": {
     "brand": "RE8CH",
@@ -1137,7 +1201,9 @@ const FOOTER_CONTENT = {
       "duns": "Nambari ya D-U-N-S",
       "icp": "Usajili wa ICP",
       "mps": "Usajili wa usalama wa umma",
-      "china-credit": "Sajili ya biashara ya China"
+      "china-credit": "Sajili ya biashara ya China",
+      "reachieve-certificate": "Cheti cha Reachieve LLC",
+      "china-business-license": "Leseni ya biashara ya China"
     },
     "kinds": [
       "Sajili ya kampuni",
@@ -1150,7 +1216,8 @@ const FOOTER_CONTENT = {
     "pause": "Sitisha kusogeza kiotomatiki",
     "founder": "Wasifu wa mwanzilishi",
     "home": "Mwanzo",
-    "filings": "Usajili wa tovuti"
+    "filings": "Usajili wa tovuti",
+    "rights": "Haki zote zimehifadhiwa."
   },
   "ms": {
     "brand": "RE8CH",
@@ -1177,7 +1244,9 @@ const FOOTER_CONTENT = {
       "duns": "Nombor D-U-N-S",
       "icp": "Pendaftaran ICP",
       "mps": "Pendaftaran keselamatan awam",
-      "china-credit": "Daftar perniagaan China"
+      "china-credit": "Daftar perniagaan China",
+      "reachieve-certificate": "Sijil Reachieve LLC",
+      "china-business-license": "Lesen perniagaan China"
     },
     "kinds": [
       "Daftar syarikat",
@@ -1190,7 +1259,8 @@ const FOOTER_CONTENT = {
     "pause": "Jeda tatal automatik",
     "founder": "Profil pengasas",
     "home": "Utama",
-    "filings": "Pendaftaran laman"
+    "filings": "Pendaftaran laman",
+    "rights": "Hak cipta terpelihara."
   },
   "fil": {
     "brand": "RE8CH",
@@ -1217,7 +1287,9 @@ const FOOTER_CONTENT = {
       "duns": "Numero ng D-U-N-S",
       "icp": "Rehistrasyon ng ICP",
       "mps": "Rehistrasyon sa kaligtasang pampubliko",
-      "china-credit": "Rehistro ng negosyo sa Tsina"
+      "china-credit": "Rehistro ng negosyo sa Tsina",
+      "reachieve-certificate": "Sertipiko ng Reachieve LLC",
+      "china-business-license": "Lisensya sa negosyo sa Tsina"
     },
     "kinds": [
       "Rehistro ng kumpanya",
@@ -1230,7 +1302,8 @@ const FOOTER_CONTENT = {
     "pause": "I-pause ang awtomatikong pag-scroll",
     "founder": "Profile ng tagapagtatag",
     "home": "Home",
-    "filings": "Rehistrasyon ng website"
+    "filings": "Rehistrasyon ng website",
+    "rights": "Nakalaan ang lahat ng karapatan."
   },
   "uk": {
     "brand": "RE8CH",
@@ -1257,7 +1330,9 @@ const FOOTER_CONTENT = {
       "duns": "Номер D-U-N-S",
       "icp": "Реєстрація ICP",
       "mps": "Реєстрація громадської безпеки",
-      "china-credit": "Реєстр компаній Китаю"
+      "china-credit": "Реєстр компаній Китаю",
+      "reachieve-certificate": "Свідоцтво Reachieve LLC",
+      "china-business-license": "Ліцензія на ведення бізнесу в Китаї"
     },
     "kinds": [
       "Реєстр компаній",
@@ -1270,7 +1345,8 @@ const FOOTER_CONTENT = {
     "pause": "Призупинити автопрокручування",
     "founder": "Профіль засновника",
     "home": "Головна",
-    "filings": "Реєстрації сайту"
+    "filings": "Реєстрації сайту",
+    "rights": "Усі права захищено."
   },
   "he": {
     "brand": "RE8CH",
@@ -1297,7 +1373,9 @@ const FOOTER_CONTENT = {
       "duns": "מספר D-U-N-S",
       "icp": "רישום ICP",
       "mps": "רישום ביטחון הציבור",
-      "china-credit": "מרשם העסקים הסיני"
+      "china-credit": "מרשם העסקים הסיני",
+      "reachieve-certificate": "אישור של Reachieve LLC",
+      "china-business-license": "רישיון עסק בסין"
     },
     "kinds": [
       "מרשם חברות",
@@ -1310,7 +1388,180 @@ const FOOTER_CONTENT = {
     "pause": "השהיית גלילה אוטומטית",
     "founder": "פרופיל המייסד",
     "home": "בית",
-    "filings": "רישומי האתר"
+    "filings": "רישומי האתר",
+    "rights": "כל הזכויות שמורות."
+  },
+  "ha": {
+    "brand": "RE8CH",
+    "products": {
+      "compocv": "Ƙirƙirar CV",
+      "anycam": "Kyamarar bidiyo",
+      "anysite": "Wurare",
+      "cluster": "Tarin kwamfutoci",
+      "ledger": "Littafin lissafi",
+      "observable": "Sa ido kan tsarin aiki",
+      "aesthete": "Gwajin kwalliya",
+      "phonaid": "Mataimakin kira",
+      "registry-image": "Ma’ajiyar hotunan kwantena",
+      "user-hub": "Cibiyar asusu",
+      "advfab": "Shaidar hanyar sadarwa",
+      "among-clusters": "Haɗin tarin kwamfutoci",
+      "bifurcate": "Rarraba hanyoyi",
+      "8iops": "8i",
+      "biziops": "Biziops",
+      "public-edge": "Mashigar jama’a"
+    },
+    "records": {
+      "montana-sos": "Rajistar Montana",
+      "duns": "Lambar D-U-N-S",
+      "icp": "Rajistar ICP",
+      "mps": "Rajistar tsaron jama’a",
+      "china-credit": "Rajistar kasuwanci ta Sin",
+      "reachieve-certificate": "Takardar shaidar Reachieve LLC",
+      "china-business-license": "Lasisi na kasuwanci a Sin"
+    },
+    "kinds": [
+      "Rajistar kamfanoni",
+      "Bayanin kamfani",
+      "Cibiyar masu kafa kamfanoni",
+      "Ƙungiyar abokan kafa kamfani"
+    ],
+    "detail": "Duba bayanan jama’a na {name}. Yi amfani da hanyar haɗin don bincika da tabbatar da bayanan.",
+    "action": "Duba cikakkun bayanai",
+    "pause": "Dakatar da gungurawa ta atomatik",
+    "founder": "Bayanin wanda ya kafa kamfani",
+    "home": "Shafin farko",
+    "filings": "Rajistar gidan yanar gizo",
+    "rights": "An kiyaye dukkan haƙƙoƙi."
+  },
+  "el": {
+    "brand": "RE8CH",
+    "products": {
+      "compocv": "Δημιουργία βιογραφικού",
+      "anycam": "Κάμερα",
+      "anysite": "Τοποθεσίες",
+      "cluster": "Συστοιχία",
+      "ledger": "Καθολικό",
+      "observable": "Παρατηρησιμότητα",
+      "aesthete": "Προσομοίωση μακιγιάζ",
+      "phonaid": "Βοηθός κλήσεων",
+      "registry-image": "Μητρώο εικόνων",
+      "user-hub": "Κέντρο λογαριασμού",
+      "advfab": "Στοιχεία δικτύου",
+      "among-clusters": "Διασύνδεση συστοιχιών",
+      "bifurcate": "Διακλάδωση",
+      "8iops": "8i",
+      "biziops": "Biziops",
+      "public-edge": "Δημόσια είσοδος"
+    },
+    "records": {
+      "montana-sos": "Μητρώο Μοντάνα",
+      "duns": "Αριθμός D-U-N-S",
+      "icp": "Καταχώριση ICP",
+      "mps": "Καταχώριση δημόσιας ασφάλειας",
+      "china-credit": "Εμπορικό μητρώο Κίνας",
+      "reachieve-certificate": "Πιστοποιητικό της Reachieve LLC",
+      "china-business-license": "Άδεια λειτουργίας στην Κίνα"
+    },
+    "kinds": [
+      "Μητρώο εταιρειών",
+      "Εταιρικό προφίλ",
+      "Δίκτυο ιδρυτών",
+      "Κοινότητα συνιδρυτών"
+    ],
+    "detail": "Δείτε τις δημόσιες πληροφορίες για {name}. Χρησιμοποιήστε τη συνδεδεμένη υπηρεσία για να επαληθεύσετε τον οργανισμό ή το προφίλ.",
+    "action": "Προβολή λεπτομερειών",
+    "pause": "Παύση αυτόματης κύλισης",
+    "founder": "Προφίλ ιδρυτή",
+    "home": "Αρχική σελίδα",
+    "filings": "Καταχωρίσεις ιστοτόπου",
+    "rights": "Με επιφύλαξη παντός δικαιώματος."
+  },
+  "cs": {
+    "brand": "RE8CH",
+    "products": {
+      "compocv": "Tvorba životopisu",
+      "anycam": "Kamera",
+      "anysite": "Místa",
+      "cluster": "Klastr",
+      "ledger": "Účetní kniha",
+      "observable": "Pozorovatelnost",
+      "aesthete": "Simulace líčení",
+      "phonaid": "Asistent hovorů",
+      "registry-image": "Registr obrazů",
+      "user-hub": "Centrum účtu",
+      "advfab": "Síťové důkazy",
+      "among-clusters": "Propojení klastrů",
+      "bifurcate": "Větvení",
+      "8iops": "8i",
+      "biziops": "Biziops",
+      "public-edge": "Veřejný vstup"
+    },
+    "records": {
+      "montana-sos": "Rejstřík státu Montana",
+      "duns": "Číslo D-U-N-S",
+      "icp": "Registrace ICP",
+      "mps": "Registrace u veřejné bezpečnosti",
+      "china-credit": "Čínský obchodní rejstřík",
+      "reachieve-certificate": "Osvědčení Reachieve LLC",
+      "china-business-license": "Čínské podnikatelské oprávnění"
+    },
+    "kinds": [
+      "Obchodní rejstřík",
+      "Profil společnosti",
+      "Síť zakladatelů",
+      "Komunita spoluzakladatelů"
+    ],
+    "detail": "Veřejné informace o subjektu {name}. Pomocí odkazu vyhledejte a ověřte organizaci nebo profil.",
+    "action": "Zobrazit podrobnosti",
+    "pause": "Pozastavit automatické posouvání",
+    "founder": "Profil zakladatele",
+    "home": "Domů",
+    "filings": "Registrace webu",
+    "rights": "Všechna práva vyhrazena."
+  },
+  "sv": {
+    "brand": "RE8CH",
+    "products": {
+      "compocv": "Skapa CV",
+      "anycam": "Kamera",
+      "anysite": "Platser",
+      "cluster": "Kluster",
+      "ledger": "Huvudbok",
+      "observable": "Observerbarhet",
+      "aesthete": "Sminksimulering",
+      "phonaid": "Samtalsassistent",
+      "registry-image": "Register för containeravbilder",
+      "user-hub": "Kontocenter",
+      "advfab": "Nätverksunderlag",
+      "among-clusters": "Klusterkoppling",
+      "bifurcate": "Förgrening",
+      "8iops": "8i",
+      "biziops": "Biziops",
+      "public-edge": "Publik ingång"
+    },
+    "records": {
+      "montana-sos": "Montanas företagsregister",
+      "duns": "D-U-N-S-nummer",
+      "icp": "ICP-registrering",
+      "mps": "Registrering för allmän säkerhet",
+      "china-credit": "Kinas företagsregister",
+      "reachieve-certificate": "Intyg för Reachieve LLC",
+      "china-business-license": "Kinesisk företagslicens"
+    },
+    "kinds": [
+      "Företagsregister",
+      "Företagsprofil",
+      "Nätverk för grundare",
+      "Forum för medgrundare"
+    ],
+    "detail": "Visa offentlig information om {name}. Använd den länkade tjänsten för att söka efter och verifiera organisationen eller profilen.",
+    "action": "Visa detaljer",
+    "pause": "Pausa automatisk rullning",
+    "founder": "Grundarens profil",
+    "home": "Startsida",
+    "filings": "Webbplatsregistreringar",
+    "rights": "Alla rättigheter förbehållna."
   }
 };
 
@@ -1438,7 +1689,8 @@ function supportedLocale(value) {
   if (['zh', 'zh-cn', 'zh-hans', 'zh-hans-cn'].includes(raw)) return 'zh-CN';
   if (['zh-tw', 'zh-hant', 'zh-hant-tw', 'zh-hk', 'zh-mo'].includes(raw)) return 'zh-TW';
   if (raw === 'pt' || raw.startsWith('pt-')) return 'pt-BR';
-  return Object.keys(FOOTER_LOCALE_COPY).find((locale) => localeKey(locale) === raw) || null;
+  const language = raw.split('-')[0];
+  return Object.keys(FOOTER_LOCALE_COPY).find((locale) => localeKey(locale) === raw || locale === language) || null;
 }
 
 function normalizeLocale(value) {
@@ -1449,7 +1701,7 @@ function pageLocale(explicitLocale) {
   const explicit = supportedLocale(explicitLocale);
   if (explicit) return explicit;
 
-  const pathLocale = supportedLocale(decodeURIComponent(window.location.pathname || '').split('/').filter(Boolean)[0]);
+  const pathLocale = supportedLocale((window.location.pathname || '').split('/').filter(Boolean)[0]);
   if (pathLocale) return pathLocale;
 
   return supportedLocale(document.documentElement.dataset.locale)
@@ -1496,8 +1748,14 @@ function localizedRecord(record, locale) {
     action: hasNativeAction ? translated(record.action, locale) : copy.action };
 }
 
-function localizedHref(href, locale) {
+// The shared UI supports more languages than the published static routes.
+function routeLocale(locale) {
   const normalized = normalizeLocale(locale);
+  return ['ha', 'el', 'cs', 'sv'].includes(normalized) ? 'en' : normalized;
+}
+
+function localizedHref(href, locale) {
+  const normalized = routeLocale(locale);
   if (!href || normalized === 'en') return href;
   try {
     const url = new URL(href);
@@ -1614,6 +1872,9 @@ class Re8chFooter extends HTMLElement {
       if (this.hasAttribute(attr)) target[key] = this.getAttribute(attr);
     });
 
+    if (!this.hasAttribute('copyright') && data.legal.copyright === RE8CH_FOOTER_CONFIG.legal.copyright) {
+      data.legal.copyright = data.legal.copyright.replace(FOOTER_CONTENT.en.rights, copy.rights);
+    }
     if (!this.hasAttribute('products-label')) data.layout.productsLabel = copy.productsLabel;
     if (!this.hasAttribute('contact-label')) {
       data.contacts = data.contacts.map((contact) => contact.id === 'contact' ? { ...contact, label: copy.contact } : contact);
@@ -1674,11 +1935,11 @@ class Re8chFooter extends HTMLElement {
     this.style.setProperty('--re8ch-footer-max-width', data.layout.maxWidth);
 
     this.innerHTML = `
-      <footer class="re8ch-footer" aria-label="RE8CH footer">
+      <footer class="re8ch-footer" aria-label="RE8CH">
         <div class="re8ch-footer__inner">
           ${this.hasAttribute('hide-products') ? '' : this.renderProducts(data.products, activeProduct, data.layout.productsLabel, data.brand, data.locale, data.copy)}
           ${this.hasAttribute('hide-records') ? '' : this.renderCompanyRecords(data.companyRecords, data.layout.recordsVisible, data.copy)}
-          ${this.renderBottom(data.contacts, data.legal, data.copy)}
+          ${this.renderBottom(data.contacts, data.legal, data.copy, data.locale)}
         </div>
       </footer>`;
 
@@ -1701,15 +1962,13 @@ class Re8chFooter extends HTMLElement {
     const style = product.brandColor ? ` style="--item-color: ${escapeHtml(product.brandColor)}"` : '';
     const brandLabel = localeProductLabel(product, locale);
     const description = translated(product.description, locale) || copy.products[product.id] || '';
-    const brandNameProducts = new Set(['cluster', 'observable', 'registry-image']);
-    const label = normalizeLocale(locale) === 'en' || brandNameProducts.has(product.id)
-      ? brandLabel
-      : (description || brandLabel);
-    const aria = `${label} ${copy.productSuffix}${isActive ? `, ${copy.currentProduct}` : ''}`;
+    const label = product.id === 'observable' ? 'Siren' : brandLabel;
+    const aria = [brandLabel, description !== brandLabel && description, isActive ? copy.currentProduct : copy.productSuffix]
+      .filter(Boolean).join(', ');
     return `
       <a class="re8ch-footer__product-link" href="${escapeHtml(productHref(product.href, locale))}" data-product-id="${escapeHtml(product.id)}" data-active="${isActive ? 'true' : 'false'}" title="${escapeHtml(aria)}" aria-label="${escapeHtml(aria)}" ${isActive ? 'aria-current="page"' : ''}${style}>
         ${productIcon(themedProductIcon(product.icon, this.dataset?.theme))}
-        <span dir="auto">${escapeHtml(product.id === "observable" ? "Siren" : label)}</span>
+        <span dir="auto">${escapeHtml(label)}</span>
       </a>`;
   }
 
@@ -1750,18 +2009,18 @@ class Re8chFooter extends HTMLElement {
       </div>`;
   }
 
-  renderBottom(contacts, legal, copy) {
+  renderBottom(contacts, legal, copy, locale) {
     return `
       <div class="re8ch-footer__bottom">
         <span class="re8ch-footer__copyright">${escapeHtml(legal.copyright)}</span>
         <nav class="re8ch-footer__contact-row" aria-label="${escapeHtml(copy.contact)}">
           ${contacts.map((contact) => `
-            <a href="${escapeHtml(contact.href)}" aria-label="${escapeHtml(contact.title || contact.label)}" title="${escapeHtml(contact.title || contact.label)}">${icon(contact.icon)}<span>${escapeHtml(contact.label)}</span></a>
+            <a href="${escapeHtml(contact.href)}" aria-label="${escapeHtml(contact.label)}" title="${escapeHtml(contact.title || contact.label)}">${icon(contact.icon)}<span>${escapeHtml(contact.label)}</span></a>
           `).join('')}
           <span title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)}</span></span>
         </nav>
         <nav class="re8ch-footer__filings" aria-label="${escapeHtml(copy.filings)}">
-          <a href="https://re8ch.com/${escapeHtml(normalizeLocale(this.getAttribute('locale') || 'en'))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
+          <a href="https://re8ch.com/${escapeHtml(routeLocale(locale))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
           <a href="${escapeHtml(legal.icpHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.icpLogo))}" alt=""><span>${escapeHtml(legal.icp)}</span></a>
           <a href="${escapeHtml(legal.mpsHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.mpsLogo))}" alt=""><span>${escapeHtml(legal.mps)}</span></a>
         </nav>
