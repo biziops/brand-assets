@@ -886,6 +886,34 @@ class Re8chNavigator extends HTMLElement {
   bindEvents() {
     const { signal } = this.abortController;
     const strip = this.shadowRoot.querySelector('.re8ch-nav__inner');
+    // Sample the surfaces under the lettering, independently of the page theme.
+    // A single page can scroll from a dark photograph to a white section.
+    if (strip && document.elementsFromPoint) {
+      const zones = [...strip.children].filter(el => el.matches('a,button,div'));
+      let frame = 0;
+      const sample = () => {
+        frame = 0;
+        const ink = zones.map(zone => {
+          const box = zone.getBoundingClientRect();
+          if (!box.width) return false;
+          const stack = document.elementsFromPoint(box.left + box.width / 2, box.top + 14);
+          for (const el of stack) {
+            if (el === this || this.contains(el)) continue;
+            const rgb = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+            if (!rgb || Number(rgb[3] ?? 1) < .55) continue;
+            return .213 * rgb[0] + .715 * rgb[1] + .072 * rgb[2] < 130;
+          }
+          return false;
+        });
+        zones.forEach((zone, index) => zone.toggleAttribute('data-light-ink', ink[index]));
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(sample); };
+      for (const name of ['scroll', 'resize', 'load', 're8ch-theme-change']) {
+        window.addEventListener(name, schedule, { passive: true, signal });
+      }
+      signal.addEventListener('abort', () => cancelAnimationFrame(frame), { once: true });
+      schedule();
+    }
     if (strip && window.matchMedia?.('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
       strip.addEventListener('pointermove', event => {
         strip.style.setProperty('--shine-x', (event.clientX - strip.getBoundingClientRect().left) + 'px');
