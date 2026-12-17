@@ -480,7 +480,48 @@ function variantDescription(fileName) {
   }
 }
 
+// Use the checked-in GitHub originals offline. Preserve existing CDN paths
+// because released navigator and footer versions reference these directly.
+const organizationIcons = new Map([
+  ['aesthete', 'aesthete-robotics'],
+  ['anycam', 'anycam-app'],
+  ['anysiteonearth', 'anysiteonearth'],
+  ['pillars-cloud', 'pillars-infra'],
+  ['strata-silica', 'strata-silica'],
+]);
+
+async function publishAvatar(slug, org) {
+  const source = path.join(root, 'ORGS', org, 'avatar.png');
+  const base = path.join(root, 'PRODUCTS', slug);
+  const png = size => sharp(source).resize(size, size).png().toBuffer();
+  const svg = bytes => `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><image width="256" height="256" href="data:image/png;base64,${bytes.toString('base64')}"/></svg>\n`;
+  await fs.writeFile(path.join(root, 'ORGS', org, 'avatar.svg'), svg(await png(256)));
+  await fs.copyFile(source, path.join(base, 'PNG', 'icon.png'));
+  if (slug === 'pillars-cloud' || slug === 'strata-silica') {
+    await fs.writeFile(path.join(base, 'PNG', 'icon-64.png'), await png(64));
+    return;
+  }
+  const mark = await png(128);
+  const variants = slug === 'anysiteonearth' ? ['', '-invert', '-inverse', '-flat'] : ['', '-invert'];
+  for (const variant of variants) {
+    // Anycam is monochrome on transparency. Reverse only its ink on black.
+    const darkInk = slug === 'anycam' && variant === '-invert';
+    const render = size => sharp(source).resize(size, size).negate({ alpha: false }).png().toBuffer();
+    let artwork = svg(darkInk ? await render(128) : mark);
+    // The glass bar can cross dark photographs independently of the theme.
+    if (slug === 'anycam' && !variant) {
+      artwork = artwork.replace('<image ', '<filter id="rim"><feMorphology in="SourceAlpha" operator="dilate" radius="4" result="outline"/><feFlood flood-color="white" flood-opacity=".85"/><feComposite in2="outline" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter><image filter="url(#rim)" ');
+    }
+    await fs.writeFile(path.join(base, 'SVG', 'icon' + variant + '.svg'), artwork);
+    if (variant) await fs.writeFile(path.join(base, 'PNG', 'icon' + variant + '.png'), darkInk ? await render(256) : await png(256));
+  }
+}
+
 async function main() {
+  for (const [slug, org] of organizationIcons) {
+    if (!requestedProduct || requestedProduct === slug) await publishAvatar(slug, org);
+  }
+  if (organizationIcons.has(requestedProduct)) return;
   const selectedProducts = requestedProduct
     ? products.filter((product) => product.slug === requestedProduct)
     : products;
@@ -490,6 +531,7 @@ async function main() {
   }
 
   for (const product of selectedProducts) {
+    if (organizationIcons.has(product.slug)) continue;
     const variants = [...baseVariants, ...(product.extraVariants || [])];
     const base = path.join(root, 'PRODUCTS', product.slug);
     const svgDir = path.join(base, 'SVG');

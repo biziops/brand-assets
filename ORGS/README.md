@@ -24,3 +24,11 @@ The three duplicate-name candidates remain distinct organizations:
 
 The ring denotes a related, separately administered organization; it does not
 imply that the two organizations or their repositories have been merged.
+
+## GitHub originals used for web identity
+
+For aesthete-robotics, anycam-app, anysiteonearth, pillars-infra and strata-silica,
+the GitHub organization avatar PNG is the source. Replace it here first, then run
+`npm run icons:products -- --product=<slug>` for aesthete, anycam, anysiteonearth,
+pillars-cloud or strata-silica. The SVG compatibility files embed PNGs to preserve
+the original illustrations. Anycam reverses its monochrome ink on dark surfaces.
