@@ -1760,7 +1760,7 @@ function localizedHref(href, locale) {
   try {
     const url = new URL(href);
     url.pathname = `/${normalized}/`;
-    return url.href.replace(/\/$/, '/');
+    return url.href;
   } catch {
     return href;
   }

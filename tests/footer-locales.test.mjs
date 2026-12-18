@@ -79,7 +79,8 @@ test('deployment selects records and copyright independently of language', () =>
       footer.render();
       const cn = hostname === 'www.re8ch.com';
       assert.match(footer.innerHTML, /mailto:business@re8ch.com/);
-      assert.ok(footer.innerHTML.includes(cn ? 'https://www.re8ch.com/' : 'https://re8ch.com/'));
+      const profile = footer.innerHTML.match(/href="([^"]+)" class="company-profile"/);
+      assert.equal(new URL(profile[1]).hostname, cn ? 'www.re8ch.com' : 're8ch.com');
       assert.equal(footer.innerHTML.includes('201 N Broadway, Suite 7C'), !cn);
       for (const term of ['涟源市', '湘ICP备', '湘公网安备', 'beian.miit.gov.cn', 'beian.mps.gov.cn']) {
         assert.equal(footer.innerHTML.includes(term), cn, term);
