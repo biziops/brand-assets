@@ -10,6 +10,19 @@
     {
       "id": "reachieve-llc",
       "legalName": "Reachieve LLC",
+      "businessLocation": {
+        "office": "201 N Broadway, Suite 7C, Billings, MT 59101, USA",
+        "location": "Rock31",
+        "operator": "Big Sky Economic Development",
+        "about": "https://rock31.org/about-rock31/",
+        "directory": "https://rock31.app.proximity.space/companies",
+        "memberDirectory": "https://rock31.app.proximity.space/members",
+        "member": "https://rock31.app.proximity.space/members/harryneo",
+        "company": "https://rock31.proximity.app/companies/8028",
+        "accountMayBeRequired": true,
+        "website": "https://re8ch.com/en/company/#billings",
+        "mailingInstructions": "mailto:contact@re8ch.com?subject=Reachieve%20LLC%20mailing%20instructions"
+      },
       "jurisdiction": "Montana, United States",
       "formedOn": "2023-08-29",
       "officialRegistry": "https://biz.sosmt.gov/search/business",

@@ -81,7 +81,7 @@ test('deployment selects records and copyright independently of language', () =>
       for (const term of ['涟源市', '湘ICP备', '湘公网安备', 'beian.miit.gov.cn', 'beian.mps.gov.cn']) {
         assert.equal(footer.innerHTML.includes(term), cn, term);
       }
-      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate', 'linkedin.com', 'crunchbase.com']) {
+      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate', 'linkedin.com', 'crunchbase.com', 'company/#billings', 'Rock31', 'Suite 7C']) {
         assert.equal(footer.innerHTML.includes(term), !cn, term);
       }
       assert.equal(footer.componentConfig().companyRecords.length, cn ? 4 : 5);

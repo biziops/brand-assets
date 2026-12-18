@@ -18,3 +18,11 @@ PRIVATE_RECORDS_ROOT=/path/to/private/records python3 scripts/build-public-recor
 
 The generator requires PyMuPDF and Pillow. Review every generated page before
 committing it.
+
+## Reachieve LLC public identity
+
+The Billings office at Rock31 is a business location. Send postal inquiries
+to contact@re8ch.com. Never publish private mail routing in this repository.
+Rock31 is a Big Sky Economic Development program, not a corporate affiliate.
+Directory entries are community profiles, not registration evidence.
+Use https://re8ch.com/en/company/#billings for links back from member profiles.

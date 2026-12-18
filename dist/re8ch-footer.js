@@ -1882,7 +1882,7 @@ class Re8chFooter extends HTMLElement {
       : ['reachieve-certificate', 'montana-sos', 'duns', 'linkedin', 'crunchbase'];
     data.companyRecords = data.companyRecords.filter(({ id }) =>
       regionalIds.includes(id));
-    if (!china && !this.hasAttribute('address-title')) data.legal.addressTitle = 'Reachieve LLC';
+    if (!china && !this.hasAttribute('address-title')) data.legal.addressTitle = 'Reachieve LLC · Rock31 · 201 N Broadway, Suite 7C, Billings, MT 59101, USA';
     if (!this.hasAttribute('copyright') && data.legal.copyright === RE8CH_FOOTER_CONFIG.legal.copyright) {
       const owner = china ? '涟源市杨市镇锐奇软件开发工作室' : 'Reachieve LLC';
       data.legal.copyright = `© 2026 RE8CH / ${owner}. ${copy.rights}`;
@@ -2029,7 +2029,9 @@ class Re8chFooter extends HTMLElement {
           ${contacts.map((contact) => `
             <a href="${escapeHtml(contact.href)}" aria-label="${escapeHtml(contact.label)}" title="${escapeHtml(contact.title || contact.label)}">${icon(contact.icon)}<span>${escapeHtml(contact.label)}</span></a>
           `).join('')}
-          <span title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)}</span></span>
+          ${legal.china
+            ? `<span title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)}</span></span>`
+            : `<a href="https://re8ch.com/${escapeHtml(routeLocale(locale))}/company/#billings" title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)} · Rock31</span></a>`}
         </nav>
         <nav class="re8ch-footer__filings" aria-label="${escapeHtml(copy.filings)}">
           <a href="https://${legal.china ? 'www.' : ''}re8ch.com/${escapeHtml(routeLocale(locale))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
