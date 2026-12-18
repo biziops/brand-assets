@@ -21,7 +21,7 @@
         "company": "https://rock31.proximity.app/companies/8028",
         "accountMayBeRequired": true,
         "website": "https://re8ch.com/en/company/#billings",
-        "mailingInstructions": "mailto:contact@re8ch.com?subject=Reachieve%20LLC%20mailing%20instructions"
+        "mailingInstructions": "mailto:business@re8ch.com?subject=Reachieve%20LLC%20mailing%20instructions"
       },
       "jurisdiction": "Montana, United States",
       "formedOn": "2023-08-29",
@@ -41,7 +41,9 @@
       ],
       "privateEvidence": [
         "IRS EIN assignment notices (full identifier withheld)"
-      ]
+      ],
+      "telephone": "+12062398549",
+      "email": "business@re8ch.com"
     },
     {
       "id": "reach-software-studio",

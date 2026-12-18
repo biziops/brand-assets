@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "publisher": "RE8CH / 锐奇",
+  "notice": {
+    "en": "Public verification index. Document copies are watermarked and do not replace a current registry search.",
+    "zh-CN": "企业公开核验索引。证件副本均带水印，不能替代登记机关的实时查询结果。"
+  },
+  "entities": [
+    {
+      "id": "reachieve-llc",
+      "legalName": "Reachieve LLC",
+      "businessLocation": {
+        "office": "201 N Broadway, Suite 7C, Billings, MT 59101, USA",
+        "location": "Rock31",
+        "operator": "Big Sky Economic Development",
+        "about": "https://rock31.org/about-rock31/",
+        "directory": "https://rock31.app.proximity.space/companies",
+        "memberDirectory": "https://rock31.app.proximity.space/members",
+        "member": "https://rock31.app.proximity.space/members/harryneo",
+        "company": "https://rock31.proximity.app/companies/8028",
+        "accountMayBeRequired": true,
+        "website": "https://re8ch.com/en/company/#billings",
+        "mailingInstructions": "mailto:business@re8ch.com?subject=Reachieve%20LLC%20mailing%20instructions"
+      },
+      "jurisdiction": "Montana, United States",
+      "formedOn": "2023-08-29",
+      "officialRegistry": "https://biz.sosmt.gov/search/business",
+      "publicDocuments": [
+        {
+          "id": "certificate-of-existence-2023",
+          "type": "Certificate of Existence",
+          "issuedOn": "2023-08-30",
+          "certificateNumber": "44365126",
+          "href": "documents/reachieve-llc-certificate-of-existence-public.pdf",
+          "watermarked": true,
+          "currentStatusEvidence": false,
+          "bytes": 517755,
+          "sha256": "266bf3a0b145e11ba9b8bbcf5d6d17a2558fa587016399db08794380001ea2d5"
+        }
+      ],
+      "privateEvidence": [
+        "IRS EIN assignment notices (full identifier withheld)"
+      ],
+      "telephone": "+12062398549",
+      "email": "business@re8ch.com"
+    }
+  ],
+  "email": "business@re8ch.com",
+  "website": "https://re8ch.com/en/company/",
+  "publicProfiles": [
+    {
+      "type": "GitHub",
+      "href": "https://github.com/re8ch"
+    },
+    {
+      "type": "GitHub",
+      "href": "https://github.com/biziops"
+    },
+    {
+      "type": "LinkedIn",
+      "href": "https://www.linkedin.com/company/107777110"
+    },
+    {
+      "type": "Crunchbase",
+      "href": "https://www.crunchbase.com/organization/re8ch"
+    }
+  ],
+  "businessIdentifiers": [
+    {
+      "type": "D-U-N-S",
+      "identifier": "12-474-2472",
+      "officialRegistry": "https://www.dnb.com/duns-number/lookup.html"
+    }
+  ]
+}
