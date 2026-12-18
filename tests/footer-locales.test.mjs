@@ -78,10 +78,14 @@ test('deployment selects records and copyright independently of language', () =>
       footer.setAttribute('locale', locale);
       footer.render();
       const cn = hostname === 'www.re8ch.com';
+      assert.match(footer.innerHTML, /mailto:business@re8ch.com/);
+      const profile = footer.innerHTML.match(/href="([^"]+)" class="company-profile"/);
+      assert.equal(new URL(profile[1]).hostname, cn ? 'www.re8ch.com' : 're8ch.com');
+      assert.equal(footer.innerHTML.includes('201 N Broadway, Suite 7C'), !cn);
       for (const term of ['涟源市', '湘ICP备', '湘公网安备', 'beian.miit.gov.cn', 'beian.mps.gov.cn']) {
         assert.equal(footer.innerHTML.includes(term), cn, term);
       }
-      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate', 'linkedin.com', 'crunchbase.com', 'company/#billings', 'Rock31', 'Suite 7C']) {
+      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate', 'linkedin.com', 'crunchbase.com', 'google.com/maps/search/', 'Rock31', 'Suite 7C', 'tel:+12062398549', '+1 (206) 239-8549']) {
         assert.equal(footer.innerHTML.includes(term), !cn, term);
       }
       assert.equal(footer.componentConfig().companyRecords.length, cn ? 4 : 5);

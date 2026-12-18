@@ -152,7 +152,7 @@ const RE8CH_FOOTER_CONFIG = {
     },
   ],
   contacts: [
-    { id: 'contact', label: 'Contact Us', href: 'mailto:contact@re8ch.com', title: 'contact@re8ch.com', icon: 'mail' },
+    { id: 'contact', label: 'Contact Us', href: 'mailto:business@re8ch.com', title: 'business@re8ch.com', icon: 'mail' },
     { id: 'career', label: 'Join Us', href: 'mailto:career@re8ch.com', title: 'career@re8ch.com', icon: 'person' },
     { id: 'founder', label: 'Founder Profile', href: 'https://2wood.cn/', title: 'Woomoo Neo · 2wood.cn', icon: 'person' },
   ],
@@ -1760,7 +1760,7 @@ function localizedHref(href, locale) {
   try {
     const url = new URL(href);
     url.pathname = `/${normalized}/`;
-    return url.href.replace(/\/$/, '/');
+    return url.href;
   } catch {
     return href;
   }
@@ -1878,6 +1878,18 @@ class Re8chFooter extends HTMLElement {
     const china = hostname === 'www.re8ch.com' || (hostname !== 're8ch.com' &&
       (this.getAttribute('region') || (scriptUrl.hostname === 'zh-brand-assets.re8ch.com' ? 'china' : 'global')) === 'china');
     data.legal.china = china;
+    if (china) {
+      const localSites = {
+        ledger: 'ledger', anysite: 'anysiteonearth', anycam: 'anycam', aesthete: 'aesthete',
+        phonaid: 'phonaid', cluster: 'cluster', observable: 'observable', 'registry-image': 'image',
+      };
+      data.products = data.products.map(product => {
+        const site = localSites[product.id];
+        if (!site) return product;
+        const base = `https://cn.${site}.re8ch.com/`;
+        return { ...product, href: base };
+      });
+    }
     const regionalIds = china ? ['china-business-license', 'icp', 'mps', 'china-credit']
       : ['reachieve-certificate', 'montana-sos', 'duns', 'linkedin', 'crunchbase'];
     data.companyRecords = data.companyRecords.filter(({ id }) =>
@@ -2026,15 +2038,18 @@ class Re8chFooter extends HTMLElement {
       <div class="re8ch-footer__bottom">
         <span class="re8ch-footer__copyright">${escapeHtml(legal.copyright)}</span>
         <nav class="re8ch-footer__contact-row" aria-label="${escapeHtml(copy.contact)}">
-          ${contacts.map((contact) => `
-            <a href="${escapeHtml(contact.href)}" aria-label="${escapeHtml(contact.label)}" title="${escapeHtml(contact.title || contact.label)}">${icon(contact.icon)}<span>${escapeHtml(contact.label)}</span></a>
-          `).join('')}
+          <a href="https://${legal.china ? 'www.' : ''}re8ch.com/" title="${escapeHtml(copy.home)}">RE8CH</a>
+          ${legal.china ? '' : '<a href="tel:+12062398549" dir="ltr">+1 (206) 239-8549</a>'}
+          ${contacts.map((contact) => {
+            const label = contact.id === 'contact' ? contact.href.replace(/^mailto:/, '') : contact.label;
+            return `<a href="${escapeHtml(contact.href)}" title="${escapeHtml(contact.label)}">${icon(contact.icon)}<span>${escapeHtml(label)}</span></a>`;
+          }).join('')}
           ${legal.china
-            ? `<span title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)}</span></span>`
-            : `<a href="https://re8ch.com/${escapeHtml(routeLocale(locale))}/company/#billings" title="${escapeHtml(legal.addressTitle || legal.address)}">${icon('location')}<span>${escapeHtml(legal.address)} · Rock31</span></a>`}
+            ? `<span title="${escapeHtml(legal.addressTitle)}">${icon('location')}<span>湖南省娄底市涟源市杨市镇</span></span>`
+            : `<a class="office-map" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent('201 N Broadway, Suite 7C, Billings, MT 59101, USA')}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(copy.address)} · Google Maps">${icon('location')}<span>Rock31 · 201 N Broadway, Suite 7C, Billings, MT 59101, USA ↗</span></a>`}
         </nav>
         <nav class="re8ch-footer__filings" aria-label="${escapeHtml(copy.filings)}">
-          <a href="https://${legal.china ? 'www.' : ''}re8ch.com/${escapeHtml(routeLocale(locale))}/company/" rel="noopener"><span>${escapeHtml(copy.recordsLabel)}</span></a>
+          <a href="https://${legal.china ? 'www.' : ''}re8ch.com/${escapeHtml(routeLocale(locale))}/company/" class="company-profile" rel="noopener"><span>${legal.china ? '锐奇' : 'Reachieve LLC'} · ${escapeHtml(copy.recordsLabel)} ↗</span></a>
           ${legal.china ? `<a href="${escapeHtml(legal.icpHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.icpLogo))}" alt=""><span>${escapeHtml(legal.icp)}</span></a>
           <a href="${escapeHtml(legal.mpsHref)}" rel="noopener" target="_blank"><img src="${escapeHtml(assetUrl(legal.mpsLogo))}" alt=""><span>${escapeHtml(legal.mps)}</span></a>` : ''}
         </nav>

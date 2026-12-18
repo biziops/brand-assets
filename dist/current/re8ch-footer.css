@@ -863,3 +863,37 @@ body:has(#product-exhibit) re8ch-footer:has(.product-directory) {
   max-height:none;
   overflow:visible;
 }
+
+/* Keep the address legible when the legal links wrap. */
+re8ch-footer .re8ch-footer__bottom {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:6px 12px;
+}
+re8ch-footer .re8ch-footer__contact-row {
+  flex:1 1 auto;flex-wrap:wrap;gap:4px 0;white-space:normal;
+}
+re8ch-footer .re8ch-footer__contact-row a,
+re8ch-footer .re8ch-footer__contact-row > span,
+re8ch-footer .re8ch-footer__filings a {
+  max-width:100%;white-space:normal;padding-inline:8px;line-height:1.45;
+}
+re8ch-footer .re8ch-footer__contact-row :is(a,span) span,
+re8ch-footer .re8ch-footer__filings a span {
+  white-space:normal;overflow:visible;text-overflow:clip;
+}
+re8ch-footer .re8ch-footer__contact-row svg { flex:none }
+re8ch-footer .re8ch-footer__bottom a:hover {text-decoration:underline;text-underline-offset:3px}
+re8ch-footer .re8ch-footer__filings .company-profile {font-weight:650}
+@media (max-width:1100px) {
+  re8ch-footer .re8ch-footer__contact-row {order:-1;flex-basis:100%;justify-content:flex-start}
+  re8ch-footer .re8ch-footer__contact-row a:first-child {padding-inline-start:0}
+}
+@media (max-width:760px) {
+  re8ch-footer .re8ch-footer__contact-row {gap:2px 12px}
+  re8ch-footer .re8ch-footer__contact-row a,
+  re8ch-footer .re8ch-footer__contact-row > span,
+  re8ch-footer .re8ch-footer__filings a {padding:4px 0;font-size:11px}
+  re8ch-footer .re8ch-footer__contact-row a::before {display:none}
+  re8ch-footer .re8ch-footer__filings {align-items:flex-start;text-align:start}
+  re8ch-footer .re8ch-footer__copyright {order:2;white-space:normal}
+}
