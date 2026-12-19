@@ -4,7 +4,7 @@ Product logo assets for **RE8CH User Hub**.
 
 ## Design Direction
 
-This mark is a three-cell honeycomb from the User Hub hive navigation and sign-in comb. The top cell holds the signed-in person in flagship blue; the two cells below hold linked accounts as flagship green and yellow dots. Shared walls, not connector lines, express that the accounts belong to one hive. Rounded 6.5 px strokes keep the three cells and three dots legible at 16 px. `SVG/favicon.svg` switches the walls to light ink when the browser uses a dark theme. App icon files place the primary mark on the RE8CH light surface for home screens, browser tabs, and installed web apps.
+This mark is the seven-cell honeycomb of the User Hub hive navigation. The centre cell holds the signed-in person in flagship blue; flagship green and yellow cells in the ring are linked accounts, and the remaining cells are quiet ink tiles at 40% opacity, so the comb reads as one Hive of accounts around you. Cells are solid fills with a narrow gap, which keeps the centre and both accent cells visible at 16 px. `SVG/favicon.svg` lightens the ink tiles when the browser uses a dark theme. App icon files place the primary mark on the RE8CH light surface for home screens, browser tabs, and installed web apps.
 
 ## Files
 
@@ -22,7 +22,7 @@ This mark is a three-cell honeycomb from the User Hub hive navigation and sign-i
 - `PNG/icon-app-192.png`, `PNG/icon-app-512.png` - web app manifest icons (purpose `any`).
 - `PNG/icon-maskable-512.png` - full-bleed tile with the mark inside the 80% safe zone (purpose `maskable`).
 - `PNG/icon-apple-touch-180.png` - opaque iOS home-screen icon; iOS applies its own corner mask.
-- `SVG/favicon.svg` - SVG favicon whose keyline follows the browser light or dark theme.
+- `SVG/favicon.svg` - SVG favicon whose ink follows the browser light or dark theme.
 - `PNG/icon-32.png`, `PNG/icon-48.png` - PNG favicons for browsers without SVG favicon support.
 - `manifest.webmanifest` - web app manifest for https://auth.re8ch.com/. It is served from brand-assets with open CORS, so the page links it cross-origin.
 
