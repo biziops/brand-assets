@@ -128,8 +128,8 @@ const products = [
   {
     slug: 'user-hub',
     name: 'RE8CH User Hub',
-    description: 'RE8CH User Hub account mark: one person inside the honeycomb cell used across the User Hub interface.',
-    designDirection: 'This mark pairs the hexagonal honeycomb cell from the User Hub sign-in and directory screens with a person glyph, drawn in the RE8CH system-symbol language: rounded 7 px strokes, flagship blue for the person and flagship green for the shoulders. App icon files place the primary mark on the RE8CH light surface for home screens, browser tabs, and installed web apps.',
+    description: 'RE8CH User Hub hive mark: a seven-cell honeycomb with the signed-in person at its heart and two linked accounts lit in the ring.',
+    designDirection: 'This mark is the seven-cell honeycomb of the User Hub hive navigation. The centre cell holds the signed-in person in flagship blue; flagship green and yellow cells in the ring are linked accounts, and the remaining cells are quiet ink tiles at 40% opacity, so the comb reads as one Hive of accounts around you. Cells are solid fills with a narrow gap, which keeps the centre and both accent cells visible at 16 px. `SVG/favicon.svg` lightens the ink tiles when the browser uses a dark theme. App icon files place the primary mark on the RE8CH light surface for home screens, browser tabs, and installed web apps.',
     accent: COLORS.blue,
     accent2: COLORS.green,
     symbol: userHub,
@@ -288,10 +288,35 @@ function observable(p) {
     </g>`;
 }
 
+function hexPath(cx, cy, r) {
+  const points = [-90, -30, 30, 90, 150, 210].map((deg) => {
+    const rad = (deg * Math.PI) / 180;
+    return `${+(cx + r * Math.cos(rad)).toFixed(2)} ${+(cy + r * Math.sin(rad)).toFixed(2)}`;
+  });
+  return `M${points.join('L')}Z`;
+}
+
+// Seven-cell hive: the signed-in person in the centre cell, two linked
+// accounts lit in the ring, the rest of the comb as quiet ink tiles.
 function userHub(p) {
-  return `<path d="M48 11L80 29.5V66.5L48 85L16 66.5V29.5Z" stroke="${p.ink}" stroke-width="7"/>
-    <circle cx="48" cy="40" r="9" stroke="${p.accent}" stroke-width="7"/>
-    <path d="M33.5 65Q36.5 56.5 48 56.5Q59.5 56.5 62.5 65" stroke="${p.accent2}" stroke-width="7"/>`;
+  const R = 15.2;
+  const r = R - 1.7;
+  const s3 = Math.sqrt(3);
+  const ring = [
+    [s3, 0, p.green],
+    [s3 / 2, 1.5, null],
+    [-s3 / 2, 1.5, null],
+    [-s3, 0, p.yellow],
+    [-s3 / 2, -1.5, null],
+    [s3 / 2, -1.5, null],
+  ];
+  const tiles = ring.map(([dx, dy, color]) => color
+    ? `<path d="${hexPath(48 + dx * R, 48 + dy * R, r)}" fill="${color}"/>`
+    : `<path d="${hexPath(48 + dx * R, 48 + dy * R, r)}" fill="${p.ink}" fill-opacity=".4"/>`);
+  return `${tiles.join('\n    ')}
+    <path d="${hexPath(48, 48, r)}" fill="${p.accent}"/>
+    <circle cx="48" cy="43.4" r="4.4" fill="#fff"/>
+    <path d="M40 56.5Q40.3 49.6 48 49.6Q55.7 49.6 56 56.5Z" fill="#fff"/>`;
 }
 
 // Home-screen and browser icons. iOS and Android mask the opaque tiles
@@ -323,10 +348,25 @@ async function writeAppIcons(product, base) {
   for (const [fileName, source, size] of renders) {
     await sharp(Buffer.from(source)).resize(size, size).png().toFile(path.join(base, 'PNG', fileName));
   }
+  await fs.writeFile(path.join(base, 'SVG', 'favicon.svg'), adaptiveFavicon(product), 'utf8');
   const mark = await fs.readFile(path.join(base, 'SVG', 'icon.svg'));
   for (const size of [32, 48]) {
     await sharp(mark).resize(size, size).png().toFile(path.join(base, 'PNG', `icon-${size}.png`));
   }
+}
+
+// Browser tabs can be dark. An SVG favicon follows prefers-color-scheme, so the
+// keyline flips to light ink there instead of disappearing.
+function adaptiveFavicon(product) {
+  const light = palette(product, 'primary');
+  const dark = palette(product, 'invert');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <style>.ink{fill:${light.ink}}@media (prefers-color-scheme:dark){.ink{fill:${dark.ink}}}</style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    ${product.symbol({ ...light, ink: 'INK' }).replaceAll('fill="INK"', 'class="ink"')}
+  </g>
+</svg>
+`;
 }
 
 function appIconReadme(product) {
@@ -337,11 +377,12 @@ function appIconReadme(product) {
 - \`PNG/icon-app-192.png\`, \`PNG/icon-app-512.png\` - web app manifest icons (purpose \`any\`).
 - \`PNG/icon-maskable-512.png\` - full-bleed tile with the mark inside the 80% safe zone (purpose \`maskable\`).
 - \`PNG/icon-apple-touch-180.png\` - opaque iOS home-screen icon; iOS applies its own corner mask.
+- \`SVG/favicon.svg\` - SVG favicon whose ink follows the browser light or dark theme.
 - \`PNG/icon-32.png\`, \`PNG/icon-48.png\` - PNG favicons for browsers without SVG favicon support.
 - \`manifest.webmanifest\` - web app manifest for https://auth.re8ch.com/. It is served from brand-assets with open CORS, so the page links it cross-origin.
 
 \`\`\`html
-<link rel="icon" href="https://brand-assets.re8ch.com/PRODUCTS/${product.slug}/SVG/icon.svg" type="image/svg+xml">
+<link rel="icon" href="https://brand-assets.re8ch.com/PRODUCTS/${product.slug}/SVG/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://brand-assets.re8ch.com/PRODUCTS/${product.slug}/PNG/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="https://brand-assets.re8ch.com/PRODUCTS/${product.slug}/PNG/icon-apple-touch-180.png">
 <link rel="manifest" href="https://brand-assets.re8ch.com/PRODUCTS/${product.slug}/manifest.webmanifest">
