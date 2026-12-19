@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title desc">
   <title id="title">RE8CH User Hub Icon</title>
-  <desc id="desc">RE8CH User Hub account mark: one person inside the honeycomb cell used across the User Hub interface.</desc>
+  <desc id="desc">RE8CH User Hub hive mark: three honeycomb cells sharing edges, one signed-in person and two linked accounts.</desc>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M48 11L80 29.5V66.5L48 85L16 66.5V29.5Z" stroke="#111820" stroke-width="7"/>
-    <circle cx="48" cy="40" r="9" stroke="#0a7fbe" stroke-width="7"/>
-    <path d="M33.5 65Q36.5 56.5 48 56.5Q59.5 56.5 62.5 65" stroke="#00b559" stroke-width="7"/>
+    <path d="M48 10.4L66.62 21.15V42.65L48 53.4L29.38 42.65V21.15ZM29.38 42.65L48 53.4V74.9L29.38 85.65L10.76 74.9V53.4ZM66.62 42.65L85.24 53.4V74.9L66.62 85.65L48 74.9" stroke="#111820" stroke-width="6.5"/>
+    <circle cx="48" cy="28.4" r="5" stroke="#0a7fbe" stroke-width="5.5"/>
+    <path d="M40 42.4Q48 34.9 56 42.4" stroke="#0a7fbe" stroke-width="5.5"/>
+    <circle cx="29.38" cy="64.15" r="6.5" fill="#00b559" stroke="none"/>
+    <circle cx="66.62" cy="64.15" r="6.5" fill="#ffd619" stroke="none"/>
   </g>
 </svg>
