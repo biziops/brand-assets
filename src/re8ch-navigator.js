@@ -833,9 +833,9 @@ class Re8chNavigator extends HTMLElement {
     }
     // Swipe between tabs: horizontal, decisive, and never when the gesture starts in
     // something that scrolls sideways or takes text.
-    let start = null;
+    // The gesture start lives on the element: the navigator may re-render mid-swipe.
     const scrollsSideways = node => {
-      for (let el = node; el && el !== document.documentElement; el = el.parentElement || el.getRootNode?.().host) {
+      for (let el = node; el && el !== document.body && el !== document.documentElement; el = el.parentElement || el.getRootNode?.().host) {
         if (el.nodeType !== 1) continue;
         if (el.matches?.('input,textarea,select,[contenteditable],dialog[open] *')) return true;
         if (el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
@@ -844,12 +844,13 @@ class Re8chNavigator extends HTMLElement {
     };
     document.addEventListener('touchstart', event => {
       const t = event.touches[0];
-      start = event.touches.length === 1 && !scrollsSideways(event.target) ? { x: t.clientX, y: t.clientY, at: performance.now() } : null;
+      this.swipeStart = event.touches.length === 1 && !scrollsSideways(event.target) ? { x: t.clientX, y: t.clientY, at: performance.now() } : null;
     }, { signal, passive: true });
     document.addEventListener('touchend', event => {
+      const start = this.swipeStart;
       if (!start) return;
       const t = event.changedTouches[0], dx = t.clientX - start.x, dy = t.clientY - start.y, quick = performance.now() - start.at < 600;
-      start = null;
+      this.swipeStart = null;
       if (!quick || Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2) return;
       const list = tabs(), at = list.indexOf(current());
       const next = list[at + (dx < 0 ? 1 : -1)];

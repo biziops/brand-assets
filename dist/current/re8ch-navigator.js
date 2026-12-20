@@ -610,7 +610,7 @@ function writeGoTrueSession(session) {
 
 class Re8chNavigator extends HTMLElement {
   static get observedAttributes() {
-    return ['product', 'locale', 'theme', 'brand', 'home-href', 'links', 'language-options', 'language-mode', 'extra-actions', 'sticky', 'max-width', 'glass-opacity'];
+    return ['product', 'locale', 'theme', 'brand', 'home-href', 'links', 'language-options', 'language-mode', 'extra-actions', 'sticky', 'max-width', 'glass-opacity', 'link-layout'];
   }
 
   connectedCallback() {
@@ -706,6 +706,9 @@ class Re8chNavigator extends HTMLElement {
 
     const { productId, product, locale, links, languages, languageCatalog, languageMode, extraActions, brand, homeHref } = this.data;
     const ui = uiCopy(locale);
+    // link-layout="tabs": every link in one swipeable strip with a sliding marker, instead of
+    // two links plus a menu. Opt-in so products that rely on the menu keep it.
+    const tabs = this.getAttribute('link-layout') === 'tabs';
     const sticky = this.getAttribute('sticky') || 'true';
     const maxWidth = this.getAttribute('max-width') || '1240px';
     const activeColor = product.color || '#2563eb';
@@ -750,7 +753,10 @@ class Re8chNavigator extends HTMLElement {
             <span class="re8ch-nav__sr">${escapeHtml(ui.menu)}</span>
           </button>
           <div class="re8ch-nav__panel" id="re8ch-nav-panel">
-            <div class="re8ch-nav__links">
+            ${tabs ? `<div class="re8ch-nav__links re8ch-nav__tabs" role="navigation">
+              <span class="re8ch-nav__tab-ink" aria-hidden="true"></span>
+              ${links.map(link => this.renderLink(link, locale)).join('')}
+            </div>` : `<div class="re8ch-nav__links">
               ${links.slice(0, 2).map(link => this.renderLink(link, locale)).join('')}
               ${links.length > 2 ? `
                 <div class="re8ch-nav__menu-wrap directory">
@@ -762,7 +768,7 @@ class Re8chNavigator extends HTMLElement {
                     <div class="directory-links">${links.slice(2).map(link => this.renderLink(link, locale)).join('')}</div>
                   </div>
                 </div>` : ''}
-            </div>
+            </div>`}
             <div class="re8ch-nav__actions">
               ${extraActions.map((action) => this.renderAction(action, locale)).join('')}
               ${accountAction}
@@ -775,6 +781,7 @@ class Re8chNavigator extends HTMLElement {
       </nav>`;
 
     // Keep the loaded stylesheet attached when updating locale or account UI.
+    const previousInk = this.tabInkRect();
     const existingNav = this.shadowRoot.querySelector('nav');
     // outerHTML cannot be set on a direct child of a shadow root.
     if (existingNav) {
@@ -784,8 +791,73 @@ class Re8chNavigator extends HTMLElement {
     }
     else this.shadowRoot.innerHTML = `<link rel="stylesheet" href="${escapeHtml(CSS_HREF)}">${markup}`;
     this.bindEvents();
+    this.bindTabs(previousInk);
     this.syncControlState();
     this.syncFooters();
+  }
+
+  tabInkRect() {
+    const ink = this.shadowRoot?.querySelector('.re8ch-nav__tab-ink');
+    return ink && ink.style.width ? { x: ink.style.getPropertyValue('--x'), w: ink.style.width } : null;
+  }
+
+  // The tab strip: the marker slides to the current link (from where it was before a
+  // re-render), clicks move it at once, and on touch screens a sideways swipe on the page
+  // opens the neighbouring tab.
+  bindTabs(from) {
+    const strip = this.shadowRoot.querySelector('.re8ch-nav__tabs');
+    if (!strip) return;
+    const { signal } = this.abortController;
+    const ink = strip.querySelector('.re8ch-nav__tab-ink');
+    const tabs = () => [...strip.querySelectorAll('a.re8ch-nav__link')];
+    const place = (link, animate) => {
+      if (!link) { ink.style.opacity = '0'; return; }
+      ink.style.transition = animate ? '' : 'none';
+      ink.style.opacity = '1';
+      ink.style.setProperty('--x', link.offsetLeft + 'px');
+      ink.style.width = link.offsetWidth + 'px';
+      const left = link.offsetLeft - strip.scrollLeft, right = left + link.offsetWidth;
+      if (left < 0 || right > strip.clientWidth) link.scrollIntoView({ block: 'nearest', inline: 'center', behavior: animate ? 'smooth' : 'auto' });
+    };
+    const current = () => strip.querySelector('a[aria-current="page"]');
+    if (from) { ink.style.transition = 'none'; ink.style.opacity = '1'; ink.style.setProperty('--x', from.x); ink.style.width = from.w; }
+    requestAnimationFrame(() => requestAnimationFrame(() => place(current(), !!from)));
+    strip.addEventListener('click', event => {
+      const link = event.target.closest?.('a.re8ch-nav__link');
+      if (link) place(link, true);
+    }, { signal });
+    if (typeof ResizeObserver === 'function') {
+      const observer = new ResizeObserver(() => place(current(), false));
+      observer.observe(strip);
+      signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+    }
+    // Swipe between tabs: horizontal, decisive, and never when the gesture starts in
+    // something that scrolls sideways or takes text.
+    // The gesture start lives on the element: the navigator may re-render mid-swipe.
+    const scrollsSideways = node => {
+      for (let el = node; el && el !== document.body && el !== document.documentElement; el = el.parentElement || el.getRootNode?.().host) {
+        if (el.nodeType !== 1) continue;
+        if (el.matches?.('input,textarea,select,[contenteditable],dialog[open] *')) return true;
+        if (el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+      }
+      return false;
+    };
+    document.addEventListener('touchstart', event => {
+      const t = event.touches[0];
+      this.swipeStart = event.touches.length === 1 && !scrollsSideways(event.target) ? { x: t.clientX, y: t.clientY, at: performance.now() } : null;
+    }, { signal, passive: true });
+    document.addEventListener('touchend', event => {
+      const start = this.swipeStart;
+      if (!start) return;
+      const t = event.changedTouches[0], dx = t.clientX - start.x, dy = t.clientY - start.y, quick = performance.now() - start.at < 600;
+      this.swipeStart = null;
+      if (!quick || Math.abs(dx) < 64 || Math.abs(dx) < Math.abs(dy) * 2) return;
+      const list = tabs(), at = list.indexOf(current());
+      const next = list[at + (dx < 0 ? 1 : -1)];
+      if (at < 0 || !next) return;
+      place(next, true);
+      next.click();
+    }, { signal, passive: true });
   }
 
   renderLink(link, locale) {
