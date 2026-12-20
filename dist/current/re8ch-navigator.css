@@ -926,3 +926,59 @@ label:focus-within {
   /* Account links remain available inside the expanded menu. */
   .re8ch-nav__quick-actions .re8ch-nav__quick-auth {display:none}
 }
+
+/* Swipeable tabs (link-layout="tabs"): one scrolling strip, a marker that slides to the
+   current tab. The marker is glass, like the bar it sits in. */
+.re8ch-nav__inner .re8ch-nav__tabs {
+  position:relative;display:flex;align-items:center;gap:2px;max-width:min(52vw,560px);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  mask:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);
+  padding:3px 8px;
+}
+.re8ch-nav__tabs::-webkit-scrollbar {display:none}
+.re8ch-nav__inner .re8ch-nav__tabs > a.re8ch-nav__link {position:relative;z-index:1;scroll-snap-align:center;flex:none;padding:0 10px;background:none;box-shadow:none}
+.re8ch-nav__inner .re8ch-nav__tabs > a.re8ch-nav__link[aria-current="page"] {color:var(--crystal-ink)}
+.re8ch-nav__tab-ink {
+  position:absolute;left:0;top:3px;bottom:3px;width:0;opacity:0;border-radius:8px;pointer-events:none;
+  transform:translateX(var(--x,0));
+  background:linear-gradient(165deg,#ffffff66,#ffffff1f 60%,#ffffff40);
+  box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -1px 1px #ffffff40,0 1px 4px #0f233d26;
+  transition:transform 280ms cubic-bezier(.2,.8,.2,1),width 280ms cubic-bezier(.2,.8,.2,1),opacity 160ms;
+}
+:host([data-theme="dark"]) .re8ch-nav__tab-ink {background:linear-gradient(165deg,#ffffff1f,#ffffff08 60%,#ffffff14);box-shadow:inset 0 1px 1px #ffffff4d,inset 0 -1px 1px #ffffff14,0 1px 4px #0008}
+/* In the strip the marker is the only highlight: no hover pill, no halo on the lettering. */
+.re8ch-nav__inner .re8ch-nav__tabs > a.re8ch-nav__link:hover {background:none;box-shadow:none;color:var(--crystal-ink);opacity:.8}
+.re8ch-nav__inner .re8ch-nav__tabs > a.re8ch-nav__link {text-shadow:none;filter:none}
+@media (prefers-reduced-motion:reduce) {.re8ch-nav__tab-ink {transition:none}}
+:host([data-re8ch-reduce-motion="true"]) .re8ch-nav__tab-ink {transition:none}
+@media(max-width:860px) {
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__tabs {display:flex;max-width:none;width:100%}
+}
+
+/* Clear glass cards: the menu, language and accessibility popovers and the opened panel
+   let the page show through, with a light glass in light mode and a dark glass in dark. */
+@media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__popover[data-open],
+  .re8ch-nav .re8ch-nav__panel[data-open] {
+    background:linear-gradient(155deg,#ffffff6b,transparent 38%,#ffffff1a 76%,#ffffff59),rgb(255 255 255 / 22%);
+    border:1px solid #ffffff9e;
+    -webkit-backdrop-filter:blur(16px) saturate(180%);
+    backdrop-filter:blur(16px) saturate(180%);
+  }
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner .re8ch-nav__popover[data-open],
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__panel[data-open] {
+    background:linear-gradient(155deg,#ffffff2b,transparent 38%,#ffffff0a 76%,#ffffff1f),rgb(18 18 20 / 38%);
+    border-color:#ffffff33;
+    box-shadow:inset 1px 1px 1px #ffffff40,inset -1px -1px 2px #ffffff14,0 12px 32px #0009;
+    --crystal-ink:#f4f4f5;
+    color:#f4f4f5;
+  }
+  :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(a,button,label,strong) {color:#f4f4f5}
+  :host([data-theme="dark"]) .re8ch-nav__inner .poster {background:radial-gradient(ellipse at 15% 0,#ffffff40,transparent 55%),color-mix(in srgb,var(--re8ch-nav-accent) 22%,transparent)}
+  :host([data-theme="dark"]) .re8ch-nav__inner .poster strong {color:#f4f4f5}
+  :host([data-theme="dark"]) .directory-links a:is(:hover,:focus-visible) {background:#ffffff1f}
+  :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(.re8ch-nav__language-option[aria-current=true],.re8ch-nav__theme-zone[aria-current=true],button:not([aria-disabled=true]):hover) {
+    background:linear-gradient(165deg,#ffffff29,#ffffff0d 65%,#ffffff1a);color:#fff;box-shadow:inset 0 1px 1px #ffffff40,0 1px 4px #0006}
+  :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(small,span) {color:#d4d4d8}
+}
