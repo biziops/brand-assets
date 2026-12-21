@@ -982,3 +982,42 @@ label:focus-within {
     background:linear-gradient(165deg,#ffffff29,#ffffff0d 65%,#ffffff1a);color:#fff;box-shadow:inset 0 1px 1px #ffffff40,0 1px 4px #0006}
   :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(small,span) {color:#d4d4d8}
 }
+
+/* Menu glass (#67): clear, not frosted. The menu card, the poster inside it, the language and accessibility
+   popovers and the phone panel stay see-through with no blur, so the page.s pattern
+   visible behind them; a fine edge and an inner highlight give the glass its outline, so
+   it still reads as a card on a plain white page. */
+@media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  .re8ch-nav .re8ch-nav__inner .re8ch-nav__popover[data-open],
+  .re8ch-nav .re8ch-nav__inner .directory-panel[data-open],
+  .re8ch-nav .re8ch-nav__panel[data-open] {
+    background:linear-gradient(155deg,#ffffff59,transparent 40%,#ffffff12 78%,#ffffff3d),rgb(255 255 255 / 12%);
+    border:1px solid #ffffffb3;
+    box-shadow:0 0 0 .5px #0f233d1f,inset 1px 1px 1px #fff,inset -1px -1px 2px #ffffff80,0 14px 36px #0f233d24;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .re8ch-nav .re8ch-nav__inner .poster {
+    background:linear-gradient(160deg,#ffffff59,#ffffff0a 50%,#ffffff26),color-mix(in srgb,var(--re8ch-nav-accent) 7%,transparent);
+    border:1px solid #ffffffa6;
+    box-shadow:0 0 0 .5px #0f233d14,inset 1px 1px 1px #fff,inset -1px -1px 2px #ffffff66;
+  }
+  .re8ch-nav .re8ch-nav__inner .directory-links a:is(:hover,:focus-visible) {
+    background:linear-gradient(165deg,#ffffff8c,#ffffff26 65%,#ffffff59);box-shadow:inset 0 1px 1px #fff,0 1px 4px #0f233d1a;
+  }
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner .re8ch-nav__popover[data-open],
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner .directory-panel[data-open],
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__panel[data-open] {
+    background:linear-gradient(155deg,#ffffff1f,transparent 40%,#ffffff08 78%,#ffffff14),rgb(10 10 12 / 30%);
+    border-color:#ffffff2e;
+    box-shadow:0 0 0 .5px #0006,inset 1px 1px 1px #ffffff38,inset -1px -1px 2px #ffffff0f,0 14px 36px #000a;
+  }
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner .poster {
+    background:linear-gradient(160deg,#ffffff26,#ffffff05 52%,#ffffff12),color-mix(in srgb,var(--re8ch-nav-accent) 10%,transparent);
+    border-color:#ffffff29;
+    box-shadow:inset 1px 1px 1px #ffffff33,inset -1px -1px 2px #ffffff0d;
+  }
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner .directory-links a:is(:hover,:focus-visible) {
+    background:linear-gradient(165deg,#ffffff1f,#ffffff08 65%,#ffffff14);box-shadow:inset 0 1px 1px #ffffff33;
+  }
+}
