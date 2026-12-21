@@ -1021,3 +1021,6 @@ label:focus-within {
     background:linear-gradient(165deg,#ffffff1f,#ffffff08 65%,#ffffff14);box-shadow:inset 0 1px 1px #ffffff33;
   }
 }
+
+.re8ch-nav__workspace { max-width: min(32vw, 15rem); cursor: pointer; text-overflow: ellipsis; font: inherit; }
+.re8ch-nav__workspace option { color: CanvasText; background: Canvas; }

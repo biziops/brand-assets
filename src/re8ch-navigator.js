@@ -626,6 +626,8 @@ class Re8chNavigator extends HTMLElement {
       if (this.themePreference === 'auto') this.applyTheme('auto');
     };
     this.systemTheme?.addEventListener?.('change', this.systemThemeHandler);
+    // Federated hosts keep bearer credentials in their own server-side session.
+    if (this.getAttribute('account-href')) return;
     const restoredSession = readGoTrueSession();
     this.setSession(restoredSession, { broadcast: false });
     this.goTrueSessionHandler = (event) => this.setSession(event.detail?.session || event.detail || null);
@@ -877,7 +879,35 @@ class Re8chNavigator extends HTMLElement {
     return `<a class="${escapeHtml(className)}" href="${escapeHtml(href)}"${authTarget} title="${escapeHtml(title)}"${authState}>${escapeHtml(label)}</a>`;
   }
 
+  // The host supplies only verified display data. Never persist the selection or broadcast it.
+  setWorkspaceDirectory(directory) {
+    const rows = (directory?.organizations || []).filter(row =>
+      typeof row.ref === 'string' && /^[a-z0-9][a-z0-9_-]{0,127}$/.test(row.ref));
+    const active = rows.find(row => row.ref === directory?.selected);
+    const workspace = active ? {
+      selected: active.ref, organizations: rows.map(row => ({
+        ref: row.ref, label: String(row.label || row.ref), available: row.available !== false
+      }))
+    } : null;
+    if (JSON.stringify(workspace) === JSON.stringify(this.workspace)) return;
+    this.workspace = workspace;
+    if (this.shadowRoot) this.render();
+  }
+
+  renderWorkspace(className) {
+    const { selected, organizations } = this.workspace;
+    const options = organizations.map(({ref,label,available}) =>
+      `<option value="${escapeHtml(ref)}"${ref === selected ? ' selected' : ''}${available ? '' : ' disabled'}>${escapeHtml(label === ref ? ref : label + ' · ' + ref)}</option>`).join('');
+    return `<select class="${escapeHtml(className)} re8ch-nav__workspace" data-workspace data-auth-state="signed-in" aria-label="Organization · 当前页面组织">${options}</select>`;
+  }
+
   renderUserHubAction(identity, className = 're8ch-nav__action') {
+    if (this.workspace) return this.renderWorkspace(className);
+    const account = this.getAttribute?.('account-href');
+    if (account) {
+      const url = new URL(account, document.baseURI);
+      if (url.protocol === 'https:') return `<a class="${escapeHtml(className)}" href="${escapeHtml(url.href)}" data-auth-state="signed-out">User Hub ↗</a>`;
+    }
     const label = identity ? authLabel(identity) : 'User Hub';
     const authState = identity ? 'signed-in' : 'signed-out';
     const title = identity ? `User Hub · ${label}` : 'RE8CH User Hub';
@@ -963,6 +993,15 @@ class Re8chNavigator extends HTMLElement {
   }
 
   bindEvents() {
+    this.shadowRoot.querySelectorAll('[data-workspace]').forEach(select => {
+      select.addEventListener('change', () => {
+        const ref = select.value;
+        select.value = this.workspace.selected;
+        if (this.workspace.organizations.some(row => row.ref === ref && row.available)) {
+          this.dispatchEvent(new CustomEvent('re8ch-workspace-change', { detail: { ref }, bubbles: true, composed: true }));
+        }
+      }, { signal: this.abortController.signal });
+    });
     const { signal } = this.abortController;
     const strip = this.shadowRoot.querySelector('.re8ch-nav__inner');
     // Sample the surfaces under the lettering, independently of the page theme.

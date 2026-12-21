@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261221-f2b5a6e';
+  const version = '20261221-3e3d8f0';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -298,4 +298,19 @@ test('product navigation uses standalone names while keeping the corporate title
     nav.getAttribute = key => ({product, brand})[key] || null;
     assert.equal(nav.data.brand, expected);
   }
+});
+
+test('workspace choices are host-scoped, escaped and exclude credential fields', () => {
+  const { Class } = load('navigator');
+  const nav = new Class();
+  nav.setWorkspaceDirectory({ selected:'team', organizations:[
+    {ref:'team', label:'<Team>', token:'never-render'}, {ref:'bad"'}, {ref:'closed', available:false}
+  ] });
+  const html = nav.renderWorkspace('test');
+  assert.match(html, /value="team" selected/);
+  assert.match(html, /&lt;Team&gt;/);
+  assert.match(html, /value="closed" disabled/);
+  assert.doesNotMatch(html, /never-render|bad/);
+  nav.setWorkspaceDirectory(null);
+  assert.equal(nav.workspace, null);
 });
