@@ -1024,3 +1024,16 @@ label:focus-within {
 
 .re8ch-nav__workspace { max-width: min(32vw, 15rem); cursor: pointer; text-overflow: ellipsis; font: inherit; }
 .re8ch-nav__workspace option { color: CanvasText; background: Canvas; }
+
+/* Menu text halo (#71): the clear menu glass has no fill or blur, so where it sits over other
+   text, each letter carries a thin halo in the page colour that hides what is behind it. */
+@media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
+  .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__popover,.directory-panel) :is(a,button,label,strong,span,small),
+  .re8ch-nav .re8ch-nav__panel[data-open] :is(a,button,label,strong,span,small) {
+    text-shadow:0 0 1px #fff,0 0 2px #fff,0 0 4px #fff,0 0 8px #ffffffd9;
+  }
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__inner :is(.re8ch-nav__popover,.directory-panel) :is(a,button,label,strong,span,small),
+  :host([data-theme="dark"]) .re8ch-nav .re8ch-nav__panel[data-open] :is(a,button,label,strong,span,small) {
+    text-shadow:0 0 1px #000,0 0 2px #000,0 0 4px #000,0 0 8px #000000d9;
+  }
+}
