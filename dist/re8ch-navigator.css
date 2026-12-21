@@ -982,3 +982,6 @@ label:focus-within {
     background:linear-gradient(165deg,#ffffff29,#ffffff0d 65%,#ffffff1a);color:#fff;box-shadow:inset 0 1px 1px #ffffff40,0 1px 4px #0006}
   :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(small,span) {color:#d4d4d8}
 }
+
+.re8ch-nav__workspace { max-width: min(32vw, 15rem); cursor: pointer; text-overflow: ellipsis; font: inherit; }
+.re8ch-nav__workspace option { color: CanvasText; background: Canvas; }
