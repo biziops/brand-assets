@@ -983,8 +983,8 @@ label:focus-within {
   :host([data-theme="dark"]) .re8ch-nav__inner .re8ch-nav__popover :is(small,span) {color:#d4d4d8}
 }
 
-/* Menu glass (#67): the menu card, the poster inside it, the language and accessibility
-   popovers and the phone panel stay see-through. A light blur keeps the page's pattern
+/* Menu glass (#67): clear, not frosted. The menu card, the poster inside it, the language and accessibility
+   popovers and the phone panel stay see-through with no blur, so the page.s pattern
    visible behind them; a fine edge and an inner highlight give the glass its outline, so
    it still reads as a card on a plain white page. */
 @media (prefers-reduced-transparency:no-preference) and (forced-colors:none) {
@@ -994,8 +994,8 @@ label:focus-within {
     background:linear-gradient(155deg,#ffffff59,transparent 40%,#ffffff12 78%,#ffffff3d),rgb(255 255 255 / 12%);
     border:1px solid #ffffffb3;
     box-shadow:0 0 0 .5px #0f233d1f,inset 1px 1px 1px #fff,inset -1px -1px 2px #ffffff80,0 14px 36px #0f233d24;
-    -webkit-backdrop-filter:blur(3px) saturate(160%);
-    backdrop-filter:blur(3px) saturate(160%);
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
   }
   .re8ch-nav .re8ch-nav__inner .poster {
     background:linear-gradient(160deg,#ffffff59,#ffffff0a 50%,#ffffff26),color-mix(in srgb,var(--re8ch-nav-accent) 7%,transparent);
