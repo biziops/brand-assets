@@ -8,18 +8,18 @@ const locales = 'en zh-CN zh-TW ja ko es pt-BR fr de it nl pl ru uk ar he fa ur 
 const products = ['aesthete.re8ch.com','anycam.re8ch.com','anysiteonearth.re8ch.com','compocv.re8ch.com','ledger.re8ch.com','www.re8ch.com','pilrs.org','srn.observer','stsil.com','8i.fyi','bzops.net',
   'phonaid.com','advfab.org','amocls.org','pbedge.org','bifurc.org'];
 
-function render(hostname,lang,hash,status=204) {
+function render(hostname,lang,hash,status=204,src='https://brand-assets.re8ch.com/dist/contact/v1/card.js') {
   const events=[];
   const nodes = {};
   const root = {querySelector(key) {
     return nodes[key] ??= {value:'inquiry',reset(){},setAttribute(){},showModal(){this.open=true},close(){this.open=false}};
   }};
   const host = {attachShadow:()=>root};
-  const document = {dispatchEvent:e=>events.push(e.detail),documentElement:{lang},body:{append(){}},createElement:()=>host,
+  const document = {currentScript:{src},dispatchEvent:e=>events.push(e.detail),documentElement:{lang},body:{append(){}},createElement:()=>host,
     querySelector(){},querySelectorAll:()=>[],addEventListener(){}};
   vm.runInNewContext(source,{document,CustomEvent:class{constructor(_,init){this.detail=init.detail}},
     FormData:class extends URLSearchParams{constructor(){super({email:'re8ch-qa-abc@example.com',message:'private'})}},
-    AbortSignal,fetch:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
+    AbortSignal,URL,fetch:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
     window:{HTMLDialogElement:true,addEventListener(){}},URLSearchParams,MutationObserver:class{observe(){}}});
   return {host,root,nodes,events};
 }
@@ -55,4 +55,11 @@ test('quote delivery emits only allowlisted data and recognizes QA',async()=>{
       {event:status===204?'inquiry_accepted':'inquiry_submit_failed',intent:'quote',is_test:true},
     ]);
   }
+});
+
+test('offer separate measurement only on the global CDN and avoid duplicate Pillars signals',()=>{
+  const form=(host,src)=>render(host,'en','#quote',204,src).root.innerHTML;
+  assert.match(form('ledger.re8ch.com'),/name="measure"/);
+  assert.doesNotMatch(form('pilrs.org'),/name="measure"/);
+  assert.doesNotMatch(form('anycam.re8ch.com','https://zh-brand-assets.re8ch.com/dist/contact/v1/card.js'),/name="measure"/);
 });

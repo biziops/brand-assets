@@ -58,7 +58,7 @@
     sensitive,consent,submitRequest,submitFeedback,sending,received,deliveryError,closeLabel,privacy,tickets] = translations[locale];
   const offerMeasurement = !['pilrs.org','cluster.re8ch.com','2wood.cn','blog.2wood.cn','www.re8ch.com'].includes(site)
     && !window.navigator?.globalPrivacyControl && window.navigator?.doNotTrack !== '1'
-    && !document.currentScript?.src.includes('zh-brand-assets.re8ch.com');
+    && !!document.currentScript?.src && new URL(document.currentScript.src).origin === 'https://brand-assets.re8ch.com';
   const zh = short==='zh';
   const useCases = {
     'Aesthete': ['Which makeup workflow would you like to evaluate?', '希望评估哪种妆效流程？'],
