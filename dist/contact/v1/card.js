@@ -12,6 +12,14 @@
   const brand = brands[site];
   const zh = /^zh/i.test(document.documentElement.lang) || /^\/(updates\/)?zh(-\w+)?\//i.test(location.pathname);
   const t = (en,cn) => zh ? cn : en;
+  const useCases = {
+    'Pillars Cloud': t('How many clusters do you manage, and where do deployments get stuck?', '你管理多少个集群？部署时遇到了什么问题？'),
+    'Siren': t('Which service needs monitoring? What incident would you like to catch earlier?', '你需要监控什么服务？希望更早发现哪类故障？'),
+    'Strata Silica': t('What do you store, how much, and how do people access it?', '你存储哪类数据？容量和访问方式如何？')
+  };
+  const intents = {inquiry:t('General inquiry','一般咨询'),demo:t('Request a demo','预约演示'),trial:t('Request a trial','申请试用'),quote:t('Request a quote','获取报价')};
+  const requested = new URLSearchParams(location.search).get('contact');
+  const salesMode = key => Object.hasOwn(useCases,brand) && Object.hasOwn(intents,key);
   const labels = {contact:t('Contact us','咨询'),feedback:t('Feedback','反馈')};
   const host = document.createElement('re8ch-contact');
   document.body.append(host);
@@ -35,8 +43,11 @@
     nav{background:#80808015;border-radius:14px;padding:4px;margin:14px 0}
     nav button{flex:1;padding:8px}
     [aria-pressed=true]{background:#fff;color:#172127;box-shadow:0 1px 4px #14243920}
+    [hidden]{display:none!important}
     label{display:block;font-weight:600;margin:12px 0}
     input:not([type=checkbox]),textarea{display:block;border:1px solid #8893a377;background:transparent;border-radius:11px;width:100%;padding:10px;margin-top:5px;font-size:16px;font-weight:400}
+    select{font:inherit;color:inherit;border:1px solid #8893a377;background:transparent;border-radius:11px;padding:10px;width:100%;margin-top:5px;font-size:16px}
+    select option{background:Canvas;color:CanvasText}
     textarea{resize:vertical}
     .check,small,#status{font-size:13px;font-weight:400}
     .check{align-items:flex-start}
@@ -52,6 +63,7 @@
     <nav><button id="contact">${labels.contact}</button><button id="feedback">${labels.feedback}</button></nav>
     <form method="dialog" class="ph-no-capture">
       <label>${t('Reply email','回复邮箱')}<input type="email" required autocomplete="email" maxlength="254" name="email"></label>
+      <label id="reason" hidden>${t('What do you need?','咨询类型')}<select id="intent">${Object.entries(intents).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
       <label><span id="prompt"></span><textarea rows="3" required minlength="3" maxlength="2900" name="message"></textarea></label>
       <small>${t('Leave out passwords, keys and sensitive data.','请勿填写密码、密钥或敏感信息。')}</small>
       <label class="check"><input type="checkbox" required name="consent" value="yes">${t('I agree to store my email, message and source page in HubSpot for follow-up only. No marketing.','同意将邮箱、内容和来源页保存到 HubSpot，仅用于本次跟进，不订阅营销邮件。')}</label>
@@ -64,13 +76,27 @@
   const dialog = el('dialog'), form = el('form'), send = el('#send');
   let topic, previous, pending=false;
   const valid = mode => Object.hasOwn(labels,mode);
+  const intent = el('#intent');
+  function updateIntent(){
+    const sales = topic==='contact' && salesMode(intent.value);
+    el('#reason').hidden = !sales;
+    if (sales && intent.value!=='inquiry') {
+      const time = intent.value==='demo' ? t(' Include your time zone and preferred time.',' 请注明时区和方便的时间。') : '';
+      el('#prompt').textContent = useCases[brand] + time;
+      send.textContent = intents[intent.value];
+    } else {
+      el('#prompt').textContent = topic==='contact' ? t('How can we help?','你希望解决什么问题？') : t('What could we improve?','哪里需要改进？');
+      send.textContent = topic==='contact' ? t('Send inquiry','发送咨询') : t('Send feedback','提交反馈');
+    }
+  }
+  intent.onchange = updateIntent;
   function sync() {
     const mode = location.hash.slice(1);
-    if (!valid(mode)) { dialog.close(); return; }
-    topic = mode;
+    if (!valid(mode) && !salesMode(mode)) { dialog.close(); return; }
+    topic = salesMode(mode) ? 'contact' : mode;
+    if (salesMode(mode)) intent.value=mode;
     for (const key in labels) el('#'+key).setAttribute('aria-pressed',String(topic===key));
-    el('#prompt').textContent = topic==='contact' ? t('How can we help?','你希望解决什么问题？') : t('What could we improve?','哪里需要改进？');
-    send.textContent = topic==='contact' ? t('Send inquiry','发送咨询') : t('Send feedback','提交反馈');
+    updateIntent();
     if (!dialog.open) dialog.showModal();
   }
   function open(mode) {
@@ -80,7 +106,7 @@
     sync();
   }
   dialog.onclose = () => {
-    if (valid(location.hash.slice(1))) history.replaceState(history.state,'',location.pathname+location.search+(previous||''));
+    if (valid(location.hash.slice(1)) || salesMode(location.hash.slice(1))) history.replaceState(history.state,'',location.pathname+location.search+(previous||''));
     if (!pending) {form.reset();form.hidden=false;el('#status').textContent='';}
   };
   el('#close').onclick = () => dialog.close();
@@ -105,6 +131,9 @@
     try {
       const body = new URLSearchParams(new FormData(form));
       body.set('topic',topic);
+      if (topic==='contact' && salesMode(intent.value) && intent.value!=='inquiry') {
+        body.set('message','['+brand+' / '+intent.value+'] '+body.get('message'));
+      }
       const params = new URLSearchParams({card:'1',site,page:location.pathname});
       const result = await fetch('https://re8ch.com/inquire?'+params,{method:'POST',body,credentials:'omit',referrerPolicy:'origin',redirect:'error',signal:AbortSignal.timeout(15000)});
       if (result.status!==204) throw Error();
@@ -148,5 +177,7 @@
     if (records.some(r=>r.target.matches?.('re8ch-footer') || [...r.addedNodes].some(x=>x.matches?.('re8ch-navigator,re8ch-footer,.muxi-footer') || x.querySelector?.('re8ch-navigator,re8ch-footer,.muxi-footer')))) enhance();
   });
   observer.observe(document.body,{childList:true,subtree:true});
-  enhance();sync();
+  enhance();
+  if (!location.hash && salesMode(requested)) open(requested);
+  else sync();
 })();
