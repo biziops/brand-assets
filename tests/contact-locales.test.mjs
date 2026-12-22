@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = readFileSync(new URL('../dist/contact/v1/card.js',import.meta.url),'utf8');
 const locales = 'en zh-CN zh-TW ja ko es pt-BR fr de it nl pl ru uk ar he fa ur hi bn tr id ms vi th fil sw'.split(' ');
-const products = ['www.re8ch.com','pilrs.org','srn.observer','stsil.com','8i.fyi','bzops.net',
+const products = ['aesthete.re8ch.com','anycam.re8ch.com','anysiteonearth.re8ch.com','compocv.re8ch.com','ledger.re8ch.com','www.re8ch.com','pilrs.org','srn.observer','stsil.com','8i.fyi','bzops.net',
   'phonaid.com','advfab.org','amocls.org','pbedge.org','bifurc.org'];
 
 function render(hostname,lang,hash,status=204) {

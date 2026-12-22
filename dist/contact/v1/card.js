@@ -1,6 +1,11 @@
 // Public pages opt in by loading this companion to re8ch-footer and re8ch-navigator.
 (() => {
   const brands = {
+    'aesthete.re8ch.com':'Aesthete',
+    'anycam.re8ch.com':'Anycam',
+    'anysiteonearth.re8ch.com':'AnySite',
+    'compocv.re8ch.com':'CompoCV',
+    'ledger.re8ch.com':'Ledger',
     're8ch.com':'RE8CH','www.re8ch.com':'RE8CH','2wood.cn':'2wood','blog.2wood.cn':'2wood',
     'phonaid.com':'Phonaid','pilrs.org':'Pillars Cloud','cluster.re8ch.com':'Pillars Cloud',
     'srn.observer':'Siren','observable.re8ch.com':'Siren','stsil.com':'Strata Silica',
@@ -8,6 +13,8 @@
     'advfab.org':'Advanced Fabrics','amocls.org':'Among Clusters','pbedge.org':'Public Edge','bifurc.org':'Bifurcate'
   };
   const site = location.hostname;
+  if (['aesthete.re8ch.com','anycam.re8ch.com','ledger.re8ch.com'].includes(site)
+      && !/^\/(?:[a-z]{2}(?:-[A-Z]{2})?\/?)?$/.test(location.pathname)) return;
   if (!Object.hasOwn(brands,site) || !window.HTMLDialogElement || document.querySelector('re8ch-contact')) return;
   const brand = brands[site];
   // Self-contained for sites with strict CSP. Keep translations in the order below.
@@ -49,8 +56,17 @@
     : short==='pt' ? 'pt-BR' : Object.hasOwn(translations,short) ? short : 'en';
   const [contact,feedback,inquiry,demo,trial,quote,emailLabel,typeLabel,question,improve,timeHint,
     sensitive,consent,submitRequest,submitFeedback,sending,received,deliveryError,closeLabel,privacy,tickets] = translations[locale];
+  const offerMeasurement = !['pilrs.org','cluster.re8ch.com','2wood.cn','blog.2wood.cn','www.re8ch.com'].includes(site)
+    && !window.navigator?.globalPrivacyControl && window.navigator?.doNotTrack !== '1'
+    && !document.currentScript?.src.includes('zh-brand-assets.re8ch.com');
   const zh = short==='zh';
   const useCases = {
+    'Aesthete': ['Which makeup workflow would you like to evaluate?', '希望评估哪种妆效流程？'],
+    'Anycam': ['What field task needs image capture?', '需要为哪种现场任务采集影像？'],
+    'AnySite': ['What type of place do you want to model?', '希望为哪类地点建模？'],
+    'CompoCV': ['Which role are you targeting? Please omit personal details.', '你希望匹配哪类岗位？无需提供个人资料。'],
+    'Ledger': ['Which accounting workflow needs review? Please omit financial records.', '希望梳理哪类账务流程？请勿提供财务记录。'],
+
     'Pillars Cloud': ['How many clusters do you manage, and where do deployments get stuck?', '你管理多少个集群？部署时遇到了什么问题？'],
     'Siren': ['Which service needs monitoring? What incident would you like to catch earlier?', '你需要监控什么服务？希望更早发现哪类故障？'],
     'Strata Silica': ['What do you store, how much, and how do people access it?', '你存储哪类数据？容量和访问方式如何？'],
@@ -119,6 +135,7 @@
       <label><span id="prompt"></span><textarea rows="3" required minlength="3" maxlength="2900" dir="auto" name="message"></textarea></label>
       <small>${sensitive}</small>
       <label class="check"><input type="checkbox" required name="consent" value="yes">${consent}</label>
+      ${offerMeasurement ? `<label class="check"><input type="checkbox" name="measure" value="yes">${zh?'可选：允许 PostHog 匿名统计此次咨询结果，不含邮箱和正文。':'Optional: allow PostHog to count this inquiry outcome without my email or message.'}</label>` : ''}
       <button id="send" type="submit"></button>
     </form>
     <p role="status" id="status"></p>
@@ -186,7 +203,7 @@
     const a = event.composedPath().find(x=>x instanceof HTMLAnchorElement);
     if (!a || !a.href) return;
     const url = new URL(a.href);
-    if (url.origin==='https://re8ch.com' && url.pathname==='/inquire' && brands[url.searchParams.get('site')]===brand) {
+    if (!url.searchParams.has('product') && url.origin==='https://re8ch.com' && url.pathname==='/inquire' && brands[url.searchParams.get('site')]===brand) {
       event.preventDefault();open('contact');
     }
   },true);
@@ -201,6 +218,8 @@
     try {
       const body = new URLSearchParams(new FormData(form));
       test = /^re8ch-qa-/i.test(body.get('email').trim()) || /RE8CH-QA/i.test(body.get('message'));
+      if (!offerMeasurement || !kind || window.navigator?.globalPrivacyControl || window.navigator?.doNotTrack==='1') body.delete('measure');
+      if (kind) body.set('intent',kind);
       body.set('topic',topic);
       if (topic==='contact' && salesMode(intent.value) && intent.value!=='inquiry') {
         body.set('message','['+brand+' / '+intent.value+'] '+body.get('message'));
