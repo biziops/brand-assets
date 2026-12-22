@@ -8,17 +8,20 @@ const locales = 'en zh-CN zh-TW ja ko es pt-BR fr de it nl pl ru uk ar he fa ur 
 const products = ['www.re8ch.com','pilrs.org','srn.observer','stsil.com','8i.fyi','bzops.net',
   'phonaid.com','advfab.org','amocls.org','pbedge.org','bifurc.org'];
 
-function render(hostname,lang,hash) {
+function render(hostname,lang,hash,status=204) {
+  const events=[];
   const nodes = {};
   const root = {querySelector(key) {
-    return nodes[key] ??= {value:'inquiry',setAttribute(){},showModal(){this.open=true},close(){this.open=false}};
+    return nodes[key] ??= {value:'inquiry',reset(){},setAttribute(){},showModal(){this.open=true},close(){this.open=false}};
   }};
   const host = {attachShadow:()=>root};
-  const document = {documentElement:{lang},body:{append(){}},createElement:()=>host,
+  const document = {dispatchEvent:e=>events.push(e.detail),documentElement:{lang},body:{append(){}},createElement:()=>host,
     querySelector(){},querySelectorAll:()=>[],addEventListener(){}};
-  vm.runInNewContext(source,{document,location:{hostname,hash,pathname:'/'+lang+'/',search:''},
+  vm.runInNewContext(source,{document,CustomEvent:class{constructor(_,init){this.detail=init.detail}},
+    FormData:class extends URLSearchParams{constructor(){super({email:'re8ch-qa-abc@example.com',message:'private'})}},
+    AbortSignal,fetch:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
     window:{HTMLDialogElement:true,addEventListener(){}},URLSearchParams,MutationObserver:class{observe(){}}});
-  return {host,root,nodes};
+  return {host,root,nodes,events};
 }
 test('All supported languages have complete consent and request text',()=>{
   const actions=new Set();
@@ -42,4 +45,14 @@ test('Sales links open the intended request without changing feedback and editor
   }
   assert.equal(render('2wood.cn','en','#demo').nodes.dialog.open,false);
   assert.equal(render('8i.fyi','en','#feedback').nodes['#reason'].hidden,true);
+});
+test('quote delivery emits only allowlisted data and recognizes QA',async()=>{
+  for(const status of [204,503]){
+    const {nodes,events}=render('pilrs.org','zh-CN','#quote',status);
+    await nodes.form.onsubmit({preventDefault(){}});
+    assert.deepEqual(JSON.parse(JSON.stringify(events)),[
+      {event:'inquiry_opened',intent:'quote',is_test:null},
+      {event:status===204?'inquiry_accepted':'inquiry_submit_failed',intent:'quote',is_test:true},
+    ]);
+  }
 });

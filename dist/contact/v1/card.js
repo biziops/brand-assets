@@ -151,7 +151,16 @@
     else if (mode==='contact' && !dialog.open) intent.value='inquiry';
     for (const key in labels) el('#'+key).setAttribute('aria-pressed',String(topic===key));
     updateIntent();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      dialog.showModal();
+      if (topic==='contact') signal('inquiry_opened', intent.value, null);
+    }
+  }
+  function signal(event, kind, test) {
+    if (!salesMode(kind)) return;
+    try {
+      document.dispatchEvent(new CustomEvent('re8ch:inquiry', {detail:{event, intent:kind, is_test:test}}));
+    } catch { /* Optional analytics must never change delivery. */ }
   }
   function open(mode) {
     if (pending) return;
@@ -187,8 +196,11 @@
     pending=send.disabled=true;
     const status = el('#status');
     status.textContent=sending;
+    const kind = topic==='contact' ? intent.value : null;
+    let test = null;
     try {
       const body = new URLSearchParams(new FormData(form));
+      test = /^re8ch-qa-/i.test(body.get('email').trim()) || /RE8CH-QA/i.test(body.get('message'));
       body.set('topic',topic);
       if (topic==='contact' && salesMode(intent.value) && intent.value!=='inquiry') {
         body.set('message','['+brand+' / '+intent.value+'] '+body.get('message'));
@@ -196,10 +208,12 @@
       const params = new URLSearchParams({card:'1',site,page:location.pathname});
       const result = await fetch('https://re8ch.com/inquire?'+params,{method:'POST',body,credentials:'omit',referrerPolicy:'origin',redirect:'error',signal:AbortSignal.timeout(15000)});
       if (result.status!==204) throw Error();
+      signal('inquiry_accepted', kind, test);
       form.reset();
       form.hidden=true;
       status.textContent=received;
     } catch {
+      signal('inquiry_submit_failed', kind, test);
       status.textContent=deliveryError;
     } finally {
       pending=send.disabled=false;
