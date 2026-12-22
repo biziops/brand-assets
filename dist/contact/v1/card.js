@@ -17,6 +17,17 @@
       && !/^\/(?:[a-z]{2}(?:-[A-Z]{2})?\/?)?$/.test(location.pathname)) return;
   if (!Object.hasOwn(brands,site) || !window.HTMLDialogElement || document.querySelector('re8ch-contact')) return;
   const brand = brands[site];
+  // Pilot sites load the same module from their regional build.
+  if (document.getElementById && !document.getElementById('re8ch-journey-script') &&
+      !['pilrs.org','cluster.re8ch.com','srn.observer','observable.re8ch.com','stsil.com','image.re8ch.com','2wood.cn','blog.2wood.cn','www.re8ch.com'].includes(site) &&
+      /^\/(?:[a-z]{2,3}(?:-[a-z]{2,4})?\/?)?$/i.test(location.pathname) &&
+      document.currentScript?.src && new URL(document.currentScript.src).origin==='https://brand-assets.re8ch.com') {
+    const journey = document.createElement('script');
+    journey.id = 're8ch-journey-script';
+    journey.src = 'https://re8ch.com/cdn/analytics/journey-v1.js';
+    journey.referrerPolicy = 'no-referrer';
+    document.head.append(journey);
+  }
   // Self-contained for sites with strict CSP. Keep translations in the order below.
   const translations = {
     "en": ["Contact us", "Feedback", "General inquiry", "Request a demo", "Request a trial", "Request a quote", "Reply email", "Request type", "What would you like to do?", "What could we improve?", "Preferred time and time zone", "Do not include passwords, keys or sensitive data.", "I agree to store my email, message and source page in HubSpot for this request only. No marketing.", "Send request", "Send feedback", "Sending…", "Received. We’ll reply by email.", "Delivery unconfirmed. Check your email address or contact us by email.", "Close", "Privacy", "My tickets"],
@@ -217,8 +228,8 @@
     let test = null;
     try {
       const body = new URLSearchParams(new FormData(form));
-      test = /^re8ch-qa-/i.test(body.get('email').trim()) || /RE8CH-QA/i.test(body.get('message'));
-      if (!offerMeasurement || !kind || window.navigator?.globalPrivacyControl || window.navigator?.doNotTrack==='1') body.delete('measure');
+      test = /^re8ch-qa-/i.test(body.get('email').trim()) || /@example\.com$/i.test(body.get('email').trim()) || /RE8CH-QA/i.test(body.get('message'));
+      if (document.getElementById?.('re8ch-journey')?.hasAttribute('data-measuring') || !offerMeasurement || !kind || window.navigator?.globalPrivacyControl || window.navigator?.doNotTrack==='1') body.delete('measure');
       if (kind) body.set('intent',kind);
       body.set('topic',topic);
       if (topic==='contact' && salesMode(intent.value) && intent.value!=='inquiry') {
