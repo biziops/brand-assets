@@ -17,7 +17,7 @@ function render(hostname,lang,hash,status=204,src='https://brand-assets.re8ch.co
   const host = {attachShadow:()=>root};
   const document = {currentScript:{src},dispatchEvent:e=>events.push(e.detail),documentElement:{lang},body:{append(){}},createElement:()=>host,
     querySelector(){},querySelectorAll:()=>[],addEventListener(){}};
-  vm.runInNewContext(source,{document,CustomEvent:class{constructor(_,init){this.detail=init.detail}},
+  vm.runInNewContext(source,{document,crypto:globalThis.crypto,CustomEvent:class{constructor(_,init){this.detail=init.detail}},
     FormData:class extends URLSearchParams{constructor(){super({email:'re8ch-qa-abc@example.com',message:'private'})}},
     AbortSignal,URL,fetch:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
     window:{HTMLDialogElement:true,addEventListener(){}},URLSearchParams,MutationObserver:class{observe(){}}});
@@ -62,4 +62,16 @@ test('offer separate measurement only on the global CDN and avoid duplicate Pill
   assert.match(form('ledger.re8ch.com'),/name="measure"/);
   assert.doesNotMatch(form('pilrs.org'),/name="measure"/);
   assert.doesNotMatch(form('anycam.re8ch.com','https://zh-brand-assets.re8ch.com/dist/contact/v1/card.js'),/name="measure"/);
+});
+test('support is pilot-only and emits no support text or reference',async()=>{
+  for(const site of ['pilrs.org','srn.observer','stsil.com'])for(const status of [204,503]){
+    const {nodes,events}=render(site,'zh-CN','#support',status);
+    assert.equal(nodes.dialog.open,true);
+    nodes['#score']={value:'5'};
+    await nodes.form.onsubmit({preventDefault(){}});
+    assert.deepEqual(events.map(e=>e.event),['support_opened',status===204?'support_received':'support_submit_failed']);
+    assert.doesNotMatch(JSON.stringify(events),/private|@|[a-f0-9]{16}/);
+    if(status===204) assert.match(nodes['#status'].textContent,/#[a-f0-9]{16}/);
+  }
+  assert.equal(render('8i.fyi','en','#support').nodes.dialog.open,false);
 });

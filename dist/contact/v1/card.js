@@ -93,7 +93,9 @@
   const intents = {inquiry,demo,trial,quote};
   const requested = new URLSearchParams(location.search).get('contact');
   const salesMode = key => Object.hasOwn(useCases,brand) && Object.hasOwn(intents,key);
-  const labels = {contact,feedback};
+  const pilot = ['pilrs.org','srn.observer','stsil.com'].includes(site);
+  const support = zh ? '售后支持' : ({ja:'サポート',ko:'지원',es:'Soporte',fr:'Assistance',de:'Support',it:'Assistenza',pt:'Suporte',ar:'الدعم',nl:'Hulp',pl:'Pomoc',ru:'Поддержка',uk:'Підтримка',he:'תמיכה',fa:'پشتیبانی',ur:'مدد',hi:'सहायता',bn:'সহায়তা',tr:'Destek',id:'Bantuan',ms:'Bantuan',vi:'Hỗ trợ',th:'ช่วยเหลือ',fil:'Suporta',sw:'Usaidizi'}[short] || 'Support');
+  const labels = pilot ? {contact,support,feedback} : {contact,feedback};
   const host = document.createElement('re8ch-contact');
   host.lang = locale;
   host.dir = ['ar','he','fa','ur'].includes(locale) ? 'rtl' : 'ltr';
@@ -120,7 +122,7 @@
     header{justify-content:space-between;font-size:19px;font-weight:700}
     #close{font-size:22px;line-height:1;padding:7px 11px;background:#8881}
     nav{background:#80808015;border-radius:14px;padding:4px;margin:14px 0}
-    nav button{flex:1;padding:8px}
+    nav button{flex:1;padding:8px;overflow-wrap:anywhere}
     [aria-pressed=true]{background:#fff;color:#172127;box-shadow:0 1px 4px #14243920}
     [hidden]{display:none!important}
     label{display:block;font-weight:600;margin:12px 0}
@@ -139,12 +141,13 @@
   <button id="launch" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 17a3 3 0 0 1-2-3V7a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4h-7l-6 4v-5Z"/><path d="M7 9h10M7 13h6"/></svg>${labels.contact}</button>
   <dialog aria-labelledby="brand">
     <header><span id="brand">${brand}</span><button id="close" aria-label="${closeLabel}">×</button></header>
-    <nav><button id="contact">${labels.contact}</button><button id="feedback">${labels.feedback}</button></nav>
+    <nav><button id="contact">${labels.contact}</button>${pilot ? `<button id="support">${support}</button>` : ''}<button id="feedback">${labels.feedback}</button></nav>
     <form method="dialog" class="ph-no-capture">
       <label>${emailLabel}<input type="email" required autocomplete="email" maxlength="254" name="email"></label>
       <label id="reason" hidden>${typeLabel}<select id="intent">${Object.entries(intents).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label>
       <label><span id="prompt"></span><textarea rows="3" required minlength="3" maxlength="2900" dir="auto" name="message"></textarea></label>
       <small>${sensitive}</small>
+      ${pilot ? `<label hidden id="rating">${zh?'回访评分（可选，5 分最高）':'Follow-up rating (optional, 5 is best)'}<select id="score"><option value="">—</option>${[1,2,3,4,5].map(n=>`<option>${n}</option>`).join('')}</select></label>` : ''}
       <label class="check"><input type="checkbox" required name="consent" value="yes">${consent}</label>
       ${offerMeasurement ? `<label class="check"><input type="checkbox" name="measure" value="yes">${zh?'可选：允许 PostHog 匿名统计此次咨询结果，不含邮箱和正文。':'Optional: allow PostHog to count this inquiry outcome without my email or message.'}</label>` : ''}
       <button id="send" type="submit"></button>
@@ -160,7 +163,11 @@
   function updateIntent(){
     const sales = topic==='contact' && salesMode(intent.value);
     el('#reason').hidden = !sales;
-    if (sales && intent.value!=='inquiry') {
+    if (pilot) el('#rating').hidden=topic!=='support';
+    if (topic==='support') {
+      el('#prompt').textContent=zh?'哪里遇到了问题？回访请附上原受理编号。':locale==='en'?'What went wrong? For follow-up, include your original reference.':question;
+      send.textContent=zh?'提交支持请求':locale==='en'?'Send support request':submitRequest;
+    } else if (sales && intent.value!=='inquiry') {
       const time = intent.value==='demo' ? ' '+timeHint : '';
       el('#prompt').textContent = (locale==='en' ? useCases[brand][0] : locale==='zh-CN' ? useCases[brand][1] : brand+' · '+question) + time;
       send.textContent = intents[intent.value];
@@ -174,15 +181,20 @@
     const mode = location.hash.slice(1);
     if (!valid(mode) && !salesMode(mode)) { dialog.close(); return; }
     if (form.hidden && !pending) {form.hidden=false;el('#status').textContent='';}
+    const entering=mode==='support' && (!dialog.open || topic!=='support');
     topic = salesMode(mode) ? 'contact' : mode;
     if (salesMode(mode)) intent.value=mode;
     else if (mode==='contact' && !dialog.open) intent.value='inquiry';
     for (const key in labels) el('#'+key).setAttribute('aria-pressed',String(topic===key));
     updateIntent();
+    if (entering) supportSignal('support_opened');
     if (!dialog.open) {
       dialog.showModal();
       if (topic==='contact') signal('inquiry_opened', intent.value, null);
     }
+  }
+  function supportSignal(event,is_test,score){
+    document.dispatchEvent(new CustomEvent('re8ch:support',{detail:{event,is_test,score}}));
   }
   function signal(event, kind, test) {
     if (!salesMode(kind)) return;
@@ -224,6 +236,7 @@
     pending=send.disabled=true;
     const status = el('#status');
     status.textContent=sending;
+    const isSupport=topic==='support';
     const kind = topic==='contact' ? intent.value : null;
     let test = null;
     try {
@@ -232,6 +245,13 @@
       if (document.getElementById?.('re8ch-journey')?.hasAttribute('data-measuring') || !offerMeasurement || !kind || window.navigator?.globalPrivacyControl || window.navigator?.doNotTrack==='1') body.delete('measure');
       if (kind) body.set('intent',kind);
       body.set('topic',topic);
+      let ref, score;
+      if (isSupport) {
+        ref = crypto.randomUUID().replaceAll('-','').slice(0,16);
+        body.set('ref',ref);
+        score=Number(el('#score').value);
+        if (score) body.set('score',String(score));
+      }
       if (topic==='contact' && salesMode(intent.value) && intent.value!=='inquiry') {
         body.set('message','['+brand+' / '+intent.value+'] '+body.get('message'));
       }
@@ -241,10 +261,12 @@
       signal('inquiry_accepted', kind, test);
       form.reset();
       form.hidden=true;
-      status.textContent=received;
+      status.textContent=isSupport ? received+' · '+support+' #'+ref : received;
+      if (isSupport) supportSignal('support_received',test,score);
     } catch {
       signal('inquiry_submit_failed', kind, test);
       status.textContent=deliveryError;
+      if (isSupport) supportSignal('support_submit_failed',test);
     } finally {
       pending=send.disabled=false;
       if (!dialog.open) {form.reset();form.hidden=false;status.textContent='';}
@@ -273,6 +295,10 @@
       if (!Array.isArray(actions)) continue;
       const href = mode==='tickets' ? nav.getAttribute('tickets-href') : valid(mode) ? '#'+mode : '';
       if (!href || (mode==='tickets' && !/^https:\/\//.test(href))) continue;
+      if (pilot && mode==='contact' && !actions.some(a=>a?.href==='#support')) {
+        actions.unshift({label:support,href:'#support'});
+        nav.setAttribute('extra-actions',JSON.stringify(actions));
+      }
       if (actions.some(a=>a?.href===href || (mode==='contact' && a?.href?.startsWith('https://re8ch.com/inquire?')))) continue;
       actions.unshift({label:labels[mode] || tickets,href});
       nav.setAttribute('extra-actions',JSON.stringify(actions));
