@@ -1,0 +1,327 @@
+{
+  "source": "https://github.com/re8ch/product-portfolio/blob/main/portfolio/products.yaml",
+  "products": {
+    "re8ch": {
+      "name": "RE8CH",
+      "crmProduct": "RE8CH",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which product or partnership would you like to discuss?",
+        "zh": "希望了解哪款产品或哪类合作？"
+      }
+    },
+    "pillars-cloud": {
+      "name": "Pillars Cloud",
+      "crmProduct": "Pillars Cloud",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "How many clusters do you manage, and where do deployments get stuck?",
+        "zh": "你管理多少个集群？部署时遇到了什么问题？"
+      }
+    },
+    "siren": {
+      "name": "Siren",
+      "crmProduct": "Siren",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which service needs monitoring? What incident would you like to catch earlier?",
+        "zh": "你需要监控什么服务？希望更早发现哪类故障？"
+      }
+    },
+    "strata-silica": {
+      "name": "Strata Silica",
+      "crmProduct": "Strata Silica",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "What do you store, how much, and how do people access it?",
+        "zh": "你存储哪类数据？容量和访问方式如何？"
+      }
+    },
+    "8i": {
+      "name": "8i",
+      "crmProduct": "8i",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which task should your agents handle, and where will they run?",
+        "zh": "希望智能体执行什么任务？计划在哪种环境运行？"
+      }
+    },
+    "biziops": {
+      "name": "biziops",
+      "crmProduct": "biziops",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Do you need identity, usage metering or billing? Describe your stack.",
+        "zh": "需要身份认证、用量计量还是计费？请简述现有技术栈。"
+      }
+    },
+    "phonaid": {
+      "name": "Phonaid",
+      "crmProduct": "Phonaid",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which calls should be answered and who should receive the handoff?",
+        "zh": "需要接听哪些来电？摘要应该交给哪个岗位？"
+      }
+    },
+    "advfab": {
+      "name": "AdvFab",
+      "crmProduct": "Advanced Fabrics",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which Kubernetes network path do you need to diagnose?",
+        "zh": "你要排查哪条 Kubernetes 网络路径？"
+      }
+    },
+    "among-clusters": {
+      "name": "Among Clusters",
+      "crmProduct": "Among Clusters",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which clusters need to communicate, and what must stay isolated?",
+        "zh": "哪些集群需要互通？哪些资源必须隔离？"
+      }
+    },
+    "public-edge": {
+      "name": "Public Edge",
+      "crmProduct": "Public Edge",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which service needs public ingress and how should it fail over?",
+        "zh": "哪个服务需要公网入口？故障时如何切换？"
+      }
+    },
+    "bifurcate": {
+      "name": "Bifurcate",
+      "crmProduct": "Bifurcate",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which Prometheus metrics should count toward usage or quota?",
+        "zh": "哪些 Prometheus 指标需要计入用量或配额？"
+      }
+    },
+    "2woodblog": {
+      "name": "2wood",
+      "crmProduct": "2wood",
+      "mode": "editorial",
+      "landingOnly": false
+    },
+    "aesthete": {
+      "name": "Aesthete",
+      "crmProduct": "Aesthete",
+      "mode": "sales",
+      "landingOnly": true,
+      "ask": {
+        "en": "Which everyday look or cosplay character would you like to try first?",
+        "zh": "你最想先试哪种日常妆容或 cosplay 角色？"
+      }
+    },
+    "anycam": {
+      "name": "Anycam",
+      "crmProduct": "Anycam",
+      "mode": "sales",
+      "landingOnly": true,
+      "ask": {
+        "en": "What field task needs image capture?",
+        "zh": "需要为哪种现场任务采集影像？"
+      }
+    },
+    "anysiteonearth": {
+      "name": "AnySite",
+      "crmProduct": "AnySite",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "What type of place do you want to model?",
+        "zh": "希望为哪类地点建模？"
+      }
+    },
+    "compocv": {
+      "name": "CompoCV",
+      "crmProduct": "CompoCV",
+      "mode": "sales",
+      "landingOnly": false,
+      "ask": {
+        "en": "Which role are you targeting? Please omit personal details.",
+        "zh": "你希望匹配哪类岗位？无需提供个人资料。"
+      }
+    },
+    "ledger": {
+      "name": "Ledger",
+      "crmProduct": "Ledger",
+      "mode": "sales",
+      "landingOnly": true,
+      "ask": {
+        "en": "Which accounting workflow needs review? Please omit financial records.",
+        "zh": "希望梳理哪类账务流程？请勿提供财务记录。"
+      }
+    }
+  },
+  "hosts": {
+    "2wood.cn": {
+      "product": "2woodblog",
+      "measure": false,
+      "telemetry": false,
+      "journey": false,
+      "support": false
+    },
+    "8i.fyi": {
+      "product": "8i",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "advfab.org": {
+      "product": "advfab",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "aesthete.re8ch.com": {
+      "product": "aesthete",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "amocls.org": {
+      "product": "among-clusters",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "anycam.re8ch.com": {
+      "product": "anycam",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "anysiteonearth.re8ch.com": {
+      "product": "anysiteonearth",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "bifurc.org": {
+      "product": "bifurcate",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "blog.2wood.cn": {
+      "product": "2woodblog",
+      "measure": false,
+      "telemetry": false,
+      "journey": false,
+      "support": false
+    },
+    "bzops.net": {
+      "product": "biziops",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "cluster.re8ch.com": {
+      "product": "pillars-cloud",
+      "measure": false,
+      "telemetry": true,
+      "journey": false,
+      "support": false
+    },
+    "compocv.re8ch.com": {
+      "product": "compocv",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "image.re8ch.com": {
+      "product": "strata-silica",
+      "measure": true,
+      "telemetry": true,
+      "journey": false,
+      "support": false
+    },
+    "ledger.re8ch.com": {
+      "product": "ledger",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "observable.re8ch.com": {
+      "product": "siren",
+      "measure": true,
+      "telemetry": true,
+      "journey": false,
+      "support": false
+    },
+    "pbedge.org": {
+      "product": "public-edge",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "phonaid.com": {
+      "product": "phonaid",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "pilrs.org": {
+      "product": "pillars-cloud",
+      "measure": false,
+      "telemetry": true,
+      "journey": false,
+      "support": true
+    },
+    "re8ch.com": {
+      "product": "re8ch",
+      "measure": true,
+      "telemetry": true,
+      "journey": true,
+      "support": false
+    },
+    "srn.observer": {
+      "product": "siren",
+      "measure": true,
+      "telemetry": true,
+      "journey": false,
+      "support": true
+    },
+    "stsil.com": {
+      "product": "strata-silica",
+      "measure": true,
+      "telemetry": true,
+      "journey": false,
+      "support": true
+    },
+    "www.re8ch.com": {
+      "product": "re8ch",
+      "measure": false,
+      "telemetry": false,
+      "journey": false,
+      "support": false
+    }
+  }
+}

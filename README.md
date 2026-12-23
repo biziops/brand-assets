@@ -24,6 +24,7 @@ Use the graphic logo mark with one of the following brand names:
 - `UI/` - reusable CDN web components for product pages and shared product UI.
 - `src/` - source files for the CDN navigator/footer web components and trust mark fallback assets.
 - `dist/` - publishable CDN navigator/footer component files and trust mark fallback assets.
+- `dist/portfolio/v1/web.json` - product host registry generated from re8ch/product-portfolio `portfolio/products.yaml`. Copy it unchanged, then run `node scripts/sync-portfolio.mjs` to embed it in `dist/contact/v1/card.js`.
 - `company/` - public company verification manifest and approved watermarked document copies. Originals remain private.
 - `demo/` - local HTML demo for the footer component.
 - `brand-site/` - brand.re8ch.com showcase of logos, color, type, product marks and shared UI. See `brand-site/README.md`.
