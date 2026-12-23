@@ -8,6 +8,8 @@ on:
       - 'scripts/build-public-records.py'
       - 'tests/shared-components.test.mjs'
       - 'tests/contact-locales.test.mjs'
+      - 'tests/portfolio.test.mjs'
+      - 'scripts/sync-portfolio.mjs'
       - '.github/workflows/validate-shared-components.yml'
   push:
     branches: [main]
@@ -18,6 +20,8 @@ on:
       - 'scripts/build-public-records.py'
       - 'tests/shared-components.test.mjs'
       - 'tests/contact-locales.test.mjs'
+      - 'tests/portfolio.test.mjs'
+      - 'scripts/sync-portfolio.mjs'
       - '.github/workflows/validate-shared-components.yml'
 permissions:
   contents: read
@@ -31,7 +35,7 @@ jobs:
           node-version: 24
       - run: node --check src/re8ch-navigator.js
       - run: node --check src/re8ch-footer.js
-      - run: node --test tests/shared-components.test.mjs tests/contact-locales.test.mjs
+      - run: node --test tests/shared-components.test.mjs tests/contact-locales.test.mjs tests/portfolio.test.mjs
       - name: Validate public company record manifest
         run: |
           node -e "const r=require('./company/records.json'); if(r.schemaVersion!==1||r.entities.length!==2) process.exit(1)"
