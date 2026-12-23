@@ -610,7 +610,7 @@ function writeGoTrueSession(session) {
 
 // Silent sign-on: a site with no session asks User Hub once, by top-level
 // navigation, and gets back a one-time PKCE code, never a token in the URL.
-const SSO_CLIENT_ID = '7fe54e91-f0d8-4558-af96-32493b512e50';
+const SSO_CLIENT_ID = '4136db5e-4af2-481b-a982-54e45161a3df';
 const SSO_TOKEN_URL = 'https://auth.re8ch.com/auth/v1/oauth/token';
 const SSO_USER_URL = 'https://auth.re8ch.com/auth/v1/user';
 const SSO_ORIGINS = [
