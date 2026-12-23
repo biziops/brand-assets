@@ -1,14 +1,17 @@
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { embedded } from '../scripts/sync-portfolio.mjs';
+import { embedded, files } from '../scripts/sync-portfolio.mjs';
 
 const card = readFileSync(new URL('../dist/contact/v1/card.js', import.meta.url), 'utf8');
 const { products, hosts } = JSON.parse(readFileSync(new URL('../dist/portfolio/v1/web.json', import.meta.url), 'utf8'));
 const where = flag => Object.keys(hosts).filter(host => hosts[host][flag]).sort();
 
-test('contact card embeds the current portfolio registry', () => {
-  assert.equal(card, embedded(card), 'run node scripts/sync-portfolio.mjs');
+test('shared components embed the current portfolio registry', () => {
+  for (const file of files) {
+    const source = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+    assert.equal(source, embedded(file, source), `run node scripts/sync-portfolio.mjs (${file})`);
+  }
   assert.doesNotMatch(card.replace(/\/\/ portfolio:begin[\s\S]*?\/\/ portfolio:end/, ''), /\b(?:pilrs\.org|srn\.observer|amocls\.org)\b/);
 });
 
