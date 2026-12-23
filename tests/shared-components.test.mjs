@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261221-6d5589d';
+  const version = '20261223-23997fd';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
