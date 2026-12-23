@@ -19,7 +19,7 @@ function render(hostname,lang,hash,status=204,src='https://brand-assets.re8ch.co
     querySelector(){},querySelectorAll:()=>[],addEventListener(){}};
   vm.runInNewContext(source,{document,crypto:globalThis.crypto,CustomEvent:class{constructor(_,init){this.detail=init.detail}},
     FormData:class extends URLSearchParams{constructor(){super({email:'re8ch-qa-abc@example.com',message:'private'})}},
-    AbortSignal,URL,fetch:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
+    AbortSignal,URL,fetch:typeof status==='function'?status:async()=>({status}),location:{hostname,hash,pathname:'/'+lang+'/',search:''},
     window:{HTMLDialogElement:true,addEventListener(){}},URLSearchParams,MutationObserver:class{observe(){}}});
   return {host,root,nodes,events};
 }
@@ -74,4 +74,26 @@ test('support is pilot-only and emits no support text or reference',async()=>{
     if(status===204) assert.match(nodes['#status'].textContent,/#[a-f0-9]{16}/);
   }
   assert.equal(render('8i.fyi','en','#support').nodes.dialog.open,false);
+});
+test('retry reuses a reference only for the unchanged support attempt',async()=>{
+  for(const site of ['pilrs.org','srn.observer','stsil.com']){
+    const refs=[];
+    const {nodes}=render(site,'en','#support',async(_,options)=>{
+      refs.push(options.body.get('ref'));
+      if(refs.length===1)throw Error('timeout');
+      return {status:refs.length===2?503:204};
+    });
+    nodes['#score']={value:''};
+    const send=()=>nodes.form.onsubmit({preventDefault(){}});
+    await send();
+    assert.match(refs[0],/^[a-f0-9]{16}$/);
+    assert.ok(nodes['#status'].textContent.endsWith(refs[0]));
+    await send();
+    assert.equal(refs[0],refs[1]);
+    nodes.form.oninput({target:{name:'message'}});
+    await send();
+    assert.notEqual(refs[1],refs[2]);
+    await send();
+    assert.notEqual(refs[2],refs[3]);
+  }
 });

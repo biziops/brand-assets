@@ -157,7 +157,13 @@
   </dialog>`;
   const el = name => root.querySelector(name);
   const dialog = el('dialog'), form = el('form'), send = el('#send');
-  let topic, previous, pending=false;
+  let topic, previous, pending=false, supportRef;
+  // An unconfirmed upstream response may still have created a CRM record.
+  // Retain only the opaque reference, never a copy of the request.
+  form.oninput = e => {
+    if (['email','message'].includes(e.target.name) || e.target.id==='score') supportRef=undefined;
+  };
+  form.onreset = () => { supportRef=undefined; };
   const valid = mode => Object.hasOwn(labels,mode);
   const intent = el('#intent');
   function updateIntent(){
@@ -247,7 +253,7 @@
       body.set('topic',topic);
       let ref, score;
       if (isSupport) {
-        ref = crypto.randomUUID().replaceAll('-','').slice(0,16);
+        ref = supportRef ??= crypto.randomUUID().replaceAll('-','').slice(0,16);
         body.set('ref',ref);
         score=Number(el('#score').value);
         if (score) body.set('score',String(score));
@@ -258,6 +264,7 @@
       const params = new URLSearchParams({card:'1',site,page:location.pathname});
       const result = await fetch('https://re8ch.com/inquire?'+params,{method:'POST',body,credentials:'omit',referrerPolicy:'origin',redirect:'error',signal:AbortSignal.timeout(15000)});
       if (result.status!==204) throw Error();
+      supportRef=undefined;
       signal('inquiry_accepted', kind, test);
       form.reset();
       form.hidden=true;
@@ -265,7 +272,7 @@
       if (isSupport) supportSignal('support_received',test,score);
     } catch {
       signal('inquiry_submit_failed', kind, test);
-      status.textContent=deliveryError;
+      status.textContent=isSupport && supportRef ? deliveryError+' · '+support+' #'+supportRef : deliveryError;
       if (isSupport) supportSignal('support_submit_failed',test);
     } finally {
       pending=send.disabled=false;
