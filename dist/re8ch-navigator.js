@@ -608,6 +608,106 @@ function writeGoTrueSession(session) {
   } catch {}
 }
 
+// Silent sign-on: a site with no session asks User Hub once, by top-level
+// navigation, and gets back a one-time PKCE code, never a token in the URL.
+const SSO_CLIENT_ID = '7fe54e91-f0d8-4558-af96-32493b512e50';
+const SSO_TOKEN_URL = 'https://auth.re8ch.com/auth/v1/oauth/token';
+const SSO_USER_URL = 'https://auth.re8ch.com/auth/v1/user';
+const SSO_ORIGINS = [
+  're8ch.com', 'www.re8ch.com', 'catalog.re8ch.com', 'compocv.re8ch.com', 'cluster.re8ch.com', 'observable.re8ch.com',
+  'image.re8ch.com', 'ledger.re8ch.com', 'anysiteonearth.re8ch.com', 'anycam.re8ch.com', 'aesthete.re8ch.com',
+  'stsil.com', 'srn.observer', 'pbedge.org', 'amocls.org', 'advfab.org', 'bifurc.org', 'bzops.net', '8i.fyi', 'phonaid.com',
+].map((host) => `https://${host}`);
+const SSO_PENDING_KEY = 're8ch.sso.pending';
+const SSO_QUIET_KEY = 're8ch.sso.quiet-until';
+const SSO_QUIET_SECONDS = 6 * 3600;
+const SSO_ROBOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit/i;
+
+const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const sameSiteAsHub = (hostname) => hostname === 're8ch.com' || hostname.endsWith('.re8ch.com');
+const hubHint = () => /(?:^|;\s*)re8ch_hub=1(?:;|$)/.test(document.cookie || '');
+
+function silentSignOnAllowed(now = Date.now()) {
+  if (!SSO_ORIGINS.includes(location.origin) || window.top !== window) return false;
+  if (navigator.webdriver || SSO_ROBOT.test(navigator.userAgent || '')) return false;
+  try {
+    if (sessionStorage.getItem(SSO_PENDING_KEY)) return false;
+    if (sameSiteAsHub(location.hostname)) return hubHint();
+    return Number(localStorage.getItem(SSO_QUIET_KEY) || 0) <= now;
+  } catch {
+    return false;
+  }
+}
+
+async function startSilentSignOn() {
+  const verifier = base64url(crypto.getRandomValues(new Uint8Array(48)));
+  const challenge = base64url(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier))));
+  const state = base64url(crypto.getRandomValues(new Uint8Array(24)));
+  sessionStorage.setItem(SSO_PENDING_KEY, JSON.stringify({ verifier, state, back: location.href }));
+  localStorage.setItem(SSO_QUIET_KEY, String(Date.now() + SSO_QUIET_SECONDS * 1000));
+  const url = new URL(USER_HUB_URL);
+  url.search = new URLSearchParams({
+    sso: 'silent', client_id: SSO_CLIENT_ID, redirect_uri: `${location.origin}/`, response_type: 'code',
+    scope: 'openid profile email', state, code_challenge: challenge, code_challenge_method: 'S256',
+  }).toString();
+  location.replace(url.href);
+}
+
+// Runs on whichever page the site root lands on; returns the session or null,
+// or 'leaving' when it navigates back to the page the person started on.
+async function finishSilentSignOn() {
+  const params = new URLSearchParams(location.search);
+  const state = params.get('state');
+  if (!state || !(params.has('code') || params.has('error'))) return null;
+  let pending = null;
+  try { pending = JSON.parse(sessionStorage.getItem(SSO_PENDING_KEY) || 'null'); } catch {}
+  if (!pending || pending.state !== state) return null;
+  sessionStorage.removeItem(SSO_PENDING_KEY);
+  let session = null;
+  if (params.has('code')) {
+    try {
+      const response = await fetch(SSO_TOKEN_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({
+          grant_type: 'authorization_code', code: params.get('code'), client_id: SSO_CLIENT_ID,
+          redirect_uri: `${location.origin}/`, code_verifier: pending.verifier,
+        }),
+      });
+      const token = response.ok ? await response.json() : null;
+      if (token?.access_token) {
+        const user = await fetch(SSO_USER_URL, { headers: { Authorization: `Bearer ${token.access_token}` } }).then((r) => (r.ok ? r.json() : null));
+        // The refresh token is dropped: the site re-asks User Hub when this expires,
+        // so signing out there reaches every site within one token lifetime.
+        if (user?.id) session = { access_token: token.access_token, token_type: 'bearer', expires_at: Math.floor(Date.now() / 1000) + Number(token.expires_in || 3600), user };
+      }
+    } catch {}
+  }
+  if (session) {
+    writeGoTrueSession(session);
+    localStorage.removeItem(SSO_QUIET_KEY);
+  }
+  const back = new URL(pending.back || '/', location.href);
+  if (back.origin === location.origin && back.pathname + back.search !== '/') {
+    location.replace(back.href);
+    return 'leaving';
+  }
+  for (const key of ['code', 'state', 'error', 'error_description']) params.delete(key);
+  history.replaceState(null, '', `${location.pathname}${params.size ? `?${params}` : ''}${location.hash}`);
+  return session;
+}
+
+let silentSignOn = null;
+function runSilentSignOn() {
+  silentSignOn ||= (async () => {
+    const returned = await finishSilentSignOn();
+    if (returned) return returned === 'leaving' ? null : returned;
+    if (!readGoTrueSession() && silentSignOnAllowed()) await startSilentSignOn();
+    return null;
+  })().catch(() => null);
+  return silentSignOn;
+}
+
 class Re8chNavigator extends HTMLElement {
   static get observedAttributes() {
     return ['product', 'locale', 'theme', 'brand', 'home-href', 'links', 'language-options', 'language-mode', 'extra-actions', 'sticky', 'max-width', 'glass-opacity', 'link-layout'];
@@ -628,6 +728,10 @@ class Re8chNavigator extends HTMLElement {
     this.systemTheme?.addEventListener?.('change', this.systemThemeHandler);
     // Federated hosts keep bearer credentials in their own server-side session.
     if (this.getAttribute('account-href')) return;
+    if (location.hostname !== new URL(USER_HUB_URL).hostname) {
+      if (sameSiteAsHub(location.hostname) && !hubHint() && readGoTrueSession()) writeGoTrueSession(null);
+      runSilentSignOn().then((session) => { if (session) this.setSession(session); });
+    }
     const restoredSession = readGoTrueSession();
     this.setSession(restoredSession, { broadcast: false });
     this.goTrueSessionHandler = (event) => this.setSession(event.detail?.session || event.detail || null);
