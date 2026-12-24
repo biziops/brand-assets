@@ -357,6 +357,12 @@
           "zh-CN": "https://ledger.re8ch.com/zh-CN/"
         }
       }
+    },
+    "user-hub": {
+      "name": "User Hub",
+      "crmProduct": "User Hub",
+      "mode": "editorial",
+      "landingOnly": false
     }
   },
   "hosts": {
@@ -408,6 +414,13 @@
       "telemetry": true,
       "journey": true,
       "support": false
+    },
+    "auth.re8ch.com": {
+      "product": "user-hub",
+      "measure": false,
+      "telemetry": true,
+      "journey": false,
+      "support": true
     },
     "bifurc.org": {
       "product": "bifurcate",

@@ -22,5 +22,5 @@ test('registry hosts resolve to products with a visitor question for every sales
     if (product.mode === 'sales') assert.ok(product.ask?.en && product.ask?.zh, host);
     if (entry.journey || entry.support) assert.ok(entry.telemetry, host);
   }
-  assert.deepEqual(where('support'), ['pilrs.org', 'srn.observer', 'stsil.com']);
+  assert.deepEqual(where('support'), ['auth.re8ch.com', 'pilrs.org', 'srn.observer', 'stsil.com']);
 });
