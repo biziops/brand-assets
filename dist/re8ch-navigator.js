@@ -1193,6 +1193,19 @@ class Re8chNavigator extends HTMLElement {
       }, { signal: this.abortController.signal });
     });
     const { signal } = this.abortController;
+    this.shadowRoot.querySelectorAll('a[target="re8ch-user-hub"]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const width = 480;
+        const height = 720;
+        const left = Math.round(window.screenX + Math.max(0, (window.outerWidth - width) / 2));
+        const top = Math.round(window.screenY + Math.max(0, (window.outerHeight - height) / 2));
+        const popup = window.open(link.href, link.target, `popup,width=${width},height=${height},left=${left},top=${top}`);
+        if (!popup) return;
+        event.preventDefault();
+        popup.focus();
+      }, { signal });
+    });
     const strip = this.shadowRoot.querySelector('.re8ch-nav__inner');
     // Sample the surfaces under the lettering, independently of the page theme.
     // A single page can scroll from a dark photograph to a white section.
