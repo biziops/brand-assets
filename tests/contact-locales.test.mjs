@@ -54,6 +54,11 @@ test('quote delivery emits only allowlisted data and recognizes QA',async()=>{
       {event:'inquiry_opened',intent:'quote',is_test:null},
       {event:status===204?'inquiry_accepted':'inquiry_submit_failed',intent:'quote',is_test:true},
     ]);
+    if(status===204){
+      const ref=render('pilrs.org','zh-CN','#quote',async()=>({status:204,headers:new Headers({'x-re8ch-inquiry-ref':'0123456789abcdef'})}));
+      await ref.nodes.form.onsubmit({preventDefault(){}});
+      assert.equal(ref.events.at(-1).ref,'0123456789abcdef');
+    }
   }
 });
 
@@ -63,15 +68,17 @@ test('offer separate measurement only on the global CDN and avoid duplicate Pill
   assert.doesNotMatch(form('pilrs.org'),/name="measure"/);
   assert.doesNotMatch(form('anycam.re8ch.com','https://zh-brand-assets.re8ch.com/dist/contact/v1/card.js'),/name="measure"/);
 });
-test('support is pilot-only and emits no support text or reference',async()=>{
+test('support is pilot-only and emits only its reference, never support text',async()=>{
   for(const site of ['pilrs.org','srn.observer','stsil.com'])for(const status of [204,503]){
     const {nodes,events}=render(site,'zh-CN','#support',status);
     assert.equal(nodes.dialog.open,true);
     nodes['#score']={value:'5'};
     await nodes.form.onsubmit({preventDefault(){}});
     assert.deepEqual(events.map(e=>e.event),['support_opened',status===204?'support_received':'support_submit_failed']);
-    assert.doesNotMatch(JSON.stringify(events),/private|@|[a-f0-9]{16}/);
-    if(status===204) assert.match(nodes['#status'].textContent,/#[a-f0-9]{16}/);
+    assert.doesNotMatch(JSON.stringify(events),/private|@/);
+    const shown=nodes['#status'].textContent.match(/#([a-f0-9]{16})/)[1];
+    assert.equal(events[0].ref,undefined);
+    assert.equal(events[1].ref,shown);
   }
   assert.equal(render('8i.fyi','en','#support').nodes.dialog.open,false);
 });
