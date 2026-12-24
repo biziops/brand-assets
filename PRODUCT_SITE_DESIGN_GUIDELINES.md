@@ -65,18 +65,15 @@ All RE8CH product pages should use the CDN footer:
 
 Footer principles:
 
-- It is a Company Trust Mark Strip, not a sitemap or badge wall.
-- RE8CH appears as the parent mark at the product rail head, not as a product.
-- The RE8CH rail head must remain a crawlable link to `https://re8ch.com/`.
-- The legal/contact row should keep the low-key Founder Profile link to
-  `https://2wood.cn/` so RE8CH/product sites and the personal site maintain
-  a visible backlink relationship.
-- Product rail and record rail are horizontal and compact.
-- Company records link to public profiles or official lookup pages; they should
-  not imply government endorsement.
-- Record marquee uses a looping window model and supports arrow, wheel, and
-  trackpad interaction.
-- Bottom legal/contact row should stay one-line on desktop where possible.
+- Three groups, one kind of information each: contact, products, company. Legal
+  text and regional filings share the last line.
+- One presales entry. Demo, trial and quote are choices inside the contact form;
+  the navigator may offer the demo as its single presales action.
+- Support and feedback stay separate from presales.
+- The company group keeps crawlable links to `https://re8ch.com/` and
+  `https://2wood.cn/`.
+- Company records live on the company page, not in the footer. They should not
+  imply government endorsement.
 - Footer `locale`, `language-options`, and `language-mode` should match the
   shared navigator. Product sites that expose only the approved localized pages
   should use `language-mode="available"`.

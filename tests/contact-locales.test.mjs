@@ -104,3 +104,32 @@ test('retry reuses a reference only for the unchanged support attempt',async()=>
     assert.notEqual(refs[2],refs[3]);
   }
 });
+
+function enhanced(slot, actions = '[]') {
+  const make = () => ({dataset:{},style:{},links:[],append(link){this.links.push(link)}});
+  const target = make();
+  const prepended = [];
+  const footer = {querySelector:key=>key==='[data-contact-slot]' && slot ? target : null,prepend:row=>prepended.push(row)};
+  const attributes = {'extra-actions':actions};
+  const nav = {getAttribute:key=>attributes[key] ?? null,setAttribute(key,value){attributes[key]=value}};
+  const root = {querySelector:()=>({setAttribute(){},close(){}})};
+  const document = {currentScript:null,documentElement:{lang:'en'},body:{append(){}},querySelector(){},addEventListener(){},
+    createElement:tag=>tag==='re8ch-contact' ? {attachShadow:()=>root} : make(),
+    querySelectorAll:key=>key==='re8ch-navigator' ? [nav] : [footer]};
+  vm.runInNewContext(source,{document,URL,URLSearchParams,location:{hostname:'stsil.com',hash:'',pathname:'/en/',search:''},
+    window:{HTMLDialogElement:true,addEventListener(){}},MutationObserver:class{observe(){}}});
+  return {target,prepended,actions:JSON.parse(attributes['extra-actions'])};
+}
+test('footer offers one presales entry, with and without a contact slot',()=>{
+  const hrefs = ['#contact','#support','#feedback'];
+  const current = enhanced(true);
+  assert.deepEqual(current.target.links.map(link=>link.href),hrefs);
+  assert.equal(current.prepended.length,0);
+  const pinned = enhanced(false);
+  assert.deepEqual(pinned.prepended[0].links.map(link=>link.href),hrefs);
+});
+test('navigator offers the demo and support, and keeps a site-owned inquiry link',()=>{
+  assert.deepEqual(enhanced(true).actions.map(action=>action.href),['#demo','#support']);
+  const own = 'https://re8ch.com/inquire?site=stsil.com&page=/en/&intent=demo';
+  assert.deepEqual(enhanced(true,JSON.stringify([{label:'Book a demo',href:own}])).actions.map(action=>action.href),['#support',own]);
+});
