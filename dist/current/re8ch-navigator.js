@@ -784,11 +784,11 @@ async function finishSilentSignOn() {
 }
 
 let silentSignOn = null;
-function runSilentSignOn() {
+function runSilentSignOn(mayLeave) {
   silentSignOn ||= (async () => {
     const returned = await finishSilentSignOn();
     if (returned) return returned === 'leaving' ? null : returned;
-    if (!readGoTrueSession() && silentSignOnAllowed()) await startSilentSignOn();
+    if (mayLeave && !readGoTrueSession() && silentSignOnAllowed()) await startSilentSignOn();
     return null;
   })().catch(() => null);
   return silentSignOn;
@@ -816,7 +816,7 @@ class Re8chNavigator extends HTMLElement {
     if (this.getAttribute('account-href')) return;
     if (location.hostname !== new URL(USER_HUB_URL).hostname) {
       if (sameSiteAsHub(location.hostname) && !hubHint() && readGoTrueSession()) writeGoTrueSession(null);
-      runSilentSignOn().then((session) => { if (session) this.setSession(session); });
+      runSilentSignOn(this.getAttribute('sign-on') !== 'popup').then((session) => { if (session) this.setSession(session); });
     }
     const restoredSession = readGoTrueSession();
     this.setSession(restoredSession, { broadcast: false });

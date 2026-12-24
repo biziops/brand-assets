@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261224-d7fda4f';
+  const version = '20261224-eec41c1';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -313,4 +313,16 @@ test('workspace choices are host-scoped, escaped and exclude credential fields',
   assert.doesNotMatch(html, /never-render|bad/);
   nav.setWorkspaceDirectory(null);
   assert.equal(nav.workspace, null);
+});
+
+test('sign-on="popup" never moves the page to User Hub, and the default still does once', async () => {
+  const source = readFileSync('src/re8ch-navigator.js', 'utf8');
+  assert.match(source, /runSilentSignOn\(this\.getAttribute\('sign-on'\) !== 'popup'\)/);
+  const block = source.slice(source.indexOf('let silentSignOn = null;'), source.indexOf('class Re8chNavigator'));
+  for (const [mayLeave, expected] of [[false, 0], [true, 1]]) {
+    let jumps = 0;
+    const context = { finishSilentSignOn: async () => null, readGoTrueSession: () => null, silentSignOnAllowed: () => true, startSilentSignOn: async () => { jumps += 1; } };
+    await vm.runInNewContext(`${block}; runSilentSignOn(${mayLeave})`, context);
+    assert.equal(jumps, expected);
+  }
 });

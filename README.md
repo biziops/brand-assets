@@ -137,6 +137,7 @@ Supported attributes:
 - `links`, `language-options`, `extra-actions` - JSON arrays for page-specific navigation and controls.
 - `language-mode` - `global` shows the built-in macro language catalog with unsupported items muted; `available` only shows `language-options`.
 - `glass-opacity` - optional initial Liquid Glass opacity from `0.1` to `0.9`.
+- `sign-on` - `popup` never moves the page to User Hub to look for a session; the person signs in with the account action, in a small window. By default a first visit without a session makes that round trip once.
 
 The component stores `light`, `dark`, or local-time `auto` theme preference in
 `re8ch-product-theme`. The theme switch renders as three icon buttons while
