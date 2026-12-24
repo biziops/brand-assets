@@ -172,13 +172,13 @@
       if (topic==='contact') signal('inquiry_opened', intent.value, null);
     }
   }
-  function supportSignal(event,is_test,score){
-    document.dispatchEvent(new CustomEvent('re8ch:support',{detail:{event,is_test,score}}));
+  function supportSignal(event,is_test,score,ref){
+    document.dispatchEvent(new CustomEvent('re8ch:support',{detail:{event,is_test,score,ref}}));
   }
-  function signal(event, kind, test) {
+  function signal(event, kind, test, ref) {
     if (!salesMode(kind)) return;
     try {
-      document.dispatchEvent(new CustomEvent('re8ch:inquiry', {detail:{event, intent:kind, is_test:test}}));
+      document.dispatchEvent(new CustomEvent('re8ch:inquiry', {detail:{event, intent:kind, is_test:test, ref}}));
     } catch { /* Optional analytics must never change delivery. */ }
   }
   function open(mode) {
@@ -238,15 +238,15 @@
       const result = await fetch('https://re8ch.com/inquire?'+params,{method:'POST',body,credentials:'omit',referrerPolicy:'origin',redirect:'error',signal:AbortSignal.timeout(15000)});
       if (result.status!==204) throw Error();
       supportRef=undefined;
-      signal('inquiry_accepted', kind, test);
+      signal('inquiry_accepted', kind, test, result.headers?.get('x-re8ch-inquiry-ref') || undefined);
       form.reset();
       form.hidden=true;
       status.textContent=isSupport ? received+' · '+support+' #'+ref : received;
-      if (isSupport) supportSignal('support_received',test,score);
+      if (isSupport) supportSignal('support_received',test,score,ref);
     } catch {
       signal('inquiry_submit_failed', kind, test);
       status.textContent=isSupport && supportRef ? deliveryError+' · '+support+' #'+supportRef : deliveryError;
-      if (isSupport) supportSignal('support_submit_failed',test);
+      if (isSupport) supportSignal('support_submit_failed',test,undefined,supportRef);
     } finally {
       pending=send.disabled=false;
       if (!dialog.open) {form.reset();form.hidden=false;status.textContent='';}
