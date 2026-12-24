@@ -1,0 +1,248 @@
+re8ch-footer {
+  --re8ch-footer-ink: #111;
+  --re8ch-footer-muted: #5f6368;
+  --re8ch-footer-line: rgba(17, 17, 17, .12);
+  --re8ch-footer-hover: #2563eb;
+  --re8ch-footer-bg: #fff;
+  --re8ch-footer-max-width: 1600px;
+  --re8ch-footer-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  display: block;
+  font-family: var(--re8ch-footer-font);
+  letter-spacing: 0;
+}
+
+re8ch-footer[data-theme="dark"] {
+  --re8ch-footer-ink: #f5f5f5;
+  --re8ch-footer-muted: #a1a1a6;
+  --re8ch-footer-line: rgba(255, 255, 255, .14);
+  --re8ch-footer-hover: #8fb4ff;
+  --re8ch-footer-bg: #000;
+}
+
+re8ch-footer *,
+re8ch-footer *::before {
+  box-sizing: border-box;
+}
+
+re8ch-footer .re8ch-footer {
+  position: relative;
+  isolation: isolate;
+  padding: 28px 32px 14px;
+  border-top: 1px solid var(--re8ch-footer-line);
+  background: var(--re8ch-footer-bg);
+  color: var(--re8ch-footer-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Engraved paper behind the text. */
+re8ch-footer .re8ch-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--re8ch-footer-ink);
+  opacity: .06;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http%3A//www.w3.org/2000/svg' width='480' height='240' fill='none' stroke='black' stroke-width='.58' stroke-linejoin='round'%3E%3Cdefs%3E%3Cpath id='wave' d='M0 0q30 -32 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0'/%3E%3Cpath id='triangle' d='M-30 18 0 -34 8 -34 34 11 30 18H-22L-26 11 0 -34M8 -34 -22 18M-26 11H26L4 -27M34 11H26M-14 5H15L0 -20Z'/%3E%3Cpath id='knot' d='M0 0C-80 -60 -48 58 0 0S80 60 0 0Z'/%3E%3Cpath id='star' d='M0 -50Q8 -8 50 0Q8 8 0 50Q-8 8 -50 0Q-8 -8 0 -50Z'/%3E%3Cellipse id='petal' rx='53' ry='21'/%3E%3Cg id='m0'%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(0.78)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(0.885)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(0.99)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(1.095)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(1.2)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(1.305)'/%3E%3Cuse href='%23triangle' transform='rotate(0.0) scale(1.41)'/%3E%3C/g%3E%3Cg id='m1'%3E%3Cuse href='%23petal' transform='rotate(0.0) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(8.57) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(17.14) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(25.71) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(34.29) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(42.86) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(51.43) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(60.0) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(68.57) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(77.14) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(85.71) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(94.29) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(102.86) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(111.43) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(120.0) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(128.57) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(137.14) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(145.71) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(154.29) scale(1.0)'/%3E%3Cuse href='%23petal' transform='rotate(162.86) scale(0.88)'/%3E%3Cuse href='%23petal' transform='rotate(171.43) scale(1.0)'/%3E%3C/g%3E%3Cg id='m2'%3E%3Cuse href='%23knot' transform='rotate(0.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(15.0) scale(0.88)'/%3E%3Cuse href='%23knot' transform='rotate(30.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(45.0) scale(0.88)'/%3E%3Cuse href='%23knot' transform='rotate(60.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(75.0) scale(0.88)'/%3E%3Cuse href='%23knot' transform='rotate(90.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(105.0) scale(0.88)'/%3E%3Cuse href='%23knot' transform='rotate(120.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(135.0) scale(0.88)'/%3E%3Cuse href='%23knot' transform='rotate(150.0) scale(1.0)'/%3E%3Cuse href='%23knot' transform='rotate(165.0) scale(0.88)'/%3E%3C/g%3E%3Cg id='m3'%3E%3Cuse href='%23star' transform='rotate(0.0) scale(1.0)'/%3E%3Cuse href='%23star' transform='rotate(9.0) scale(0.88)'/%3E%3Cuse href='%23star' transform='rotate(18.0) scale(1.0)'/%3E%3Cuse href='%23star' transform='rotate(27.0) scale(0.88)'/%3E%3Cuse href='%23star' transform='rotate(36.0) scale(1.0)'/%3E%3Cuse href='%23star' transform='rotate(45.0) scale(0.88)'/%3E%3Cuse href='%23star' transform='rotate(54.0) scale(1.0)'/%3E%3Cuse href='%23star' transform='rotate(63.0) scale(0.88)'/%3E%3Cuse href='%23star' transform='rotate(72.0) scale(1.0)'/%3E%3Cuse href='%23star' transform='rotate(81.0) scale(0.88)'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23wave' y='-20'/%3E%3Cuse href='%23wave' y='-16'/%3E%3Cuse href='%23wave' y='-12'/%3E%3Cuse href='%23wave' y='-8'/%3E%3Cuse href='%23wave' y='-4'/%3E%3Cuse href='%23wave' y='0'/%3E%3Cuse href='%23wave' y='4'/%3E%3Cuse href='%23wave' y='8'/%3E%3Cuse href='%23wave' y='12'/%3E%3Cuse href='%23wave' y='16'/%3E%3Cuse href='%23wave' y='20'/%3E%3Cuse href='%23wave' y='24'/%3E%3Cuse href='%23wave' y='28'/%3E%3Cuse href='%23wave' y='32'/%3E%3Cuse href='%23wave' y='36'/%3E%3Cuse href='%23wave' y='40'/%3E%3Cuse href='%23wave' y='44'/%3E%3Cuse href='%23wave' y='48'/%3E%3Cuse href='%23wave' y='52'/%3E%3Cuse href='%23wave' y='56'/%3E%3Cuse href='%23wave' y='60'/%3E%3Cuse href='%23wave' y='64'/%3E%3Cuse href='%23wave' y='68'/%3E%3Cuse href='%23wave' y='72'/%3E%3Cuse href='%23wave' y='76'/%3E%3Cuse href='%23wave' y='80'/%3E%3Cuse href='%23wave' y='84'/%3E%3Cuse href='%23wave' y='88'/%3E%3Cuse href='%23wave' y='92'/%3E%3Cuse href='%23wave' y='96'/%3E%3Cuse href='%23wave' y='100'/%3E%3Cuse href='%23wave' y='104'/%3E%3Cuse href='%23wave' y='108'/%3E%3Cuse href='%23wave' y='112'/%3E%3Cuse href='%23wave' y='116'/%3E%3Cuse href='%23wave' y='120'/%3E%3Cuse href='%23wave' y='124'/%3E%3Cuse href='%23wave' y='128'/%3E%3Cuse href='%23wave' y='132'/%3E%3Cuse href='%23wave' y='136'/%3E%3Cuse href='%23wave' y='140'/%3E%3Cuse href='%23wave' y='144'/%3E%3Cuse href='%23wave' y='148'/%3E%3Cuse href='%23wave' y='152'/%3E%3Cuse href='%23wave' y='156'/%3E%3Cuse href='%23wave' y='160'/%3E%3Cuse href='%23wave' y='164'/%3E%3Cuse href='%23wave' y='168'/%3E%3Cuse href='%23wave' y='172'/%3E%3Cuse href='%23wave' y='176'/%3E%3Cuse href='%23wave' y='180'/%3E%3Cuse href='%23wave' y='184'/%3E%3Cuse href='%23wave' y='188'/%3E%3Cuse href='%23wave' y='192'/%3E%3Cuse href='%23wave' y='196'/%3E%3Cuse href='%23wave' y='200'/%3E%3Cuse href='%23wave' y='204'/%3E%3Cuse href='%23wave' y='208'/%3E%3Cuse href='%23wave' y='212'/%3E%3Cuse href='%23wave' y='216'/%3E%3Cuse href='%23wave' y='220'/%3E%3Cuse href='%23wave' y='224'/%3E%3Cuse href='%23wave' y='228'/%3E%3Cuse href='%23wave' y='232'/%3E%3Cuse href='%23wave' y='236'/%3E%3Cuse href='%23wave' y='240'/%3E%3Cuse href='%23wave' y='244'/%3E%3Cuse href='%23wave' y='248'/%3E%3Cuse href='%23wave' y='252'/%3E%3Cuse href='%23wave' y='256'/%3E%3Cuse href='%23wave' y='260'/%3E%3Cuse href='%23m0' x='0' y='0'/%3E%3Cuse href='%23m3' transform='translate(60 60) rotate(180) scale(.62)'/%3E%3Cuse href='%23m1' x='120' y='0'/%3E%3Cuse href='%23m2' transform='translate(180 60) rotate(180) scale(.62)'/%3E%3Cuse href='%23m2' x='240' y='0'/%3E%3Cuse href='%23m1' transform='translate(300 60) rotate(180) scale(.62)'/%3E%3Cuse href='%23m3' x='360' y='0'/%3E%3Cuse href='%23m0' transform='translate(420 60) rotate(180) scale(.62)'/%3E%3Cuse href='%23m0' x='480' y='0'/%3E%3Cuse href='%23m2' x='0' y='120'/%3E%3Cuse href='%23m1' transform='translate(60 180) rotate(180) scale(.62)'/%3E%3Cuse href='%23m3' x='120' y='120'/%3E%3Cuse href='%23m0' transform='translate(180 180) rotate(180) scale(.62)'/%3E%3Cuse href='%23m0' x='240' y='120'/%3E%3Cuse href='%23m3' transform='translate(300 180) rotate(180) scale(.62)'/%3E%3Cuse href='%23m1' x='360' y='120'/%3E%3Cuse href='%23m2' transform='translate(420 180) rotate(180) scale(.62)'/%3E%3Cuse href='%23m2' x='480' y='120'/%3E%3Cuse href='%23m0' x='0' y='240'/%3E%3Cuse href='%23m1' x='120' y='240'/%3E%3Cuse href='%23m2' x='240' y='240'/%3E%3Cuse href='%23m3' x='360' y='240'/%3E%3Cuse href='%23m0' x='480' y='240'/%3E%3C/svg%3E") center repeat;
+}
+
+re8ch-footer .re8ch-footer__inner {
+  max-width: var(--re8ch-footer-max-width);
+  margin: 0 auto;
+}
+
+re8ch-footer .re8ch-footer__groups {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 3.4fr) minmax(170px, 1fr);
+  gap: 28px 48px;
+}
+
+re8ch-footer .re8ch-footer__group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+re8ch-footer .re8ch-footer__heading {
+  margin-bottom: 2px;
+  color: var(--re8ch-footer-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+re8ch-footer .re8ch-footer a {
+  max-width: 100%;
+  color: var(--re8ch-footer-ink);
+  font-weight: 450;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+re8ch-footer .re8ch-footer a:hover {
+  color: var(--re8ch-footer-hover);
+}
+
+re8ch-footer .re8ch-footer a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--re8ch-footer-hover);
+  outline-offset: 3px;
+}
+
+re8ch-footer [data-contact-slot] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+re8ch-footer [data-contact-slot]:empty {
+  display: none;
+}
+
+re8ch-footer .re8ch-footer [data-contact-slot] a {
+  font-weight: 600;
+}
+
+re8ch-footer .re8ch-footer__profiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+re8ch-footer .re8ch-footer__group--products {
+  align-items: stretch;
+}
+
+re8ch-footer .product-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 8px 16px;
+}
+
+re8ch-footer .re8ch-footer__product-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+re8ch-footer .re8ch-footer__product-link :is(img, svg) {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+re8ch-footer .re8ch-footer__product-link svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+
+re8ch-footer .re8ch-footer .re8ch-footer__product-link[data-active="true"] {
+  font-weight: 650;
+}
+
+re8ch-footer .re8ch-footer__product-link[data-active="true"] span {
+  text-decoration: underline 2px var(--item-color);
+  text-underline-offset: 4px;
+}
+
+re8ch-footer .re8ch-footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--re8ch-footer-line);
+  color: var(--re8ch-footer-muted);
+  font-size: 12px;
+}
+
+re8ch-footer .re8ch-footer .re8ch-footer__legal a {
+  color: inherit;
+}
+
+re8ch-footer .re8ch-footer .re8ch-footer__legal a:hover {
+  color: var(--re8ch-footer-hover);
+}
+
+re8ch-footer .re8ch-footer__filings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+re8ch-footer .re8ch-footer__filings a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+re8ch-footer .re8ch-footer__filings img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+re8ch-footer[data-compact="true"] .re8ch-footer {
+  padding-block: 18px 10px;
+}
+
+@media (max-width: 760px) {
+  re8ch-footer .re8ch-footer {
+    padding: 22px 16px 14px;
+  }
+
+  /* Room for the floating contact button at the end of the page. */
+  re8ch-footer .re8ch-footer:has([data-contact-links]) {
+    padding-bottom: 76px;
+  }
+
+  re8ch-footer .re8ch-footer__groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+  }
+
+  re8ch-footer .re8ch-footer__group--products {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  re8ch-footer .product-directory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (pointer: coarse) {
+  re8ch-footer .re8ch-footer__group a,
+  re8ch-footer [data-contact-slot] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+
+  re8ch-footer .re8ch-footer__group,
+  re8ch-footer [data-contact-slot] {
+    gap: 0;
+  }
+
+  re8ch-footer .product-directory {
+    row-gap: 0;
+  }
+}
+
+@media (forced-colors: active), (prefers-contrast: more) {
+  re8ch-footer .re8ch-footer::before {
+    display: none;
+  }
+}
+
+/* Let the page scroll through the whole footer. */
+body:has(#product-exhibit) re8ch-footer:has(.product-directory) {
+  max-height: none;
+  overflow: visible;
+}

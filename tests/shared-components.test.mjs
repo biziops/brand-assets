@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261224-eec41c1';
+  const version = '20261224-e9480c9';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -66,8 +66,6 @@ test('component-scoped releases resolve transitive assets from the CDN root', ()
   const instance = new footer.Class();
   const product = instance.renderProduct({ id: 'compocv', label: 'CompoCV', href: '/', icon: 'PRODUCTS/compocv/PNG/icon-64.png' }, '', 'en', { products: {}, productSuffix: 'product', currentProduct: 'current' });
   assert.match(product, /https:\/\/zh-brand-assets\.re8ch\.com\/PRODUCTS\/compocv\/PNG\/icon-64\.png/);
-  const record = instance.renderCompanyRecord({ name: 'Registry', description: 'Record', detail: 'Verify', href: '/', logo: 'duns.svg', icon: 'certificate' });
-  assert.match(record, /https:\/\/zh-brand-assets\.re8ch\.com\/dist\/trust-marks\/duns\.svg/);
 });
 
 test('opacity handles absent values, 1% steps and bounds', () => {
@@ -81,57 +79,7 @@ test('opacity handles absent values, 1% steps and bounds', () => {
   }
 });
 
-test('both containers move only on overflow, pause, and reverse at their bounds', () => {
-  const { Class, context, callbacks } = load('footer');
-  const footer = new Class();
-  const makeRail = (width) => {
-    const viewport = { scrollWidth: width, clientWidth: 300, scrollLeft: 0, addEventListener() {} };
-    const toggle = { hidden: true, addEventListener() {} };
-    const buttons = [-1, 1].map(value => ({ dataset: { scrollDir: String(value) }, addEventListener() {} }));
-    return { dataset: {}, viewport, toggle, buttons,
-      querySelector: selector => selector === '[data-scroll-viewport]' ? viewport : selector === '[data-marquee-pause]' ? toggle : {},
-      querySelectorAll: () => buttons };
-  };
-  const rails = [makeRail(200), makeRail(500)];
-  footer.querySelector = () => null;
-  footer.querySelectorAll = () => rails;
-  footer.matches = () => false;
-  footer.setupScrollRails();
-  assert.equal(rails[0].dataset.overflow, 'false');
-  assert.equal(rails[0].toggle.hidden, true);
-  assert.equal(rails[1].toggle.hidden, false);
-  let time = 1000;
-  const tick = () => { const [id, fn] = callbacks.entries().next().value; callbacks.delete(id); fn(time); time += 50; };
-  tick(); tick();
-  assert.equal(rails[0].viewport.scrollLeft, 0);
-  assert.equal(rails[1].viewport.scrollLeft, .6);
-  for (const stop of [() => { rails[1].dataset.paused = 'true'; }, () => { context.document.documentElement.dataset.re8chReduceMotion = 'true'; }, () => { context.matchMedia = () => ({ matches: true }); }, () => { context.document.hidden = true; }, () => { footer.matches = () => true; }]) {
-    rails[1].dataset.paused = 'false'; context.document.documentElement.dataset.re8chReduceMotion = 'false';
-    context.matchMedia = () => ({ matches: false }); context.document.hidden = false; footer.matches = () => false;
-    stop(); const before = rails[1].viewport.scrollLeft; tick(); assert.equal(rails[1].viewport.scrollLeft, before);
-  }
-  footer.matches = () => false;
-  rails[1].autoPosition = 199.8; tick();
-  assert.equal(rails[1].viewport.scrollLeft, 200);
-  assert.equal(rails[1].autoDirection, -1);
-  rails[0].viewport.scrollWidth = 600;
-  rails[1].viewport.clientWidth = 600;
-  footer.updateScrollRails();
-  assert.equal(rails[0].dataset.overflow, 'true', 'a translation or resize can make either container overflow');
-  assert.equal(rails[1].dataset.overflow, 'false');
-  assert.equal(rails[1].viewport.scrollLeft, 0);
-  assert.equal(rails[1].toggle.hidden, true);
-  footer.setupScrollRails();
-  assert.equal(callbacks.size, 1, 're-render must cancel the old animation loop');
-  rails.forEach(rail => { rail.viewport.scrollWidth = 100; });
-  footer.updateScrollRails(); tick();
-  assert.equal(callbacks.size, 0, 'fitting containers do not run an idle frame loop');
-  rails[0].viewport.scrollWidth = 600;
-  footer.updateScrollRails();
-  assert.equal(callbacks.size, 1, 'overflow after resize restarts automatic movement');
-});
-
-test('all 27 locales cover every product, brand and record detail', () => {
+test('all 27 locales cover every product and group label', () => {
   const { Class } = load('footer');
   const locales = ['en', 'zh-CN', 'zh-TW', 'es', 'ar', 'hi', 'pt-BR', 'bn', 'ru', 'ja', 'fr', 'de', 'ko', 'id', 'tr', 'vi', 'it', 'fa', 'ur', 'th', 'pl', 'nl', 'sw', 'ms', 'fil', 'uk', 'he'];
   const footer = new Class();
@@ -140,7 +88,7 @@ test('all 27 locales cover every product, brand and record detail', () => {
     footer.getAttribute = key => key === 'locale' ? locale : null;
     const config = footer.componentConfig();
     assert.equal(config.locale, locale);
-    assert.ok(config.brand.name);
+    assert.ok(config.copy.company && config.copy.recordsLabel);
     for (const product of config.products) {
       assert.ok(config.copy.products[product.id], `${locale}: ${product.id}`);
       const html = footer.renderProduct(product, '', locale, config.copy);
@@ -150,27 +98,22 @@ test('all 27 locales cover every product, brand and record detail', () => {
         assert.ok(!html.includes(`${product.label} ·`), `${locale}: mixed product label`);
       }
     }
-    assert.equal(config.companyRecords.length, 5);
-    for (const record of config.companyRecords) {
-      for (const key of ['name', 'description', 'detail', 'action']) assert.ok(record[key], `${locale}: ${record.id}.${key}`);
-      assert.ok(!record.detail.includes('{name}'));
-      if (!locale.startsWith('zh')) assert.ok(!record.detail.includes('公开'));
-    }
-    assert.ok(!config.companyRecords.some(record => record.id === 'icp'));
-    assert.equal(config.companyRecords.find(record => record.id === 'duns').description, '12-474-2472');
   }
 });
 
-test('company records are direct links without tooltip state', () => {
+test('footer keeps contact, products and company in separate groups', () => {
   const { Class } = load('footer');
   const footer = new Class();
-  const html = footer.renderCompanyRecord({
-    name: 'Official record', description: 'Registry', detail: 'Verify', action: 'Open',
-    href: 'https://example.test/record', icon: 'certificate',
-  });
-  assert.match(html, /<a class="re8ch-footer__trust-mark"/);
-  assert.match(html, /href="https:\/\/example\.test\/record"/);
-  assert.doesNotMatch(html, /aria-haspopup|aria-expanded|data-record-|<button/);
+  footer.dataset = {};
+  footer.style = { setProperty() {} };
+  footer.hasAttribute = () => false;
+  footer.getAttribute = () => null;
+  footer.render();
+  const groups = [...footer.innerHTML.matchAll(/re8ch-footer__group--(\w+)/g)].map(match => match[1]);
+  assert.deepEqual(groups, ['contact', 'products', 'company']);
+  assert.equal(footer.innerHTML.match(/data-contact-slot/g).length, 1);
+  assert.equal(footer.innerHTML.match(/data-product-id=/g).length, 16);
+  for (const href of ['https://re8ch.com/"', 'https://re8ch.com/en/company/', 'https://2wood.cn/']) assert.ok(footer.innerHTML.includes(href), href);
 });
 
 test('navigator ignores pre-connect upgrade reactions and preserves controls on theme changes', () => {
