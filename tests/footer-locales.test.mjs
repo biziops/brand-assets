@@ -24,6 +24,7 @@ function components(pathname = '/', hostname = 'example.test') {
   const nav = new window.Re8chNavigator();
   const footer = new window.Re8chFooter();
   document.querySelectorAll = selector => selector === 're8ch-footer' ? [footer] : [];
+  footer.setupScrollRails = () => {};
   return { nav, footer };
 }
 
@@ -37,10 +38,10 @@ test('footer follows the entire navigator catalog and its aliases when switching
       nav.setAttribute('locale', selection);
       nav.syncFooters('dark');
       footer.render();
-      const { copy, products } = footer.componentConfig();
+      const { copy, products, companyRecords } = footer.componentConfig();
       assert.equal(footer.lang, expected, selection);
       assert.doesNotMatch(footer.innerHTML, /undefined|\{name\}/);
-      for (const key of ['productsLabel','recordsLabel','company','contact','career','address','founder','filings','rights']) {
+      for (const key of ['productsLabel','recordsLabel','contact','career','address','founder','filings','home','pause','rights']) {
         assert.ok(copy[key], `${selection}: ${key}`);
       }
       assert.equal(products.length, 16);
@@ -48,7 +49,10 @@ test('footer follows the entire navigator catalog and its aliases when switching
         assert.ok(copy.products[product.id]);
         assert.ok(footer.innerHTML.includes(`<span dir="auto">${product.id === 'observable' ? 'Siren' : product.label}</span>`));
       }
-      if (expected !== 'en') assert.doesNotMatch(footer.innerHTML, /All rights reserved\./);
+      for (const record of companyRecords) {
+        assert.ok(record.name && record.description && record.action && record.detail);
+      }
+      if (expected !== 'en') assert.doesNotMatch(footer.innerHTML, /Reachieve LLC certificate|China business license|All rights reserved\./);
     }
   }
 });
@@ -81,9 +85,10 @@ test('deployment selects records and copyright independently of language', () =>
       for (const term of ['涟源市', '湘ICP备', '湘公网安备', 'beian.miit.gov.cn', 'beian.mps.gov.cn']) {
         assert.equal(footer.innerHTML.includes(term), cn, term);
       }
-      for (const term of ['Reachieve LLC', 'linkedin.com', 'crunchbase.com', 'google.com/maps/search/', 'Rock31', 'Suite 7C', 'tel:+12062398549', '+1 (206) 239-8549']) {
+      for (const term of ['Reachieve LLC', 'montana-sos', 'reachieve-llc-certificate', 'linkedin.com', 'crunchbase.com', 'google.com/maps/search/', 'Rock31', 'Suite 7C', 'tel:+12062398549', '+1 (206) 239-8549']) {
         assert.equal(footer.innerHTML.includes(term), !cn, term);
       }
+      assert.equal(footer.componentConfig().companyRecords.length, cn ? 4 : 5);
     }
   }
 });
