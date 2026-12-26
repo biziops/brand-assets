@@ -587,6 +587,10 @@ function localizedValue(label, locale) {
   return label.en || label.zh || Object.values(label).find((value) => typeof value === 'string') || '';
 }
 
+const SIGN_IN_LABELS = {
+  en: 'Sign in', 'zh-CN': '登录', 'zh-TW': '登入', es: 'Iniciar sesión', ar: 'تسجيل الدخول', hi: 'साइन इन करें', 'pt-BR': 'Entrar', bn: 'সাইন ইন', ru: 'Войти', ja: 'ログイン', fr: 'Se connecter', de: 'Anmelden', ko: '로그인', id: 'Masuk', tr: 'Giriş yap', vi: 'Đăng nhập', it: 'Accedi', fa: 'ورود', ur: 'سائن ان', th: 'เข้าสู่ระบบ', pl: 'Zaloguj się', nl: 'Inloggen', sw: 'Ingia', ms: 'Log masuk', fil: 'Mag-sign in', uk: 'Увійти', he: 'כניסה',
+};
+
 function labelText(label, locale) {
   return localizedValue(label, locale);
 }
@@ -794,6 +798,18 @@ function runSilentSignOn(mayLeave) {
   return silentSignOn;
 }
 
+// A site with its own sign-in says who is signed in there, never with which token.
+// Returns null where the site has no such service.
+async function readSiteSession() {
+  try {
+    const response = await fetch('/auth/session', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } });
+    const state = response.ok ? await response.json() : null;
+    return typeof state?.defaultSource === 'string' ? { source: state.defaultSource, user: state.user?.subject ? state.user : null } : null;
+  } catch {
+    return null;
+  }
+}
+
 class Re8chNavigator extends HTMLElement {
   static get observedAttributes() {
     return ['product', 'locale', 'theme', 'brand', 'home-href', 'links', 'language-options', 'language-mode', 'extra-actions', 'sticky', 'max-width', 'glass-opacity', 'link-layout'];
@@ -814,6 +830,16 @@ class Re8chNavigator extends HTMLElement {
     this.systemTheme?.addEventListener?.('change', this.systemThemeHandler);
     // Federated hosts keep bearer credentials in their own server-side session.
     if (this.getAttribute('account-href')) return;
+    if (!this.getAttribute('site-account')) return this.connectRe8chSession();
+    readSiteSession().then((state) => {
+      if (!this.isConnected) return;
+      if (!state) return this.connectRe8chSession();
+      this.siteSession = state;
+      this.render();
+    });
+  }
+
+  connectRe8chSession() {
     if (location.hostname !== new URL(USER_HUB_URL).hostname) {
       if (sameSiteAsHub(location.hostname) && !hubHint() && readGoTrueSession()) writeGoTrueSession(null);
       runSilentSignOn(this.getAttribute('sign-on') !== 'popup').then((session) => { if (session) this.setSession(session); });
@@ -1091,8 +1117,16 @@ class Re8chNavigator extends HTMLElement {
     return `<select class="${escapeHtml(className)} re8ch-nav__workspace" data-workspace data-auth-state="signed-in" aria-label="Organization · 当前页面组织">${options}</select>`;
   }
 
+  renderSiteAccount(className) {
+    const { source, user } = this.siteSession;
+    const href = user ? this.getAttribute('site-account') : `/auth/start?${new URLSearchParams({ source, return_to: location.pathname })}`;
+    const label = user ? authLabel(user) : SIGN_IN_LABELS[normalizeNavigatorLocale(this.data.locale)] || SIGN_IN_LABELS.en;
+    return `<a class="${escapeHtml(className)}" href="${escapeHtml(new URL(href, location.origin).href)}" title="${escapeHtml(label)}" data-auth-state="${user ? 'signed-in' : 'signed-out'}">${escapeHtml(label)}</a>`;
+  }
+
   renderUserHubAction(identity, className = 're8ch-nav__action') {
     if (this.workspace) return this.renderWorkspace(className);
+    if (this.siteSession) return this.renderSiteAccount(className);
     const account = this.getAttribute?.('account-href');
     if (account) {
       const url = new URL(account, document.baseURI);

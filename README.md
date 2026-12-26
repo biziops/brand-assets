@@ -138,6 +138,7 @@ Supported attributes:
 - `language-mode` - `global` shows the built-in macro language catalog with unsupported items muted; `available` only shows `language-options`.
 - `glass-opacity` - optional initial Liquid Glass opacity from `0.1` to `0.9`.
 - `sign-on` - `popup` never moves the page to User Hub to look for a session; the person signs in with the account action, in a small window. By default a first visit without a session makes that round trip once.
+- `site-account` - address of the account page on a site that signs people in on its own domain (`/auth/start` and `/auth/session`, see `functions/site-sign-in` in biziops/identity-gitops). The account action then leads to that sign-in, or shows the name and leads to the account page. Where the site has no such service, the navigator keeps using User Hub.
 
 The component stores `light`, `dark`, or local-time `auto` theme preference in
 `re8ch-product-theme`. The theme switch renders as three icon buttons while
@@ -153,8 +154,8 @@ theme onto every `<re8ch-footer>` on the page.
 
 Authentication is owned by pg-identity's Supabase GoTrue service and the User
 Hub at `https://auth.re8ch.com/`. The Navigator never reads the retired
-`re8ch.auth.identity.v1` cache, calls legacy `/auth/start` or `/auth/me`
-endpoints. Its account action opens User Hub with an allowlisted `return_to`
+`re8ch.auth.identity.v1` cache, calls the legacy `/auth/me` endpoint. `/auth/start` is used only with
+`site-account`, on the site itself. Its account action opens User Hub with an allowlisted `return_to`
 URL and an opener handoff request. After sign-in, User Hub posts the verified
 GoTrue session to that exact origin and returns the user to the originating
 page; access and refresh tokens are never placed in a URL.
