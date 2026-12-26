@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261225-0de5be3';
+  const version = '20261226-d33b5de';
   for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
@@ -225,7 +225,7 @@ test('footer locale follows explicit configuration then the current page path', 
 
 test('navigator persists explicit GoTrue sessions without legacy auth state', () => {
   const source = readFileSync('src/re8ch-navigator.js', 'utf8');
-  assert.doesNotMatch(source, /re8ch\.auth\.identity\.v1|re8ch_identity|\/auth\/start|\/auth\/me/);
+  assert.doesNotMatch(source, /re8ch\.auth\.identity\.v1|re8ch_identity|\/auth\/me/);
   const { Class } = load('navigator');
   const nav = new Class();
   nav.isConnected = false;
@@ -324,5 +324,30 @@ test('sign-on="popup" never moves the page to User Hub, and the default still do
     const context = { finishSilentSignOn: async () => null, readGoTrueSession: () => null, silentSignOnAllowed: () => true, startSilentSignOn: async () => { jumps += 1; } };
     await vm.runInNewContext(`${block}; runSilentSignOn(${mayLeave})`, context);
     assert.equal(jumps, expected);
+  }
+});
+
+test('site-account shows the sign-in of the site itself, and falls back to User Hub', async () => {
+  const answers = {
+    out: { status: 200, body: { defaultSource: 're8ch', sources: ['re8ch'], user: null } },
+    in: { status: 200, body: { defaultSource: 're8ch', user: { source: 're8ch', subject: 'u1', name: '<Ann>', email: null } } },
+    missing: { status: 404, body: {} }, page: { status: 200, body: 'not json' },
+  };
+  for (const [name, { status, body }] of Object.entries(answers)) {
+    const { Class, context } = load('navigator');
+    Object.assign(context, { URLSearchParams, location: { origin: 'https://pilrs.org', hostname: 'pilrs.org', pathname: '/zh-CN/' },
+      matchMedia: () => ({ matches: false }), fetch: async (url, options) => { assert.equal(url, '/auth/session'); assert.equal(options.credentials, 'same-origin'); return new Response(typeof body === 'string' ? body : JSON.stringify(body), { status }); } });
+    context.localStorage.getItem = () => null;
+    const nav = new Class();
+    let hub = 0;
+    Object.assign(nav, { shadowRoot: {}, isConnected: true, render() {}, applyTheme() {}, applyAccessibility() {}, connectRe8chSession() { hub += 1; },
+      getAttribute: (key) => ({ 'site-account': '/zh-CN/account/', locale: 'zh-CN' })[key] ?? null });
+    nav.connectedCallback();
+    await new Promise((done) => setTimeout(done, 5));
+    assert.equal(hub, ['missing', 'page'].includes(name) ? 1 : 0, name);
+    if (hub) { assert.equal(nav.siteSession, undefined); continue; }
+    const html = nav.renderUserHubAction(null);
+    if (name === 'out') assert.match(html, /href="https:\/\/pilrs\.org\/auth\/start\?source=re8ch&amp;return_to=%2Fzh-CN%2F"[^>]*data-auth-state="signed-out">登录</);
+    else assert.match(html, /href="https:\/\/pilrs\.org\/zh-CN\/account\/"[^>]*data-auth-state="signed-in">&lt;Ann&gt;</);
   }
 });
