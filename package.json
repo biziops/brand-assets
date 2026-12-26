@@ -5,6 +5,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "logos:penrose": "node scripts/generate-penrose-colorways.mjs",
     "sync:all": "node scripts/sync-brand-assets.mjs --target=all",
     "sync:r2": "node scripts/sync-brand-assets.mjs --target=r2",
     "sync:cos": "node scripts/sync-brand-assets.mjs --target=cos",
