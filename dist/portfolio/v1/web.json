@@ -363,6 +363,16 @@
       "crmProduct": "User Hub",
       "mode": "editorial",
       "landingOnly": false
+    },
+    "dtb": {
+      "name": "Distribew (DTB)",
+      "crmProduct": "Distribew",
+      "mode": "sales",
+      "landingOnly": true,
+      "ask": {
+        "en": "Which overseas market and buyer do you want to reach, and what would count as a qualified inquiry?",
+        "zh": "你希望进入哪个市场、接触哪类买家，什么样的询盘才有价值？"
+      }
     }
   },
   "hosts": {
@@ -457,6 +467,13 @@
       "journey": true,
       "support": true
     },
+    "distribew.net": {
+      "product": "dtb",
+      "measure": false,
+      "telemetry": false,
+      "journey": false,
+      "support": false
+    },
     "image.re8ch.com": {
       "product": "strata-silica",
       "measure": true,
@@ -503,7 +520,7 @@
       "product": "compocv",
       "measure": true,
       "telemetry": true,
-      "journey": false,
+      "journey": true,
       "support": true
     },
     "re8ch.com": {
