@@ -351,3 +351,27 @@ test('site-account shows the sign-in of the site itself, and falls back to User 
     else assert.match(html, /href="https:\/\/pilrs\.org\/zh-CN\/account\/"[^>]*data-auth-state="signed-in">&lt;Ann&gt;</);
   }
 });
+
+// On trial with Catalog (#114): published only as an immutable release, src and dist/current keep the old behaviour.
+test('trial navigator leaves the page once per failed silent sign-on and announces success', async () => {
+  const source = readFileSync('dist/navigator/20261231-cf27760/re8ch-navigator.js', 'utf8');
+  const block = source.slice(source.indexOf('const SSO_PENDING_KEY'), source.indexOf('class Re8chNavigator'));
+  for (const [name, answers, calls, signedIn] of [['down', [null, null], 2, false], ['one lost request', [null, 200], 3, true], ['refused', [400], 1, false]]) {
+    const storage = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; };
+    const sessionStorage = storage(), localStorage = storage();
+    sessionStorage.setItem('re8ch.sso.pending', JSON.stringify({ state: 's', verifier: 'v', back: 'https://catalog.re8ch.com/' }));
+    let jumps = 0, fetches = 0, stored = null;
+    const context = { sessionStorage, localStorage, URL, URLSearchParams, Date, Promise, setTimeout: (fn) => fn(),
+      SSO_ORIGINS: ['https://catalog.re8ch.com'], SSO_TOKEN_URL: 'token', SSO_USER_URL: 'user', SSO_CLIENT_ID: 'c', navigator: { userAgent: 'Chrome' },
+      window: {}, document: { cookie: 're8ch_hub=1' }, sameSiteAsHub: () => true, readGoTrueSession: () => stored, writeGoTrueSession: (v) => { stored = v; },
+      location: { origin: 'https://catalog.re8ch.com', hostname: 'catalog.re8ch.com', pathname: '/', hash: '', href: 'https://catalog.re8ch.com/?code=c&state=s', search: '?code=c&state=s', replace: () => { jumps += 1; } }, history: { replaceState() {} },
+      fetch: async (url) => { fetches += 1; if (url === 'user') return { ok: true, json: async () => ({ id: 'u' }) }; const a = answers.shift(); if (a === null) throw new TypeError('no answer'); return { ok: a === 200, json: async () => ({ access_token: 't' }) }; } };
+    context.window.top = context.window;
+    const session = await vm.runInNewContext(`${block}; startSilentSignOn = async () => { location.replace(); }; runSilentSignOn(true)`, context);
+    assert.equal(fetches, calls, name);
+    assert.equal(jumps, 0, name);
+    assert.equal(!!session, signedIn, name);
+    assert.equal(!!sessionStorage.getItem('re8ch.sso.pause-until'), !signedIn, name);
+  }
+  assert.match(source, /if \(session\) window\.dispatchEvent\(new CustomEvent\(GO_TRUE_MESSAGE_TYPE/);
+});
