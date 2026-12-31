@@ -711,6 +711,9 @@ const SSO_ORIGINS = [
 const SSO_PENDING_KEY = 're8ch.sso.pending';
 const SSO_QUIET_KEY = 're8ch.sso.quiet-until';
 const SSO_QUIET_SECONDS = 6 * 3600;
+// Per tab: after one try without a session, stay on the page for a while.
+const SSO_PAUSE_KEY = 're8ch.sso.pause-until';
+const SSO_PAUSE_SECONDS = 600;
 const SSO_ROBOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit/i;
 
 const base64url = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -722,6 +725,7 @@ function silentSignOnAllowed(now = Date.now()) {
   if (navigator.webdriver || SSO_ROBOT.test(navigator.userAgent || '')) return false;
   try {
     if (sessionStorage.getItem(SSO_PENDING_KEY)) return false;
+    if (Number(sessionStorage.getItem(SSO_PAUSE_KEY) || 0) > now) return false;
     if (sameSiteAsHub(location.hostname)) return hubHint();
     return Number(localStorage.getItem(SSO_QUIET_KEY) || 0) <= now;
   } catch {
@@ -753,10 +757,11 @@ async function finishSilentSignOn() {
   try { pending = JSON.parse(sessionStorage.getItem(SSO_PENDING_KEY) || 'null'); } catch {}
   if (!pending || pending.state !== state) return null;
   sessionStorage.removeItem(SSO_PENDING_KEY);
+  sessionStorage.setItem(SSO_PAUSE_KEY, String(Date.now() + SSO_PAUSE_SECONDS * 1000));
   let session = null;
   if (params.has('code')) {
     try {
-      const response = await fetch(SSO_TOKEN_URL, {
+      const exchange = () => fetch(SSO_TOKEN_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({
@@ -764,6 +769,8 @@ async function finishSilentSignOn() {
           redirect_uri: `${location.origin}/`, code_verifier: pending.verifier,
         }),
       });
+      // No answer at all usually means the request never arrived, so the code is still good.
+      const response = await exchange().catch(() => new Promise((done) => setTimeout(done, 800)).then(exchange));
       const token = response.ok ? await response.json() : null;
       if (token?.access_token) {
         const user = await fetch(SSO_USER_URL, { headers: { Authorization: `Bearer ${token.access_token}` } }).then((r) => (r.ok ? r.json() : null));
@@ -776,6 +783,7 @@ async function finishSilentSignOn() {
   if (session) {
     writeGoTrueSession(session);
     localStorage.removeItem(SSO_QUIET_KEY);
+    sessionStorage.removeItem(SSO_PAUSE_KEY);
   }
   const back = new URL(pending.back || '/', location.href);
   if (back.origin === location.origin && back.pathname + back.search !== '/') {
@@ -842,7 +850,10 @@ class Re8chNavigator extends HTMLElement {
   connectRe8chSession() {
     if (location.hostname !== new URL(USER_HUB_URL).hostname) {
       if (sameSiteAsHub(location.hostname) && !hubHint() && readGoTrueSession()) writeGoTrueSession(null);
-      runSilentSignOn(this.getAttribute('sign-on') !== 'popup').then((session) => { if (session) this.setSession(session); });
+      runSilentSignOn(this.getAttribute('sign-on') !== 'popup').then((session) => {
+        // The host page listens for the same event as after a pop-up sign-in.
+        if (session) window.dispatchEvent(new CustomEvent(GO_TRUE_MESSAGE_TYPE, { detail: { session } }));
+      });
     }
     const restoredSession = readGoTrueSession();
     this.setSession(restoredSession, { broadcast: false });
