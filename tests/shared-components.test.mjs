@@ -40,8 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  const version = '20261226-d33b5de';
-  for (const component of ['navigator', 'footer']) for (const extension of ['css', 'js']) {
+  for (const [component, version] of [['navigator', '20261231-cf27760'], ['footer', '20261226-d33b5de']]) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
   }
@@ -352,9 +351,8 @@ test('site-account shows the sign-in of the site itself, and falls back to User 
   }
 });
 
-// On trial with Catalog (#114): published only as an immutable release, src and dist/current keep the old behaviour.
-test('trial navigator leaves the page once per failed silent sign-on and announces success', async () => {
-  const source = readFileSync('dist/navigator/20261231-cf27760/re8ch-navigator.js', 'utf8');
+test('navigator leaves the page once per failed silent sign-on and announces success', async () => {
+  const source = readFileSync('src/re8ch-navigator.js', 'utf8');
   const block = source.slice(source.indexOf('const SSO_PENDING_KEY'), source.indexOf('class Re8chNavigator'));
   for (const [name, answers, calls, signedIn] of [['down', [null, null], 2, false], ['one lost request', [null, 200], 3, true], ['refused', [400], 1, false]]) {
     const storage = () => { const m = new Map(); return { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, v), removeItem: (k) => m.delete(k) }; };
