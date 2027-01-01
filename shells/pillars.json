@@ -1,0 +1,9 @@
+{
+  "brand": { "name": "Pillars Cloud", "href": "https://pilrs.org/", "icon": "PRODUCTS/pillars-cloud/PNG/icon-64.png" },
+  "products": ["advfab", "public-edge", "among-clusters"],
+  "footerLinks": [
+    { "label": "Pillars Cloud", "href": "https://pilrs.org/" },
+    { "label": "GitHub", "href": "https://github.com/pillars-infra" },
+    { "label": "Apache-2.0", "href": "https://www.apache.org/licenses/LICENSE-2.0" }
+  ]
+}

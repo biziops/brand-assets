@@ -198,6 +198,26 @@ assets include the Montana Secretary of State state seal visual and the MIIT
 favicon for ICP context where available; other marks remain local fallbacks
 linked to official/public profile pages.
 
+## Header and footer for sites of other brands
+
+Sites that must not show RE8CH use a neutral build of the same header and footer. They
+keep the files in their own repository and serve them from their own domain, so nothing
+is loaded from a RE8CH host and a RE8CH outage does not reach them.
+
+```bash
+node scripts/build-site-shell.mjs shells/pillars.json ../some-website/shell
+```
+
+- `shells/NAME.json` is one kind of site: its brand, the products in the footer, links and
+  copyright text. Products are keys of `dist/portfolio/v1/web.json`, or written out in full.
+- The page uses `<site-header>` and `<site-footer>` with the same attributes as
+  `<re8ch-navigator>` and `<re8ch-footer>`. Events are `site-theme-change` and so on.
+- Account: leave out `account-href` for no sign-in, set it (and `account-label`) for a link,
+  or call `header.setAccount({ name, href, signOut })` when the site signs people in itself.
+- In `src/`, whatever belongs to RE8CH alone stands between `// own:NAME` and `// own:end`.
+  The build replaces it and stops when a name of RE8CH is left. After a change in `src/`,
+  run the command again for each site.
+
 ## Asset Source Of Truth
 
 This repository is the source of truth for public RE8CH brand assets.
