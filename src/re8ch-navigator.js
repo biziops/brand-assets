@@ -1141,7 +1141,7 @@ class Re8chNavigator extends HTMLElement {
     const account = this.getAttribute?.('account-href');
     if (account) {
       const url = new URL(account, document.baseURI);
-      if (url.protocol === 'https:') return `<a class="${escapeHtml(className)}" href="${escapeHtml(url.href)}" data-auth-state="signed-out">User Hub ↗</a>`;
+      if (url.protocol === 'https:') return `<a class="${escapeHtml(className)}" href="${escapeHtml(url.href)}" data-auth-state="signed-out">${escapeHtml(this.getAttribute('account-label') || 'User Hub ↗')}</a>`;
     }
     const label = identity ? authLabel(identity) : 'User Hub';
     const authState = identity ? 'signed-in' : 'signed-out';
