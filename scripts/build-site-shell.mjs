@@ -93,7 +93,9 @@ function headerScript(profile, products) {
   }, [
     ["'glass-opacity', 'link-layout']", "'glass-opacity', 'link-layout', 'account-href', 'account-label']"],
     ["productId === 're8ch' ? title : title.replace(/^RE8CH\\s+/i, '')", 'title'],
-    ["this.data.productId === '8iops' && strip.querySelector('.re8ch-nav__mark img')", 'null'],
+    // A mark with a light and a dark form takes the one that shows on what is behind it.
+    ["this.data.productId === '8iops' && strip", 'strip'],
+    ["original.replace('/icon.svg', '/icon-dark.svg')", "original.replace('/icon-light.svg', '/icon-dark.svg')"],
     ['const SIGN_IN_LABELS = {', `const SIGN_OUT_LABELS = ${JSON.stringify(signOutLabels)};\nconst SIGN_IN_LABELS = {`],
   ]);
 }
