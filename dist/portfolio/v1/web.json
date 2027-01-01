@@ -342,8 +342,8 @@
       "mode": "sales",
       "landingOnly": true,
       "ask": {
-        "en": "Which accounting workflow needs review? Please omit financial records.",
-        "zh": "希望梳理哪类账务流程？请勿提供财务记录。"
+        "en": "Which buying, pricing, tax or cash decision do you need help with? Ledger does not file taxes. Please omit financial records.",
+        "zh": "现在最想弄清的是进货、降价、税，还是现金够用多久？理账不报税。请勿提供财务记录。"
       },
       "brand": {
         "key": "ledger",
