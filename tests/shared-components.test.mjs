@@ -40,7 +40,7 @@ test('immutable navigator and footer releases remain independently addressable',
 });
 
 test('latest immutable release exactly matches its reviewed source', () => {
-  for (const [component, version] of [['navigator', '20261231-cf27760'], ['footer', '20261226-d33b5de']]) for (const extension of ['css', 'js']) {
+  for (const [component, version] of [['navigator', '20270101-696c51b'], ['footer', '20261226-d33b5de']]) for (const extension of ['css', 'js']) {
     const name = `re8ch-${component}.${extension}`;
     assert.equal(readFileSync(`dist/${component}/${version}/${name}`, 'utf8'), readFileSync(`src/${name}`, 'utf8'));
   }
@@ -67,6 +67,15 @@ test('component-scoped releases resolve transitive assets from the CDN root', ()
   assert.match(product, /https:\/\/zh-brand-assets\.re8ch\.com\/PRODUCTS\/compocv\/PNG\/icon-64\.png/);
   const record = instance.renderCompanyRecord({ name: 'Registry', description: 'Record', detail: 'Verify', href: '/', logo: 'duns.svg', icon: 'certificate' });
   assert.match(record, /https:\/\/zh-brand-assets\.re8ch\.com\/dist\/trust-marks\/duns\.svg/);
+});
+
+test('a site names its own sign-in link', () => {
+  const { Class } = load('navigator');
+  const nav = new Class();
+  const render = attributes => { nav.getAttribute = key => attributes[key] ?? null; return nav.renderUserHubAction(null); };
+  const href = 'https://bifurc.org/app/';
+  assert.match(render({ 'account-href': href }), />User Hub ↗<\/a>$/);
+  assert.match(render({ 'account-href': href, 'account-label': '<b>Sign in' }), /href="https:\/\/bifurc\.org\/app\/".*>&lt;b&gt;Sign in<\/a>$/);
 });
 
 test('opacity handles absent values, 1% steps and bounds', () => {
