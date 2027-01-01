@@ -925,6 +925,7 @@ label:focus-within {
 @media(max-width:470px) {
   /* Account links remain available inside the expanded menu. */
   .re8ch-nav__quick-actions .re8ch-nav__quick-auth {display:none}
+  .re8ch-nav__panel .re8ch-nav__actions .re8ch-nav__action[data-auth-state] {display:inline-flex}
 }
 
 /* Swipeable tabs (link-layout="tabs"): one scrolling strip, a marker that slides to the
